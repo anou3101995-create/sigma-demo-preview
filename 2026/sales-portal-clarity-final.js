@@ -66,7 +66,10 @@
       border-color: #475569 !important;
     }
     .marketplace-cart-item-row .marketplace-cart-quantity button {
+      background: #1f2937 !important;
+      border: 1px solid #475569 !important;
       color: #ffffff !important;
+      border-radius: 5px !important;
     }
     .marketplace-cart-item-row .marketplace-cart-quantity input {
       color: #ffffff !important;
@@ -76,6 +79,69 @@
     .marketplace-cart-item-row .marketplace-cart-item-remove {
       color: #b91c1c !important;
       opacity: 1 !important;
+    }
+
+    /* Professional POS invoice preview: white paper, clear hierarchy, no purple-on-grey text. */
+    .sales-portal .pos-invoice-card {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 14px !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, .12) !important;
+      overflow: hidden !important;
+    }
+    .sales-portal .pos-invoice-card .card-head {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      border-bottom: 0 !important;
+      padding: 14px 18px !important;
+    }
+    .sales-portal .pos-invoice-card .card-head [style*="color"],
+    .sales-portal .pos-invoice-card .card-head .card-title {
+      color: #ffffff !important;
+    }
+    .sales-portal .pos-invoice-card .card-head .head-icon {
+      background: #334155 !important;
+      border-color: #64748b !important;
+      color: #ffffff !important;
+    }
+    .sales-portal .pos-invoice-card .card-head .pill,
+    .sales-portal .pos-invoice-card .card-head .pill-violet {
+      background: #e2e8f0 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    .sales-portal .pos-invoice-card .card-body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      padding: 20px !important;
+    }
+    .sales-portal .pos-invoice-card .card-body [style*="color"],
+    .sales-portal .pos-invoice-card .section-label,
+    .sales-portal .pos-invoice-card label,
+    .sales-portal .pos-invoice-card span,
+    .sales-portal .pos-invoice-card p {
+      color: #0f172a !important;
+    }
+    .sales-portal .pos-invoice-card .card-body > div {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    .sales-portal .pos-invoice-card .pos-invoice-grid > div,
+    .sales-portal .pos-invoice-card .pos-invoice-grid label {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    .sales-portal .pos-invoice-card input,
+    .sales-portal .pos-invoice-card select {
+      background: #ffffff !important;
+      border: 1px solid #64748b !important;
+      color: #0f172a !important;
+    }
+    .sales-portal .pos-invoice-card .btn-ghost {
+      background: #ffffff !important;
+      border: 1px solid #64748b !important;
+      color: #0f172a !important;
     }
 
     /* Keep the invoice preview readable on screen instead of relying on dim-on-dark inline colors. */
@@ -94,6 +160,40 @@
     .online-checkout-invoice .divider { background: #94a3b8 !important; }
     .marketplace-cart-invoice button,
     .online-checkout-invoice button { color: #0f172a !important; }
+    .marketplace-cart-invoice [style*="color"],
+    .marketplace-cart-footer [style*="color"],
+    .online-checkout-invoice [style*="color"] { color: #0f172a !important; }
+    .marketplace-cart-footer::before,
+    .online-checkout-footer::before {
+      content: "PREVIEW ONLY - NO PAYMENT";
+      display: block;
+      color: #0f172a !important;
+      background: #fef3c7 !important;
+      border: 1px solid #b45309 !important;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .marketplace-cart-footer .btn-super,
+    .online-checkout-footer .btn-super {
+      background: #64748b !important;
+      border-color: #475569 !important;
+      color: #ffffff !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+      font-size: 0 !important;
+      opacity: 1 !important;
+    }
+    .marketplace-cart-footer .btn-super::after,
+    .online-checkout-footer .btn-super::after {
+      content: "PREVIEW ONLY - NO PAYMENT";
+      font-size: 14px;
+    }
+    .marketplace-cart-payment,
+    .online-checkout-payment { display: none !important; }
 
     /* Print the open Sigma cart as a readable A4 sheet, not as a scaled full-app screenshot. */
     @page { size: A4 portrait; margin: 8mm 10mm; }
@@ -133,4 +233,10 @@
     }
   `;
   document.head.appendChild(style);
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.marketplace-cart-footer .btn-super, .online-checkout-footer .btn-super')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
 })();
