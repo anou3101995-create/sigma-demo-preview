@@ -19,9 +19,13 @@ The public `/2026/` Sales Portal now has clearer light-theme text and borders in
 - `51a10b7` — improve Sales Portal readability and add direct Walk-in selection.
 - `9480ed0` — refresh the public bundle asset so Pages clients receive the updated UI.
 - `f6eb8a3` — replace the remaining pink Sales Portal/cart accents with navy/teal, strengthen text/card/input/button contrast, and add an A4 print stylesheet for the open Sigma cart.
+- `a26243d` — publish a fresh navy/teal bundle with purple accent literals removed.
+- `1eb72fe` — add stronger light-surface and inline-button overrides.
+- `e3090f9` — publish `sales-portal-clarity-final.js` to bypass the cached clarity stylesheet.
 - Successful Pages run: `45790170382` — https://github.com/anou3101995-create/sigma-demo-preview/actions/runs/45790170382
 
 - Successful Pages run for `f6eb8a3`: `45793515281` — https://github.com/anou3101995-create/sigma-demo-preview/actions/runs/45793515281
+- Successful Pages run for final cache-busted commit `e3090f9`: `46391996553` — https://github.com/anou3101995-create/sigma-demo-preview/actions/runs/46391996553
 
 Live verification confirmed the button is visible, clicking it selects Walk-in, and the Invoice Preview updates.
 
@@ -63,7 +67,7 @@ This is a synthetic browser demo only. No production Workers, D1, real customer 
 
 ## Copy-ready team/T12 note
 
-> Public demo live: https://anou3101995-create.github.io/sigma-demo-preview/2026/ . Latest Sales Portal release commit `f6eb8a3` removes the remaining pink primary accents, improves contrast, and makes the open Sigma cart print as a readable A4 portrait sheet; the deployed asset is `index-sales-contrast-a4.js`. Pages run: https://github.com/anou3101995-create/sigma-demo-preview/actions/runs/45793515281 . Existing Walk-in behavior and `PREVIEW ONLY - NO PAYMENT` remain intact; no production/customer/payment data was created or changed. The WhatsApp Contact Admin work remains in commits `8806966` and `d82870a`. Full five-role, mobile-width, console, and network audit is pending/being tracked separately.
+> Public demo live: https://anou3101995-create.github.io/sigma-demo-preview/2026/ . Latest Sales Portal release commit `e3090f9` publishes `index-sales-final-a4.js` and the cache-busted `sales-portal-clarity-final.js`; remaining purple/pink primary accents are removed, light surfaces are white/navy, and the open Sigma cart prints as a readable A4 portrait sheet. Pages run: https://github.com/anou3101995-create/sigma-demo-preview/actions/runs/46391996553 . Existing Walk-in behavior and `PREVIEW ONLY - NO PAYMENT` remain intact; no production/customer/payment data was created or changed. The WhatsApp Contact Admin work remains in commits `8806966` and `d82870a`. Full five-role, mobile-width, console, and network audit is pending/being tracked separately.
 
 ## Team Board
 | Task ID | Branch | PR | Status |
