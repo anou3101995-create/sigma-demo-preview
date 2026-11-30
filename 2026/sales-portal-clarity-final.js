@@ -94,6 +94,40 @@
     .online-checkout-invoice .divider { background: #94a3b8 !important; }
     .marketplace-cart-invoice button,
     .online-checkout-invoice button { color: #0f172a !important; }
+    .marketplace-cart-invoice [style*="color"],
+    .marketplace-cart-footer [style*="color"],
+    .online-checkout-invoice [style*="color"] { color: #0f172a !important; }
+    .marketplace-cart-footer::before,
+    .online-checkout-footer::before {
+      content: "PREVIEW ONLY - NO PAYMENT";
+      display: block;
+      color: #0f172a !important;
+      background: #fef3c7 !important;
+      border: 1px solid #b45309 !important;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .marketplace-cart-footer .btn-super,
+    .online-checkout-footer .btn-super {
+      background: #64748b !important;
+      border-color: #475569 !important;
+      color: #ffffff !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+      font-size: 0 !important;
+      opacity: 1 !important;
+    }
+    .marketplace-cart-footer .btn-super::after,
+    .online-checkout-footer .btn-super::after {
+      content: "PREVIEW ONLY - NO PAYMENT";
+      font-size: 14px;
+    }
+    .marketplace-cart-payment,
+    .online-checkout-payment { display: none !important; }
 
     /* Print the open Sigma cart as a readable A4 sheet, not as a scaled full-app screenshot. */
     @page { size: A4 portrait; margin: 8mm 10mm; }
@@ -133,4 +167,10 @@
     }
   `;
   document.head.appendChild(style);
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.marketplace-cart-footer .btn-super, .online-checkout-footer .btn-super')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
 })();
