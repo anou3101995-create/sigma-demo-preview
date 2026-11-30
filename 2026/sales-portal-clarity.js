@@ -28,6 +28,21 @@
     .sales-portal .btn-ghost { color: #1e293b !important; border-color: #64748b !important; background: #ffffff !important; }
     .sales-portal .btn-super, .sales-portal .btn-primary { background: #0f4c81 !important; color: #ffffff !important; }
     .sales-portal .card { border-color: #94a3b8 !important; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
+    .sales-portal .card, .sales-portal .pos-invoice-card {
+      background: #ffffff !important; color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    .sales-portal .card-head { background: #f8fafc !important; color: #0f172a !important; }
+    .sales-portal .pill, .sales-portal .btn[style*="linear-gradient"],
+    .sales-portal button[style*="linear-gradient"] {
+      background: #0f4c81 !important; color: #ffffff !important;
+      border-color: #0f4c81 !important;
+    }
+    .sales-portal .pos-invoice-card .card-head { border-bottom-color: #cbd5e1 !important; }
+    .sales-portal [style*="rgba(124,58,237"], .sales-portal [style*="rgba(168,85,247"],
+    .sales-portal [style*="rgba(236,72,153"], .sales-portal [style*="rgba(219,39,119"] {
+      background: #eff6ff !important; border-color: #93c5fd !important; color: #0f4c81 !important;
+    }
     .sales-portal [data-sigma-walkin-button] { min-height: 40px; font-weight: 800; letter-spacing: .01em; }
 
     /* Cart rows share this component across Customer / Marketplace, checkout, and Sales Portal. */
