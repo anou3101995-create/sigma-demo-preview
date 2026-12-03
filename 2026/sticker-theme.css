@@ -1,0 +1,847 @@
+/* ==========================================================================
+   Sigma Pharma — "Sticker" UI theme layer (demo preview)
+   --------------------------------------------------------------------------
+   CSS only. Loaded AFTER 2026/assets/index-CRVo9Io9.css.
+   No JavaScript, no layout/DOM changes: this file only overrides colours,
+   borders, radii, shadows and font weights on top of the app's own tokens.
+   Palette + rules follow the approved sticker mockup:
+   light paper canvas, 2.5px ink borders, hard offset shadows, saturated accents.
+   ========================================================================== */
+
+:root {
+  /* --- sticker palette (approved mockup tokens) ------------------------- */
+  --ink: #3b2a63;
+  --ink-2: #2a1a4a;          /* text on saturated fills (keeps >=4.5:1) */
+  --pk: #ff5fa2;
+  --pu: #8a5cf6;
+  --bl: #38bdf8;
+  --ye: #ffd23f;
+  --gr: #5bd16a;
+  --or: #ff8a3d;
+  --paper: #f6f3ec;
+
+  /* soft tints used behind stickers / badges */
+  --pk-t: #ffe3ef;
+  --pu-t: #efe7ff;
+  --bl-t: #dbeeff;
+  --ye-t: #fff3c4;
+  --gr-t: #d9f7dd;
+  --or-t: #ffe4d0;
+
+  --paper-grid: #9fb4cc66;
+
+  /* --- remap the app's own design tokens onto the sticker theme --------- */
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: var(--ink);
+  --border-hover: var(--ink);
+  --text-white: var(--ink);      /* app's "main text" token is light text  */
+  --text-muted: #4a3a68;
+  --text-dim: #5c4b7c;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --nav-bg: #ffffff;
+
+  --card-item-bg: #fbf8f1;
+  --card-item-hover: #fff6e8;
+  --card-item-selected: #ffeedd;
+  --card-item-expanded: #fffdf8;
+
+  /* role accents: saturated fills, dark enough for white button labels */
+  --super: #7c4dff;
+  --super-bg: var(--pu-t);
+  --super-border: #7c4dff;
+  --super-glow: 0 0 0 transparent;
+
+  --admin: #0b6ea8;
+  --admin-bg: var(--bl-t);
+  --admin-border: #0b6ea8;
+  --admin-glow: 0 0 0 transparent;
+
+  --customer: #0b7d5a;
+  --customer-bg: var(--gr-t);
+  --customer-border: #0b7d5a;
+  --customer-glow: 0 0 0 transparent;
+
+  --inven: #0e7490;
+  --inven-bg: #d8f1f7;
+  --inven-border: #0e7490;
+  --inven-glow: 0 0 0 transparent;
+
+  --sales: #c0226b;
+  --sales-bg: var(--pk-t);
+  --sales-border: #c0226b;
+  --sales-glow: 0 0 0 transparent;
+
+  /* readable accent *text* colours (used on light surfaces) */
+  --accent-green-text: #0b7a3e;
+  --accent-orange-text: #9a4a06;
+  --accent-blue-text: #0b5d8a;
+  --accent-violet-text: #5a2fc0;
+  --accent-pink-text: #b01d63;
+  --accent-red-text: #b31919;
+  --warn: #9a4a06;
+  --danger: #b31919;
+  --success: #0b7a3e;
+}
+
+/* The demo has a "dark mode" toggle wired to :root.dark-theme.
+   Keep the sticker theme coherent when it is pressed instead of half-flipping. */
+:root.dark-theme {
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: var(--ink);
+  --border-hover: var(--ink);
+  --text-white: var(--ink);
+  --text-muted: #4a3a68;
+  --text-dim: #5c4b7c;
+  --nav-bg: #ffffff;
+  --card-item-bg: #fbf8f1;
+  --card-item-hover: #fff6e8;
+  --card-item-selected: #ffeedd;
+  --card-item-expanded: #fffdf8;
+  --accent-green-text: #0b7a3e;
+  --accent-orange-text: #9a4a06;
+  --accent-blue-text: #0b5d8a;
+  --accent-violet-text: #5a2fc0;
+  --accent-pink-text: #b01d63;
+  --accent-red-text: #b31919;
+}
+
+/* ==========================================================================
+   1. Canvas — paper + 22px grid + soft radial highlight
+   ========================================================================== */
+html body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px),
+    radial-gradient(circle at 20% 0%, #fffdf7, #f1ece1 60%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   2. Top bar + demo banner
+   ========================================================================== */
+.top-nav {
+  background: #fff;
+  border-bottom: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 #3b2a6324;
+}
+
+.top-nav .nav-logo {
+  background: var(--pk);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 2px 3px 0 var(--ink);
+  color: var(--ink-2);
+  transform: rotate(-6deg);
+}
+
+.nav-title {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.nav-title span {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+/* top-bar pill widgets (zoom, theme, user, status) — they carry inline styles */
+.top-nav .zoom-ctrl,
+.top-nav .sys-status,
+.top-nav .desktop-user-info .btn {
+  background: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 999px !important;
+  color: var(--ink) !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+
+.top-nav .sys-status {
+  color: var(--accent-green-text) !important;
+  font-weight: 700;
+}
+
+.top-nav .zoom-ctrl .btn,
+.top-nav .desktop-user-info .sys-status {
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.top-nav .zoom-ctrl .btn {
+  border-radius: 8px !important;
+  min-width: 22px;
+}
+
+.top-nav .btn-ghost:hover {
+  background: var(--ye-t) !important;
+}
+
+/* demo role banner (injected by mock.js) */
+#sigma-demo-banner {
+  background: var(--ink) !important;
+  color: #f7f4ec !important;
+  border-bottom: 3px solid var(--ye) !important;
+}
+
+#sigma-demo-banner strong {
+  color: var(--ye) !important;
+}
+
+#sigma-demo-banner .guide {
+  color: #e6dff7 !important;
+}
+
+#sigma-demo-banner button {
+  background: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 999px !important;
+  color: var(--ink) !important;
+  box-shadow: 2px 2px 0 #00000040 !important;
+  font-weight: 700 !important;
+}
+
+#sigma-demo-banner button[aria-pressed="true"] {
+  background: var(--ye) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+#sigma-demo-banner button.reset {
+  background: var(--pk) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink-2) !important;
+}
+
+/* ==========================================================================
+   3. Surfaces — cards, panels, sub-panels
+   ========================================================================== */
+.card {
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 4px 5px 0 var(--ink);
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 5px 7px 0 var(--ink);
+}
+
+.card.super,
+.card.admin,
+.card.cust {
+  border-top-width: 2.5px;
+}
+
+.card-head {
+  border-bottom: 2px dashed #3b2a6340;
+}
+
+.card-title {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.head-icon {
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px;
+}
+
+.head-icon.super {
+  background: var(--pu-t);
+  color: #5a2fc0;
+}
+
+.head-icon.admin {
+  background: var(--bl-t);
+  color: #0b5d8a;
+}
+
+.head-icon.cust {
+  background: var(--gr-t);
+  color: #0b7a3e;
+}
+
+.head-icon.neutral {
+  background: #fff;
+  color: var(--ink);
+}
+
+.divider {
+  background: #3b2a6333;
+}
+
+/* order queue tiles carry inline inline styles, so they need !important */
+.order-queue-card {
+  background: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 16px !important;
+  box-shadow: 3px 4px 0 var(--ink) !important;
+}
+
+.order-queue-card:hover {
+  border-color: var(--ink) !important;
+  box-shadow: 4px 5px 0 var(--ink) !important;
+  transform: translateY(-1px);
+}
+
+/* super-admin tab tray */
+.super-admin-dashboard-tabs {
+  background: #fffdf8 !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 16px !important;
+}
+
+/* ==========================================================================
+   4. Stat / KPI boxes
+   ========================================================================== */
+.stat-box {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.stat-box:hover {
+  border-color: var(--ink);
+  box-shadow: 5px 7px 0 var(--ink);
+}
+
+.stat-box.v { background: var(--pu-t); }
+.stat-box.b { background: var(--bl-t); }
+.stat-box.g { background: var(--gr-t); }
+.stat-box.o { background: var(--or-t); }
+.stat-box.r { background: var(--pk-t); }
+
+.stat-box:before {
+  height: 0;
+}
+
+.stat-num {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.stat-lbl {
+  color: #55446f;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* ==========================================================================
+   5. Buttons — solid accent fill, 2.5px ink border, hard shadow
+   ========================================================================== */
+.btn {
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.btn:hover {
+  filter: none;
+  box-shadow: 4px 5px 0 var(--ink);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(2px, 3px);
+}
+
+.btn-ghost {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ye-t);
+  border-color: var(--ink);
+}
+
+.btn-super {
+  background: var(--pk);
+  color: var(--ink-2);
+}
+
+.btn-super:hover {
+  filter: none;
+  background: #ff70ac;
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.btn-admin {
+  background: var(--admin);
+  color: #fff;
+}
+
+.btn-cust,
+.btn-success {
+  background: var(--customer);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-warn {
+  background: var(--or);
+  color: var(--ink-2);
+}
+
+.btn-sm {
+  border-width: 2px;
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+/* buttons that carry inline gradient backgrounds (React inline styles) */
+html body button[style*="linear-gradient"],
+html body a[style*="linear-gradient"] {
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 14px !important;
+  box-shadow: 3px 4px 0 var(--ink) !important;
+}
+
+/* ==========================================================================
+   6. Chips, pills, badges
+   ========================================================================== */
+.pill {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 1px 2px 0 var(--ink);
+}
+
+.pill-violet {
+  background: var(--pu-t);
+  border-color: var(--ink);
+  color: #5a2fc0;
+}
+
+.pill-blue {
+  background: var(--bl-t);
+  border-color: var(--ink);
+  color: #0b5d8a;
+}
+
+.pill-green {
+  background: var(--gr-t);
+  border-color: var(--ink);
+  color: #0b7a3e;
+}
+
+.pill-red {
+  background: #ffe1e1;
+  border-color: var(--ink);
+  color: #b31919;
+}
+
+.pill-orange {
+  background: var(--or-t);
+  border-color: var(--ink);
+  color: #9a4a06;
+}
+
+.pill-gray {
+  background: #fff;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* avatar chips */
+.li-avatar.violet { background: var(--pu-t); color: #5a2fc0; }
+.li-avatar.blue { background: var(--bl-t); color: #0b5d8a; }
+.li-avatar.red { background: #ffe1e1; color: #b31919; }
+.li-avatar.green { background: var(--gr-t); color: #0b7a3e; }
+
+.down { color: #b31919 !important; }
+
+/* ==========================================================================
+   7. Navigation tabs, category pills, filter pills
+   ========================================================================== */
+.category-pill {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 3px 0 var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.category-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--ye-t);
+}
+
+.category-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 2px 3px 0 #3b2a6355;
+  color: #fff;
+}
+
+.marketplace-filter-pills {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.filter-pill {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.filter-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ==========================================================================
+   8. Forms
+   ========================================================================== */
+.input-field,
+.select-field,
+textarea,
+select,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+#root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+#root select,
+#root textarea {
+  border-width: 2px !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+/* inputs that live inside an already-bordered pill keep their borderless look */
+#root .search-pill-wrapper input,
+#root .marketplace-sticky-search-panel input,
+#root .marketplace-cart-quantity input,
+#root .input-plain {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#root input::placeholder,
+#root textarea::placeholder {
+  color: #6b5a8a;
+  opacity: 1;
+}
+
+.input-field:focus,
+#root input:focus,
+#root select:focus,
+#root textarea:focus {
+  outline: 2px solid var(--pu);
+  outline-offset: 1px;
+  border-color: var(--ink) !important;
+}
+
+.input-wrap i {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   9. Tables
+   ========================================================================== */
+.data-table th {
+  border-bottom: 2px solid var(--ink);
+  color: #55446f;
+  font-weight: 700;
+}
+
+.data-table td {
+  border-bottom: 1.5px dashed #3b2a6355;
+  color: var(--text-muted);
+}
+
+.data-table td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.data-table tr:hover td {
+  background: #fff6e8;
+}
+
+/* ==========================================================================
+   9b. Alerts / note boxes
+   ========================================================================== */
+.alert {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-left-width: 6px;
+  border-radius: 16px;
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.alert.info { border-left-color: var(--admin); }
+.alert.warn { border-left-color: var(--warn); }
+.alert.danger { border-left-color: var(--danger); }
+.alert.success { border-left-color: var(--success); }
+
+.alert-title {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+html body .sales-portal #mode-pos > .alert.info {
+  border: 2.5px solid var(--ink) !important;
+  border-left: 7px solid var(--pk) !important;
+  border-radius: 16px !important;
+  box-shadow: 3px 4px 0 var(--ink) !important;
+}
+
+/* ==========================================================================
+   10. Modals, toasts
+   ========================================================================== */
+.modal-container {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.modal-overlay {
+  background: #3b2a6399;
+}
+
+.modal-close-btn {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.modal-close-btn:hover {
+  background: var(--pk-t);
+  color: var(--ink);
+}
+
+.toast {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 5px 6px 0 var(--ink);
+}
+
+.toast-body .toast-title {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toast-body .toast-sub {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   11. Role headers / portal headers
+   ========================================================================== */
+.role-title h2 {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.role-title p {
+  color: var(--text-muted);
+}
+
+.role-icon-lg {
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 3px 4px 0 var(--ink);
+  color: var(--ink-2);
+}
+
+.role-icon-lg.super {
+  background: var(--pk);
+  box-shadow: 3px 4px 0 var(--ink);
+  color: var(--ink-2);
+}
+
+.role-icon-lg.admin {
+  background: var(--bl);
+  box-shadow: 3px 4px 0 var(--ink);
+  color: var(--ink-2);
+}
+
+.role-icon-lg.customer {
+  background: var(--gr);
+  box-shadow: 3px 4px 0 var(--ink);
+  color: var(--ink-2);
+}
+
+html body .sales-portal .role-header {
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+html body .sales-portal .role-header:after {
+  border: 2px dashed #3b2a6340;
+}
+
+/* invoice preview card keeps its "paper" look, but with the sticker frame */
+html body .sales-portal .pos-invoice-card,
+html body .sales-portal #mode-pos .pos-invoice-card,
+html body .marketplace-cart-invoice,
+html body .online-checkout-invoice {
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 20px !important;
+  box-shadow: 4px 5px 0 var(--ink) !important;
+}
+
+html body .sales-portal .pos-invoice-card > .card-head {
+  background: var(--ink) !important;
+  border-bottom: 2px solid var(--ink) !important;
+}
+
+/* ==========================================================================
+   12. Mobile chrome
+   ========================================================================== */
+.mobile-bottom-nav {
+  background: #fff;
+  border-top: 2.5px solid var(--ink);
+  box-shadow: 0 -4px 0 #3b2a6314;
+}
+
+.mobile-bottom-nav-item {
+  color: var(--text-muted);
+}
+
+.mobile-bottom-nav-item.active {
+  color: var(--ink);
+}
+
+.mobile-bottom-nav-item.active .icon-wrapper {
+  background: var(--pk-t);
+}
+
+.mobile-bottom-nav-item .icon-wrapper {
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.mobile-bottom-nav-item .nav-badge {
+  background: var(--pk);
+  border: 2px solid #fff;
+  color: var(--ink-2);
+}
+
+.mobile-menu-btn {
+  background: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px !important;
+  color: var(--ink) !important;
+}
+
+.page-footer {
+  margin: 18px auto 0;
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   13. Marketplace (customer) surfaces
+   ========================================================================== */
+html body .marketplace-page .marketplace-card {
+  background: #fff !important;
+  border: 2.5px solid var(--ink) !important;
+  border-radius: 20px !important;
+  box-shadow: 4px 5px 0 var(--ink) !important;
+}
+
+.marketplace-card:hover {
+  border-color: var(--ink) !important;
+  transform: translateY(-3px);
+  box-shadow: 5px 7px 0 var(--ink) !important;
+}
+
+.m-card-title {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.m-card-seller {
+  color: var(--text-dim);
+}
+
+.m-card-price {
+  color: #9a4a06;
+  font-weight: 800;
+}
+
+.m-card-price-label {
+  color: var(--text-dim);
+}
+
+.m-card-footer {
+  border-top: 2px dashed #3b2a6340;
+}
+
+.search-pill-wrapper {
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+.search-pill-wrapper input {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   14. Readability fixes for pale inline colours used inside the dashboard
+   (inline styles cannot be reached without !important)
+   ========================================================================== */
+[style*="color: rgb(52, 211, 153)"] { color: #0b7a3e !important; }
+[style*="color: rgb(248, 113, 113)"] { color: #b31919 !important; }
+[style*="color: rgb(251, 191, 36)"] { color: #7a5200 !important; }
+[style*="color: rgb(219, 234, 254)"] { color: var(--ink) !important; }
+
+/* ==========================================================================
+   15. Print — the A4 cart print stylesheet must keep working
+   ========================================================================== */
+@media print {
+  html body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+
+  .card,
+  .modal-container,
+  .toast {
+    box-shadow: none !important;
+  }
+}
