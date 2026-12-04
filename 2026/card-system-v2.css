@@ -1,0 +1,132 @@
+/* Card System v2: neutral headers, 1px borders, teal accent, accessible targets. */
+:root {
+  --card-system-header-bg: #f1f5f9;
+  --card-system-header-border: #cbd5e1;
+  --card-system-border: #94a3b8;
+  --card-system-text: #0f172a;
+  --card-system-muted: #475569;
+  --card-system-teal: #0f766e;
+  --card-system-teal-soft: #ccfbf1;
+}
+
+:root.dark-theme {
+  --card-system-header-bg: #1f2937;
+  --card-system-header-border: #475569;
+  --card-system-border: #64748b;
+  --card-system-text: #f8fafc;
+  --card-system-muted: #cbd5e1;
+  --card-system-teal: #5eead4;
+  --card-system-teal-soft: #134e4a;
+}
+
+/* Every card header shares one neutral surface and one-pixel divider. */
+.card > .card-head,
+.card .card-head,
+.pos-invoice-card > .card-head,
+.modal-header,
+.marketplace-header-row {
+  background: var(--card-system-header-bg) !important;
+  border-bottom: 1px solid var(--card-system-header-border) !important;
+  color: var(--card-system-text) !important;
+}
+
+/* Remove role-colored top rules and header icon fills from the shared header system. */
+.card.super,
+.card.admin,
+.card.cust,
+.pos-invoice-card {
+  border-top: 1px solid var(--card-system-border) !important;
+}
+
+.card-head .head-icon,
+.card-head .head-icon.super,
+.card-head .head-icon.admin,
+.card-head .head-icon.cust,
+.card-head .head-icon.neutral {
+  background: var(--card-system-teal-soft) !important;
+  border: 1px solid var(--card-system-teal) !important;
+  color: var(--card-system-teal) !important;
+}
+
+.card-head .card-title,
+.card-head .card-title * {
+  color: var(--card-system-text) !important;
+}
+
+.card-head .pill,
+.card-head .pill-violet,
+.card-head .pill-blue,
+.card-head .pill-green,
+.card-head .pill-red,
+.card-head .pill-orange,
+.card-head .pill-gray {
+  background: var(--card-system-header-bg) !important;
+  border: 1px solid var(--card-system-border) !important;
+  color: var(--card-system-text) !important;
+}
+
+/* Table headers use the same neutral gray header treatment as cards. */
+table thead,
+table thead tr,
+table thead th,
+.data-table th {
+  background: var(--card-system-header-bg) !important;
+  border: 1px solid var(--card-system-header-border) !important;
+  color: var(--card-system-text) !important;
+}
+
+table thead th,
+.data-table th {
+  min-height: 44px;
+  padding: 12px 14px !important;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.data-table td {
+  border-bottom: 1px solid var(--card-system-header-border) !important;
+}
+
+/* Teal is the sole shared interaction accent for this system. */
+.card-head a,
+.card-head button,
+.data-table a,
+.data-table button {
+  min-height: 44px;
+  border-color: var(--card-system-teal) !important;
+  color: var(--card-system-teal) !important;
+  white-space: nowrap;
+}
+
+.card-head button:hover,
+.card-head a:hover,
+.data-table button:hover,
+.data-table a:hover {
+  background: var(--card-system-teal-soft) !important;
+}
+
+/* Keep labels to one line and preserve usable tap targets on narrow screens. */
+.card-head,
+.card-head-left,
+.card-head .card-title,
+table thead th,
+.data-table th {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .card > .card-head,
+  .card .card-head,
+  .pos-invoice-card > .card-head {
+    min-height: 44px;
+    padding: 10px 12px !important;
+  }
+
+  .card-head button,
+  .card-head a,
+  .data-table button,
+  .data-table a {
+    min-height: 44px;
+  }
+}
