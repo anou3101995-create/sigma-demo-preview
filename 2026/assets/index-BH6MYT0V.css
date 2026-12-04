@@ -104,3 +104,88 @@
   .btn.hide-mobile,.btn-sm.hide-mobile{min-width:44px!important;min-height:44px!important}
 }
 /* ==== end UI ROUND 2f ==== */
+
+/* ==== UI ROUND 3: neutral tabs/chips with role colour limited to dots ==== */
+@media screen{
+  /* Shared control treatment: no coloured filler, neutral 1px border, teal bottom highlight. */
+  .nav-tabs,
+  .nav-tab,
+  .category-pill,
+  .filter-pill,
+  .role-option,
+  .pill,
+  .super-admin-dashboard-tabs,
+  .super-admin-dashboard-tabs>button{
+    border:1px solid #64748b!important;
+    border-bottom:2px solid #0f766e!important;
+    background:#f8fafc!important;
+    color:#1f2937!important;
+    min-height:44px;
+    white-space:nowrap;
+  }
+  :root.dark-theme .nav-tabs,
+  :root.dark-theme .nav-tab,
+  :root.dark-theme .category-pill,
+  :root.dark-theme .filter-pill,
+  :root.dark-theme .role-option,
+  :root.dark-theme .pill,
+  :root.dark-theme .super-admin-dashboard-tabs,
+  :root.dark-theme .super-admin-dashboard-tabs>button{
+    border-color:#64748b!important;
+    border-bottom-color:#2dd4bf!important;
+    background:#1f2937!important;
+    color:#f8fafc!important;
+  }
+  .nav-tab:hover,
+  .category-pill:hover,
+  .filter-pill:hover,
+  .role-option:hover,
+  .pill:hover,
+  .super-admin-dashboard-tabs>button:hover{
+    background:#e2e8f0!important;
+    border-color:#475569!important;
+    border-bottom-color:#0f766e!important;
+    color:#111827!important;
+  }
+  :root.dark-theme .nav-tab:hover,
+  :root.dark-theme .category-pill:hover,
+  :root.dark-theme .filter-pill:hover,
+  :root.dark-theme .role-option:hover,
+  :root.dark-theme .pill:hover,
+  :root.dark-theme .super-admin-dashboard-tabs>button:hover{
+    background:#334155!important;
+    border-color:#94a3b8!important;
+    border-bottom-color:#2dd4bf!important;
+    color:#fff!important;
+  }
+  /* Active role controls stay neutral; role identity is carried by the small dot only. */
+  .nav-tab.active-super,
+  .nav-tab.active-admin,
+  .nav-tab.active-customer,
+  .role-option.active,
+  .filter-pill.active,
+  .category-pill.active,
+  .super-admin-dashboard-tabs>button[aria-selected="true"]{
+    background:#e2e8f0!important;
+    border-color:#64748b!important;
+    border-bottom-color:#0f766e!important;
+    color:#111827!important;
+  }
+  :root.dark-theme .nav-tab.active-super,
+  :root.dark-theme .nav-tab.active-admin,
+  :root.dark-theme .nav-tab.active-customer,
+  :root.dark-theme .role-option.active,
+  :root.dark-theme .filter-pill.active,
+  :root.dark-theme .category-pill.active,
+  :root.dark-theme .super-admin-dashboard-tabs>button[aria-selected="true"]{
+    background:#334155!important;
+    border-color:#64748b!important;
+    border-bottom-color:#2dd4bf!important;
+    color:#fff!important;
+  }
+  .nav-tab .role-dot,
+  .role-option .role-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%}
+  .super-admin-dashboard-tabs{background:#f8fafc!important;border-radius:12px!important}
+  :root.dark-theme .super-admin-dashboard-tabs{background:#1f2937!important}
+}
+/* ==== end UI ROUND 3 ==== */
