@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 06:22",
+  "updated": "2026-12-04 06:34",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -71,61 +71,49 @@
       "id": "L1",
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
-      "email": "anouafg6",
       "credits": 300,
       "status": "ready",
-      "task": null,
-      "lastSeen": "2026-12-04"
+      "task": null
     },
     {
       "id": "L2",
       "account": "anou lattana",
       "profile": "Work (Profile 1)",
-      "email": "anou3.10.2026",
       "credits": 300,
       "status": "ready",
-      "task": null,
-      "lastSeen": "2026-12-04"
+      "task": null
     },
     {
       "id": "L3",
       "account": "amougmail luha",
       "profile": "Work (Profile 2)",
-      "email": "amougmail",
       "credits": 300,
       "status": "ready",
-      "task": null,
-      "lastSeen": "2026-12-04"
+      "task": null
     },
     {
       "id": "L4",
       "account": "anou3. lo",
       "profile": "Work (Profile 4)",
-      "email": "loa043955",
       "credits": 300,
       "status": "ready",
-      "task": null,
-      "lastSeen": "2026-12-04"
+      "task": null
     },
     {
       "id": "L5",
       "account": "anou3 looo",
       "profile": "Work (Profile 5)",
-      "email": "anoulooo132",
       "credits": 300,
       "status": "ready",
-      "task": null,
-      "lastSeen": "2026-12-04"
+      "task": null
     },
     {
       "id": "L6",
       "account": "anousith lattanavong",
       "profile": "Default",
-      "email": "anou3.10.1995",
       "credits": 300,
       "status": "ready",
-      "task": null,
-      "lastSeen": "2026-12-04"
+      "task": null
     }
   ]
 }
