@@ -1,0 +1,117 @@
+{
+  "updated": "2026-12-04 05:05",
+  "round": {
+    "version": 3,
+    "name": "manus 6 lane - ui polish + qa"
+  },
+  "settings": {
+    "minCredits": 50,
+    "maxParallel": 1
+  },
+  "tasks": [
+    {
+      "id": "3-1",
+      "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
+      "status": "doing",
+      "lane": "L1",
+      "result": null
+    },
+    {
+      "id": "3-2",
+      "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
+      "status": "todo",
+      "lane": null,
+      "result": null
+    },
+    {
+      "id": "3-3",
+      "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
+      "status": "todo",
+      "lane": null,
+      "result": null
+    },
+    {
+      "id": "3-4",
+      "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
+      "status": "doing",
+      "lane": "L2",
+      "result": null
+    },
+    {
+      "id": "3-5",
+      "title": "ກວດ A4 print + contrast",
+      "status": "doing",
+      "lane": "L3",
+      "result": null
+    },
+    {
+      "id": "3-6",
+      "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
+      "status": "doing",
+      "lane": "L6",
+      "result": null
+    }
+  ],
+  "lanes": [
+    {
+      "id": "L1",
+      "account": "anou231 afg",
+      "profile": "Work (Profile 6)",
+      "email": "anouafg6",
+      "credits": 300,
+      "status": "busy",
+      "task": "3-1",
+      "lastSeen": "2026-12-04"
+    },
+    {
+      "id": "L2",
+      "account": "anou lattana",
+      "profile": "Work (Profile 1)",
+      "email": "anou3.10.2026",
+      "credits": 300,
+      "status": "busy",
+      "task": "3-4",
+      "lastSeen": "2026-12-04"
+    },
+    {
+      "id": "L3",
+      "account": "amougmail luha",
+      "profile": "Work (Profile 2)",
+      "email": "amougmail",
+      "credits": 300,
+      "status": "busy",
+      "task": "3-5",
+      "lastSeen": "2026-12-04"
+    },
+    {
+      "id": "L4",
+      "account": "anou3. lo",
+      "profile": "Work (Profile 4)",
+      "email": "loa043955",
+      "credits": 300,
+      "status": "ready",
+      "task": null,
+      "lastSeen": "2026-12-04"
+    },
+    {
+      "id": "L5",
+      "account": "anou3 looo",
+      "profile": "Work (Profile 5)",
+      "email": "anoulooo132",
+      "credits": 300,
+      "status": "ready",
+      "task": null,
+      "lastSeen": "2026-12-04"
+    },
+    {
+      "id": "L6",
+      "account": "anousith lattanavong",
+      "profile": "Default",
+      "email": "anou3.10.1995",
+      "credits": 300,
+      "status": "busy",
+      "task": "3-6",
+      "lastSeen": "2026-12-04"
+    }
+  ]
+}
