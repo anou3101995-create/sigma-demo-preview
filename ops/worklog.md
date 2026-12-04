@@ -35,3 +35,6 @@
 - 2026-12-04 12:43 | amougmail luha (L3) ຮັບວຽກ 3-4: ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່
 - 2026-12-04 12:43 | Round 3 dispatch: 3-1 done (PR #17), 3-2/3-3/3-4 running on L1/L2/L3, 3-5 to 3-7 queued
 - 2026-12-04 12:48 | Round 3: 3-1 done (PR #17), 3-2 to 3-7 running on L1 (anou231afg)
+- 2026-12-04 13:02 | anou231 afg ໃຊ້ 300 credits -> ເຫຼືອ 0 (ໝົດແລ້ວ)
+- 2026-12-04 13:02 | L1 anou231 afg exhausted (0 credits, round 4 audit failed); L2 anou lattana named as next but has no saved Manus login yet
+- 2026-12-04 13:02 | Round 3 PR #17 merged; PR #18, #19 open

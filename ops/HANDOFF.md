@@ -1,7 +1,7 @@
 # Handoff - Sigma Pharma demo team
 
 Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
-Last desk update: 2026-12-04 12:48 - round 3 (manus 6 lane - ui polish + qa).
+Last desk update: 2026-12-04 13:02 - round 3 (manus 6 lane - ui polish + qa).
 
 ## Read order
 1. `ops/board.json` - one JSON object: fields
@@ -11,7 +11,7 @@ Last desk update: 2026-12-04 12:48 - round 3 (manus 6 lane - ui polish + qa).
 4. `ops/status.html` - the same data as a screen card.
 
 ## Continue the round
-- [ ] **3-2** ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px _(lane L1)_ -> brief: `ops/packets/3-2.md`
+- [ ] **3-2** ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px -> brief: `ops/packets/3-2.md`
 - [ ] **3-3** ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ _(lane L2)_ -> brief: `ops/packets/3-3.md`
 - [ ] **3-4** ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່ _(lane L3)_ -> brief: `ops/packets/3-4.md`
 - [ ] **3-5** ກວດ A4 print + contrast -> brief: `ops/packets/3-5.md`
@@ -40,7 +40,7 @@ On the desk machine use the script instead of editing by hand:
 `node chain/secretary.mjs assign <lane> <task>` -> `done <lane> "<result>"` -> `sync`.
 
 ## Credit rule
-a lane under 50 credits is exhausted; the next account continues the same task. Total now: 1800 credits across 6 lanes.
+a lane under 50 credits is exhausted; the next account continues the same task. Total now: 1500 credits across 6 lanes.
 
 ## Hard rules
 - one branch and one PR per round; never push to main

@@ -1,6 +1,6 @@
 {
   "schema": "sigma-board/1",
-  "updated": "2026-12-04 12:48",
+  "updated": "2026-12-04 13:02",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -18,15 +18,15 @@
     "no purple or magenta UI; neutral gray 1px borders, teal accent",
     "check the live demo after a merge before calling it done"
   ],
-  "credits_total": 1800,
+  "credits_total": 1500,
   "lanes": [
     {
       "id": "L1",
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-2"
+      "credits": 0,
+      "status": "exhausted",
+      "task": null
     },
     {
       "id": "L2",
@@ -83,8 +83,8 @@
     {
       "id": "3-2",
       "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "status": "doing",
-      "lane": "L1",
+      "status": "todo",
+      "lane": null,
       "branch": null,
       "pr": null,
       "result": null,
@@ -175,7 +175,7 @@
     {
       "id": "3-2",
       "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "lane": "L1",
+      "lane": null,
       "packet": "ops/packets/3-2.md"
     },
     {
