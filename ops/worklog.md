@@ -38,3 +38,4 @@
 - 2026-12-04 13:02 | anou231 afg ໃຊ້ 300 credits -> ເຫຼືອ 0 (ໝົດແລ້ວ)
 - 2026-12-04 13:02 | L1 anou231 afg exhausted (0 credits, round 4 audit failed); L2 anou lattana named as next but has no saved Manus login yet
 - 2026-12-04 13:02 | Round 3 PR #17 merged; PR #18, #19 open
+- 2026-12-04 13:09 | round 4 colour work: task 3-11 verifying (live measurement 390/1440 running), PR 17 merged ad0bac0, PR 18 & 19 open, L1 exhausted, L2 next (no saved login)

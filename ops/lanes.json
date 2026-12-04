@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-04 13:02",
+  "updated": "2026-12-04 13:09",
   "round": {
-    "version": 3,
-    "name": "manus 6 lane - ui polish + qa"
+    "version": 4,
+    "name": "colour work - module layer"
   },
   "settings": {
     "minCredits": 50,
@@ -78,6 +78,13 @@
       "status": "todo",
       "lane": null,
       "result": null
+    },
+    {
+      "id": "3-11",
+      "title": "colour layer per module (PR #20, branch feature/ui-r4-color)",
+      "status": "verifying",
+      "lane": "L2",
+      "result": "live measurement 390/1440 running; PR #18 & #19 open; PR #17 merged (main ad0bac0)"
     }
   ],
   "lanes": [
@@ -94,8 +101,9 @@
       "account": "anou lattana",
       "profile": "Work (Profile 1)",
       "credits": 300,
-      "status": "busy",
-      "task": "3-3"
+      "status": "ready",
+      "task": null,
+      "note": "no saved login"
     },
     {
       "id": "L3",
