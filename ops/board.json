@@ -1,6 +1,6 @@
 {
   "schema": "sigma-board/1",
-  "updated": "2026-12-04 06:34",
+  "updated": "2026-12-04 12:40",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -25,8 +25,8 @@
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
       "credits": 300,
-      "status": "ready",
-      "task": null
+      "status": "busy",
+      "task": "3-1"
     },
     {
       "id": "L2",
@@ -73,8 +73,8 @@
     {
       "id": "3-1",
       "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L1",
       "branch": null,
       "pr": null,
       "result": null,
@@ -149,13 +149,33 @@
       "pr": null,
       "result": "emoji camera removed from 6 bundle files, commit fda0464, branch feat/ui-round2, PR 16",
       "packet": "ops/packets/3-8.md"
+    },
+    {
+      "id": "3-9",
+      "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-9.md"
+    },
+    {
+      "id": "3-10",
+      "title": "ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-10.md"
     }
   ],
   "next": [
     {
       "id": "3-1",
       "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
-      "lane": null,
+      "lane": "L1",
       "packet": "ops/packets/3-1.md"
     },
     {
@@ -193,6 +213,18 @@
       "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
       "lane": null,
       "packet": "ops/packets/3-7.md"
+    },
+    {
+      "id": "3-9",
+      "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
+      "lane": null,
+      "packet": "ops/packets/3-9.md"
+    },
+    {
+      "id": "3-10",
+      "title": "ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ",
+      "lane": null,
+      "packet": "ops/packets/3-10.md"
     }
   ]
 }

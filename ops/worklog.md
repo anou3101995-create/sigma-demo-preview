@@ -20,3 +20,12 @@
 - 2026-12-04 06:20 | 3-8 ຈົບ (ນອກ lane): emoji camera removed from 6 bundle files commit fda0464 branch feat/ui-round2 PR
 - 2026-12-04 06:21 | 3-8 ປັບຜົນ: emoji camera removed from 6 bundle files
 - 2026-12-04 06:21 | 3-8 ປັບຜົນ: emoji camera removed from 6 bundle files, commit fda0464, branch feat/ui-round2, PR 16
+- 2026-12-04 06:41 | 3-9 ເພີ່ມວຽກ: ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)
+- 2026-12-04 06:41 | 3-10 ເພີ່ມວຽກ: ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ
+- 2026-12-04 06:41 | anou231 afg (L1) ຮັບວຽກ 3-9: ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)
+- 2026-12-04 06:41 | ເດໂມ v2 merge PR #16 -> live ອັບເດດແລ້ວ (bundle ກົງ main); ມອບ 3-9 ໃຫ້ L1 ກວດການໃຊ້ງານ
+- 2026-12-04 06:42 | anou231 afg (L1) ຢຸດກາງທາງ - 3-9 ກັບເຂົ້າຄິວ
+- 2026-12-04 06:42 | anousith lattanavong (L6) ຮັບວຽກ 3-9: ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)
+- 2026-12-04 06:44 | anousith lattanavong (L6) ຢຸດກາງທາງ - 3-9 ກັບເຂົ້າຄິວ: Chrome attach refused (browser_consent_required) + paste into Manus composer failed, not dispatched
+- 2026-12-04 12:40 | anou231 afg (L1) ຮັບວຽກ 3-1: tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ
+- 2026-12-04 12:40 | Dispatched task 3-1 to lane L1 (Manus: https://manus.im/app/mNgpsHbohGZQiwT9lrde0n)

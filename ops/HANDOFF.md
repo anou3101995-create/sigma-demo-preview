@@ -1,7 +1,7 @@
 # Handoff - Sigma Pharma demo team
 
 Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
-Last desk update: 2026-12-04 06:34 - round 3 (manus 6 lane - ui polish + qa).
+Last desk update: 2026-12-04 12:40 - round 3 (manus 6 lane - ui polish + qa).
 
 ## Read order
 1. `ops/board.json` - one JSON object: fields
@@ -11,13 +11,15 @@ Last desk update: 2026-12-04 06:34 - round 3 (manus 6 lane - ui polish + qa).
 4. `ops/status.html` - the same data as a screen card.
 
 ## Continue the round
-- [ ] **3-1** tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ -> brief: `ops/packets/3-1.md`
+- [ ] **3-1** tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ _(lane L1)_ -> brief: `ops/packets/3-1.md`
 - [ ] **3-2** ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px -> brief: `ops/packets/3-2.md`
 - [ ] **3-3** ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ -> brief: `ops/packets/3-3.md`
 - [ ] **3-4** ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່ -> brief: `ops/packets/3-4.md`
 - [ ] **3-5** ກວດ A4 print + contrast -> brief: `ops/packets/3-5.md`
 - [ ] **3-6** ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ) -> brief: `ops/packets/3-6.md`
 - [ ] **3-7** ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons) -> brief: `ops/packets/3-7.md`
+- [ ] **3-9** ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ) -> brief: `ops/packets/3-9.md`
+- [ ] **3-10** ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ -> brief: no brief yet - ask the lead for one
 
 For a task you take:
 1. Branch from `main`: `feature/task-<task-id>`. Never work on `main`.

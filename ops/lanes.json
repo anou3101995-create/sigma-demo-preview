@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 06:34",
+  "updated": "2026-12-04 12:40",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -12,8 +12,8 @@
     {
       "id": "3-1",
       "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L1",
       "result": null
     },
     {
@@ -64,6 +64,20 @@
       "status": "done",
       "lane": null,
       "result": "emoji camera removed from 6 bundle files, commit fda0464, branch feat/ui-round2, PR 16"
+    },
+    {
+      "id": "3-9",
+      "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
+      "status": "todo",
+      "lane": null,
+      "result": null
+    },
+    {
+      "id": "3-10",
+      "title": "ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ",
+      "status": "todo",
+      "lane": null,
+      "result": null
     }
   ],
   "lanes": [
@@ -72,8 +86,8 @@
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
       "credits": 300,
-      "status": "ready",
-      "task": null
+      "status": "busy",
+      "task": "3-1"
     },
     {
       "id": "L2",
