@@ -1,7 +1,7 @@
 # Handoff - Sigma Pharma demo team
 
 Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
-Last desk update: 2026-12-04 06:20 - round 3 (manus 6 lane - ui polish + qa).
+Last desk update: 2026-12-04 06:21 - round 3 (manus 6 lane - ui polish + qa).
 
 ## Read order
 1. `ops/board.json` - one JSON object: fields
@@ -24,6 +24,11 @@ For a task you take:
 2. Do only that task's files; do not edit files another task owns.
 3. Open **one** PR into `main`. Never merge, never deploy; the Owner merges.
 4. Return: branch name, files changed, diff or findings, screenshots 1440 / 390 / 360.
+
+## Where the code stands
+- `main` = the live demo https://anou3101995-create.github.io/sigma-demo-preview/2026/ - it changes only after a PR is merged.
+- Open PRs: https://github.com/anou3101995-create/sigma-demo-preview/pulls?q=is%3Apr+is%3Aopen
+- One PR per round; do not merge and do not deploy, the Owner merges.
 
 ## Write back
 Only the data files on branch `ops/secretary-log` change:

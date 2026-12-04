@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 06:20",
+  "updated": "2026-12-04 06:21",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -63,7 +63,7 @@
       "title": "ລົບ emoji ກ້ອງ (broken glyph) ອອກຈາກປ້າຍ Cart/ສະແກນ",
       "status": "done",
       "lane": null,
-      "result": "emoji camera removed from 6 bundle files commit fda0464 branch feat/ui-round2 PR"
+      "result": "emoji camera removed from 6 bundle files"
     }
   ],
   "lanes": [
