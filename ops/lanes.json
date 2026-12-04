@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 05:38",
+  "updated": "2026-12-04 06:09",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -56,6 +56,13 @@
       "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
       "status": "doing",
       "lane": "L4",
+      "result": null
+    },
+    {
+      "id": "3-8",
+      "title": "ລົບ emoji ກ້ອງ (broken glyph) ອອກຈາກປ້າຍ Cart/ສະແກນ",
+      "status": "todo",
+      "lane": null,
       "result": null
     }
   ],
