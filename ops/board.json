@@ -1,6 +1,6 @@
 {
   "schema": "sigma-board/1",
-  "updated": "2026-12-04 12:40",
+  "updated": "2026-12-04 12:43",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -26,23 +26,23 @@
       "profile": "Work (Profile 6)",
       "credits": 300,
       "status": "busy",
-      "task": "3-1"
+      "task": "3-2"
     },
     {
       "id": "L2",
       "account": "anou lattana",
       "profile": "Work (Profile 1)",
       "credits": 300,
-      "status": "ready",
-      "task": null
+      "status": "busy",
+      "task": "3-3"
     },
     {
       "id": "L3",
       "account": "amougmail luha",
       "profile": "Work (Profile 2)",
       "credits": 300,
-      "status": "ready",
-      "task": null
+      "status": "busy",
+      "task": "3-4"
     },
     {
       "id": "L4",
@@ -73,18 +73,18 @@
     {
       "id": "3-1",
       "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
-      "status": "doing",
+      "status": "done",
       "lane": "L1",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "3-1 DONE PR #17 feature/ui-r3-3-1 commit e30879c",
       "packet": "ops/packets/3-1.md"
     },
     {
       "id": "3-2",
       "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L1",
       "branch": null,
       "pr": null,
       "result": null,
@@ -93,8 +93,8 @@
     {
       "id": "3-3",
       "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L2",
       "branch": null,
       "pr": null,
       "result": null,
@@ -103,8 +103,8 @@
     {
       "id": "3-4",
       "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L3",
       "branch": null,
       "pr": null,
       "result": null,
@@ -173,27 +173,21 @@
   ],
   "next": [
     {
-      "id": "3-1",
-      "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
-      "lane": "L1",
-      "packet": "ops/packets/3-1.md"
-    },
-    {
       "id": "3-2",
       "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "lane": null,
+      "lane": "L1",
       "packet": "ops/packets/3-2.md"
     },
     {
       "id": "3-3",
       "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
-      "lane": null,
+      "lane": "L2",
       "packet": "ops/packets/3-3.md"
     },
     {
       "id": "3-4",
       "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
-      "lane": null,
+      "lane": "L3",
       "packet": "ops/packets/3-4.md"
     },
     {
