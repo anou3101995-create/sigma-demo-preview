@@ -1,0 +1,198 @@
+{
+  "schema": "sigma-board/1",
+  "updated": "2026-12-04 06:20",
+  "round": {
+    "version": 3,
+    "name": "manus 6 lane - ui polish + qa"
+  },
+  "repo": {
+    "name": "anou3101995-create/sigma-demo-preview",
+    "target_branch": "main",
+    "live": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
+    "ops_branch": "ops/secretary-log"
+  },
+  "rules": [
+    "one branch and one PR per round; never push to main",
+    "lanes never merge and never deploy",
+    "a lane under 50 credits is exhausted; the next account continues the same task",
+    "no purple or magenta UI; neutral gray 1px borders, teal accent",
+    "check the live demo after a merge before calling it done"
+  ],
+  "credits_total": 1800,
+  "lanes": [
+    {
+      "id": "L1",
+      "account": "anou231 afg",
+      "profile": "Work (Profile 6)",
+      "credits": 300,
+      "status": "ready",
+      "task": null
+    },
+    {
+      "id": "L2",
+      "account": "anou lattana",
+      "profile": "Work (Profile 1)",
+      "credits": 300,
+      "status": "ready",
+      "task": null
+    },
+    {
+      "id": "L3",
+      "account": "amougmail luha",
+      "profile": "Work (Profile 2)",
+      "credits": 300,
+      "status": "ready",
+      "task": null
+    },
+    {
+      "id": "L4",
+      "account": "anou3. lo",
+      "profile": "Work (Profile 4)",
+      "credits": 300,
+      "status": "ready",
+      "task": null
+    },
+    {
+      "id": "L5",
+      "account": "anou3 looo",
+      "profile": "Work (Profile 5)",
+      "credits": 300,
+      "status": "ready",
+      "task": null
+    },
+    {
+      "id": "L6",
+      "account": "anousith lattanavong",
+      "profile": "Default",
+      "credits": 300,
+      "status": "ready",
+      "task": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "3-1",
+      "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-1.md"
+    },
+    {
+      "id": "3-2",
+      "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-2.md"
+    },
+    {
+      "id": "3-3",
+      "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-3.md"
+    },
+    {
+      "id": "3-4",
+      "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-4.md"
+    },
+    {
+      "id": "3-5",
+      "title": "ກວດ A4 print + contrast",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-5.md"
+    },
+    {
+      "id": "3-6",
+      "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-6.md"
+    },
+    {
+      "id": "3-7",
+      "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
+      "status": "todo",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": null,
+      "packet": "ops/packets/3-7.md"
+    },
+    {
+      "id": "3-8",
+      "title": "ລົບ emoji ກ້ອງ (broken glyph) ອອກຈາກປ້າຍ Cart/ສະແກນ",
+      "status": "done",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": "emoji camera removed from 6 bundle files commit fda0464 branch feat/ui-round2 PR",
+      "packet": "ops/packets/3-8.md"
+    }
+  ],
+  "next": [
+    {
+      "id": "3-1",
+      "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
+      "lane": null,
+      "packet": "ops/packets/3-1.md"
+    },
+    {
+      "id": "3-2",
+      "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
+      "lane": null,
+      "packet": "ops/packets/3-2.md"
+    },
+    {
+      "id": "3-3",
+      "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
+      "lane": null,
+      "packet": "ops/packets/3-3.md"
+    },
+    {
+      "id": "3-4",
+      "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
+      "lane": null,
+      "packet": "ops/packets/3-4.md"
+    },
+    {
+      "id": "3-5",
+      "title": "ກວດ A4 print + contrast",
+      "lane": null,
+      "packet": "ops/packets/3-5.md"
+    },
+    {
+      "id": "3-6",
+      "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
+      "lane": null,
+      "packet": "ops/packets/3-6.md"
+    },
+    {
+      "id": "3-7",
+      "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
+      "lane": null,
+      "packet": "ops/packets/3-7.md"
+    }
+  ]
+}

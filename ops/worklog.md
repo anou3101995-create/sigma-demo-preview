@@ -11,3 +11,10 @@
 - 2026-12-04 05:38 | ເຈົ້າສັ່ງລົບໂລໂກອອກໝົດ: ມອບ 3-7 ໃຫ້ L4 (anou3. lo)
 - 2026-12-04 06:09 | 3-8 ເພີ່ມວຽກ: ລົບ emoji ກ້ອງ (broken glyph) ອອກຈາກປ້າຍ Cart/ສະແກນ
 - 2026-12-04 06:09 | 3-8 ແກ້ແລ້ວໂດຍ build lane: ລົບ emoji ກ້ອງ 6 ໄຟລ໌ bundle, commit fda0464, branch feat/ui-round2 (PR #16)
+- 2026-12-04 06:20 | anou231 afg (L1) ຢຸດກາງທາງ - 3-1 ກັບເຂົ້າຄິວ
+- 2026-12-04 06:20 | anou lattana (L2) ຢຸດກາງທາງ - 3-4 ກັບເຂົ້າຄິວ
+- 2026-12-04 06:20 | amougmail luha (L3) ຢຸດກາງທາງ - 3-5 ກັບເຂົ້າຄິວ
+- 2026-12-04 06:20 | anou3. lo (L4) ຢຸດກາງທາງ - 3-7 ກັບເຂົ້າຄິວ
+- 2026-12-04 06:20 | anou3 looo (L5) ຢຸດກາງທາງ
+- 2026-12-04 06:20 | anousith lattanavong (L6) ຢຸດກາງທາງ - 3-6 ກັບເຂົ້າຄິວ
+- 2026-12-04 06:20 | 3-8 ຈົບ (ນອກ lane): emoji camera removed from 6 bundle files commit fda0464 branch feat/ui-round2 PR

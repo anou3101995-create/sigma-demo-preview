@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04 06:09",
+  "updated": "2026-12-04 06:20",
   "round": {
     "version": 3,
     "name": "manus 6 lane - ui polish + qa"
@@ -12,8 +12,8 @@
     {
       "id": "3-1",
       "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
-      "status": "doing",
-      "lane": "L1",
+      "status": "todo",
+      "lane": null,
       "result": null
     },
     {
@@ -33,37 +33,37 @@
     {
       "id": "3-4",
       "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
-      "status": "doing",
-      "lane": "L2",
+      "status": "todo",
+      "lane": null,
       "result": null
     },
     {
       "id": "3-5",
       "title": "ກວດ A4 print + contrast",
-      "status": "doing",
-      "lane": "L3",
+      "status": "todo",
+      "lane": null,
       "result": null
     },
     {
       "id": "3-6",
       "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "status": "doing",
-      "lane": "L6",
+      "status": "todo",
+      "lane": null,
       "result": null
     },
     {
       "id": "3-7",
       "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
-      "status": "doing",
-      "lane": "L4",
+      "status": "todo",
+      "lane": null,
       "result": null
     },
     {
       "id": "3-8",
       "title": "ລົບ emoji ກ້ອງ (broken glyph) ອອກຈາກປ້າຍ Cart/ສະແກນ",
-      "status": "todo",
+      "status": "done",
       "lane": null,
-      "result": null
+      "result": "emoji camera removed from 6 bundle files commit fda0464 branch feat/ui-round2 PR"
     }
   ],
   "lanes": [
@@ -73,8 +73,8 @@
       "profile": "Work (Profile 6)",
       "email": "anouafg6",
       "credits": 300,
-      "status": "busy",
-      "task": "3-1",
+      "status": "ready",
+      "task": null,
       "lastSeen": "2026-12-04"
     },
     {
@@ -83,8 +83,8 @@
       "profile": "Work (Profile 1)",
       "email": "anou3.10.2026",
       "credits": 300,
-      "status": "busy",
-      "task": "3-4",
+      "status": "ready",
+      "task": null,
       "lastSeen": "2026-12-04"
     },
     {
@@ -93,8 +93,8 @@
       "profile": "Work (Profile 2)",
       "email": "amougmail",
       "credits": 300,
-      "status": "busy",
-      "task": "3-5",
+      "status": "ready",
+      "task": null,
       "lastSeen": "2026-12-04"
     },
     {
@@ -103,8 +103,8 @@
       "profile": "Work (Profile 4)",
       "email": "loa043955",
       "credits": 300,
-      "status": "busy",
-      "task": "3-7",
+      "status": "ready",
+      "task": null,
       "lastSeen": "2026-12-04"
     },
     {
@@ -123,8 +123,8 @@
       "profile": "Default",
       "email": "anou3.10.1995",
       "credits": 300,
-      "status": "busy",
-      "task": "3-6",
+      "status": "ready",
+      "task": null,
       "lastSeen": "2026-12-04"
     }
   ]

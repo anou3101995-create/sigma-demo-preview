@@ -1,0 +1,46 @@
+# Handoff - Sigma Pharma demo team
+
+Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
+Last desk update: 2026-12-04 06:20 - round 3 (manus 6 lane - ui polish + qa).
+
+## Read order
+1. `ops/board.json` - one JSON object: fields
+   `schema, updated, round, repo, rules, credits_total, lanes[], tasks[], next[]`.
+2. `ops/packets/<task>.md` - the exact brief for a task (English, for lane models).
+3. `ops/worklog.md` - append-only history, newest line last.
+4. `ops/status.html` - the same data as a screen card.
+
+## Continue the round
+- [ ] **3-1** tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ -> brief: `ops/packets/3-1.md`
+- [ ] **3-2** ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px -> brief: `ops/packets/3-2.md`
+- [ ] **3-3** ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ -> brief: `ops/packets/3-3.md`
+- [ ] **3-4** ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່ -> brief: `ops/packets/3-4.md`
+- [ ] **3-5** ກວດ A4 print + contrast -> brief: `ops/packets/3-5.md`
+- [ ] **3-6** ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ) -> brief: `ops/packets/3-6.md`
+- [ ] **3-7** ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons) -> brief: `ops/packets/3-7.md`
+
+For a task you take:
+1. Branch from `main`: `feature/task-<task-id>`. Never work on `main`.
+2. Do only that task's files; do not edit files another task owns.
+3. Open **one** PR into `main`. Never merge, never deploy; the Owner merges.
+4. Return: branch name, files changed, diff or findings, screenshots 1440 / 390 / 360.
+
+## Write back
+Only the data files on branch `ops/secretary-log` change:
+- set the task `status` (`todo` -> `doing` -> `done`) and `result`, `branch`, `pr` in `ops/board.json`;
+- append one line to `ops/worklog.md`: `- YYYY-MM-DD HH:MM | <lane> <task> <result>`.
+
+On the desk machine use the script instead of editing by hand:
+`node chain/secretary.mjs assign <lane> <task>` -> `done <lane> "<result>"` -> `sync`.
+
+## Credit rule
+a lane under 50 credits is exhausted; the next account continues the same task. Total now: 1800 credits across 6 lanes.
+
+## Hard rules
+- one branch and one PR per round; never push to main
+- lanes never merge and never deploy
+- a lane under 50 credits is exhausted; the next account continues the same task
+- no purple or magenta UI; neutral gray 1px borders, teal accent
+- check the live demo after a merge before calling it done
+- never touch production, Cloudflare/D1, payments or customer data.
+- secrets never go into these files.
