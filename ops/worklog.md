@@ -40,3 +40,4 @@
 - 2026-12-04 13:02 | Round 3 PR #17 merged; PR #18, #19 open
 - 2026-12-04 13:09 | round 4 colour work: task 3-11 verifying (live measurement 390/1440 running), PR 17 merged ad0bac0, PR 18 & 19 open, L1 exhausted, L2 next (no saved login)
 - 2026-12-04 13:12 | task 3-11 revised by Owner: no all-pill filter rows, no dark navy panel; filters become 8px tabs with filled active state, primary button solid accent 10px radius, pills only for promo/status. Lane: subagent on branch feature/ui-r4-color for PR #20.
+- 2026-12-04 13:21 | Owner rejected boxed-chip and dark invoice panel; design brief saved at Shared/ops/reports/r4-design-brief.md. Subagents running: color-r4.css (branch feature/ui-r4-color, PR #20), audit at Shared/ops/reports/r4-audit.md. Task 3-11 verifying.
