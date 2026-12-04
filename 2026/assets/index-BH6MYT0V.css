@@ -104,3 +104,105 @@
   .btn.hide-mobile,.btn-sm.hide-mobile{min-width:44px!important;min-height:44px!important}
 }
 /* ==== end UI ROUND 2f ==== */
+
+
+/* ==== UI ROUND 3: Lao button labels at 360px ==== */
+@media screen {
+  /* Keep every actionable label on one line and preserve a real 44px tap target. */
+  button,
+  .btn,
+  .btn-sm,
+  .btn-xs,
+  a.btn {
+    min-width:44px!important;
+    min-height:44px!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    flex-shrink:0!important;
+    border:1px solid #cbd5e1;
+  }
+  /* Teal remains the only accent introduced by this round; borders stay neutral. */
+  .btn-success,
+  .btn-cust,
+  .marketplace-mobile-action.primary {
+    border-color:#0f766e!important;
+  }
+  .btn-ghost,
+  .btn-sm,
+  .btn-xs,
+  button[aria-label] {
+    border-color:#cbd5e1!important;
+  }
+  /* Demo role-switch buttons are not covered by the compiled app classes. */
+  #sigma-demo-banner.sigma-demo-bar button {
+    min-width:44px!important;
+    min-height:44px!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+    flex:0 0 auto!important;
+    border:1px solid #64748b!important;
+  }
+  /* Let narrow rows wrap between buttons, never inside a Lao label. */
+  .card-head,
+  .card-head>div:last-child,
+  .modal-card .card-head,
+  .stock-in-modal-footer,
+  .stock-in-modal-footer>div,
+  .mobile-card-actions,
+  .marketplace-mobile-actions,
+  .m-card-footer>div:last-child {
+    min-width:0;
+    flex-wrap:wrap!important;
+  }
+}
+@media screen and (max-width:420px) {
+  /* Full-width action rows give long Lao labels their own 44px-high line. */
+  .card-head .btn,
+  .card-head button,
+  .card-body>.btn,
+  .modal-card .btn,
+  .stock-in-modal-footer .btn,
+  .mobile-card-actions .btn,
+  .marketplace-mobile-action,
+  .m-card-footer .btn {
+    width:100%!important;
+    max-width:100%!important;
+    flex:1 1 100%!important;
+    min-width:44px!important;
+  }
+  .m-card-footer,
+  .m-card-footer>div:last-child,
+  .mobile-card-actions,
+  .marketplace-mobile-actions {
+    gap:8px!important;
+  }
+  #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions {
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
+  #sigma-demo-banner.sigma-demo-bar button {
+    width:100%;
+    min-width:44px!important;
+  }
+}
+/* ==== end UI ROUND 3 ==== */
+
+
+/* ==== UI ROUND 3b: nested Lao labels ==== */
+@media screen {
+  button.filter-pill,
+  .filter-pill,
+  .mobile-bottom-nav-item,
+  .mobile-bottom-nav-item .nav-label {
+    min-width:44px!important;
+    min-height:44px!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+  }
+}
+/* ==== end UI ROUND 3b ==== */
