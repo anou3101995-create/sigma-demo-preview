@@ -39,3 +39,4 @@
 - 2026-12-04 13:02 | L1 anou231 afg exhausted (0 credits, round 4 audit failed); L2 anou lattana named as next but has no saved Manus login yet
 - 2026-12-04 13:02 | Round 3 PR #17 merged; PR #18, #19 open
 - 2026-12-04 13:09 | round 4 colour work: task 3-11 verifying (live measurement 390/1440 running), PR 17 merged ad0bac0, PR 18 & 19 open, L1 exhausted, L2 next (no saved login)
+- 2026-12-04 13:12 | task 3-11 revised by Owner: no all-pill filter rows, no dark navy panel; filters become 8px tabs with filled active state, primary button solid accent 10px radius, pills only for promo/status. Lane: subagent on branch feature/ui-r4-color for PR #20.
