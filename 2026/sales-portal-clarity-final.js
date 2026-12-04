@@ -27,10 +27,10 @@
     .sales-portal input::placeholder, .sales-portal textarea::placeholder { color: #64748b !important; opacity: 1; }
     .sales-portal .btn-ghost { color: #1e293b !important; border-color: #64748b !important; background: #ffffff !important; }
     .sales-portal .btn-super, .sales-portal .btn-primary { background: #0f4c81 !important; color: #ffffff !important; }
-    .sales-portal .card { border-color: #94a3b8 !important; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
+    .sales-portal .card { border-color: #e5e7eb !important; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
     .sales-portal .card, .sales-portal .pos-invoice-card {
       background: #ffffff !important; color: #0f172a !important;
-      border-color: #94a3b8 !important;
+      border-color: #e5e7eb !important;
     }
     .sales-portal .card-head { background: #f8fafc !important; color: #0f172a !important; }
     .sales-portal .pill, .sales-portal .btn[style*="linear-gradient"],
@@ -116,10 +116,10 @@
       color: #0f172a !important;
       padding: 20px !important;
     }
-    .sales-portal .pos-invoice-card .card-body [style*="color"],
+    .sales-portal .pos-invoice-card .card-body [style*="color"]:not(.pill):not(.btn),
     .sales-portal .pos-invoice-card .section-label,
     .sales-portal .pos-invoice-card label,
-    .sales-portal .pos-invoice-card span,
+    .sales-portal .pos-invoice-card span:not(.pill):not(.btn),
     .sales-portal .pos-invoice-card p {
       color: #0f172a !important;
     }
