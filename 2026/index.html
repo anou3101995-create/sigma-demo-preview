@@ -16,10 +16,11 @@
     <script src="/sigma-demo-preview/2026/mock.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script type="module" crossorigin src="/sigma-demo-preview/2026/assets/index-BxeUL7Jt.js"></script>
-    <link rel="stylesheet" crossorigin href="/sigma-demo-preview/2026/assets/index-BH6MYT0V.css">
+    <link rel="stylesheet" crossorigin href="/sigma-demo-preview/2026/assets/index-BH6MYT0V.css?v=r2">
   </head>
   <body>
     <div id="root"></div>
+    <!-- Helpers load once, after #root, before the demo strip script runs. -->
     <script src="/sigma-demo-preview/2026/contact-admin-settings.js"></script>
     <script src="/sigma-demo-preview/2026/sales-portal-clarity-final.js"></script>
     <style id="sigma-demo-chrome">
@@ -28,7 +29,7 @@
       #sigma-demo-banner.sigma-demo-bar .sigma-demo-badge{flex:none;padding:2px 6px;border-radius:4px;background:rgba(68,197,139,.14);border:1px solid rgba(68,197,139,.45);color:#8af0bb;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1.5}
       #sigma-demo-banner.sigma-demo-bar .sigma-demo-note{color:#c3d2df;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{display:flex;align-items:center;gap:4px;flex:none}
-      #sigma-demo-banner.sigma-demo-bar button{background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#dbe6ef;padding:4px 8px;font:600 11px/1.4 Phetsarath,system-ui,sans-serif;cursor:pointer}
+      #sigma-demo-banner.sigma-demo-bar button{background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#dbe6ef;padding:4px 8px;font:600 11px/1.4 Phetsarath,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
       #sigma-demo-banner.sigma-demo-bar button:hover{background:rgba(255,255,255,.08)}
       #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]{background:#13734f;border-color:#54d69b;color:#fff}
       #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:8px;border-color:rgba(194,123,135,.5);color:#f2cbd1}
@@ -40,67 +41,8 @@
         #sigma-demo-banner.sigma-demo-bar button{padding:4px 7px;font-size:10.5px}
         #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:0}
       }
-    </style>
-    <script>
-      (function () {
-        function buildDemoStrip() {
-          var bar = document.getElementById('sigma-demo-banner');
-          if (!bar || bar.dataset.sigmaProChrome === 'ready') return;
-          var buttons = bar.querySelectorAll('button');
-          if (!buttons.length) return;
-          bar.dataset.sigmaProChrome = 'ready';
-          bar.className = 'sigma-demo-bar';
-          var left = document.createElement('div');
-          left.className = 'sigma-demo-left';
-          var badge = document.createElement('span');
-          badge.className = 'sigma-demo-badge';
-          badge.textContent = 'DEMO';
-          var note = document.createElement('span');
-          note.className = 'sigma-demo-note';
-          note.textContent = 'ຂໍ້ມູນຕົວຢ່າງ · ບໍ່ເຊື່ອມຕໍ່ລະບົບຈິງ';
-          left.appendChild(badge);
-          left.appendChild(note);
-          var actions = document.createElement('div');
-          actions.className = 'sigma-demo-actions';
-          Array.prototype.forEach.call(buttons, function (btn) {
-            if (btn.className.indexOf('reset') >= 0) btn.classList.add('sigma-demo-reset');
-            actions.appendChild(btn);
-          });
-          bar.textContent = '';
-          bar.appendChild(left);
-          bar.appendChild(actions);
-        }
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildDemoStrip);
-        else buildDemoStrip();
-        var tries = 0;
-        var timer = setInterval(function () {
-          buildDemoStrip();
-          var bar = document.getElementById('sigma-demo-banner');
-          if (tries++ > 40 || (bar && bar.dataset.sigmaProChrome === 'ready')) clearInterval(timer);
-        }, 100);
-      })();
-    </script>
-  <div id="root"></div>
-    <script src="/sigma-demo-preview/2026/contact-admin-settings.js"></script>
-    <script src="/sigma-demo-preview/2026/sales-portal-clarity-final.js"></script>
-    <style id="sigma-demo-chrome">
-      #sigma-demo-banner.sigma-demo-bar{max-width:none;width:100%;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:#132338;color:#fff;font:600 12px/1.35 Phetsarath,system-ui,sans-serif;border-bottom:1px solid rgba(68,197,139,.35)}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-left{display:flex;align-items:center;gap:8px;min-width:0}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-badge{flex:none;padding:2px 6px;border-radius:4px;background:rgba(68,197,139,.14);border:1px solid rgba(68,197,139,.45);color:#8af0bb;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1.5}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-note{color:#c3d2df;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{display:flex;align-items:center;gap:4px;flex:none}
-      #sigma-demo-banner.sigma-demo-bar button{background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#dbe6ef;padding:4px 8px;font:600 11px/1.4 Phetsarath,system-ui,sans-serif;cursor:pointer}
-      #sigma-demo-banner.sigma-demo-bar button:hover{background:rgba(255,255,255,.08)}
-      #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]{background:#13734f;border-color:#54d69b;color:#fff}
-      #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:8px;border-color:rgba(194,123,135,.5);color:#f2cbd1}
-      @media(max-width:760px){
-        #sigma-demo-banner.sigma-demo-bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
-        #sigma-demo-banner.sigma-demo-bar .sigma-demo-left{width:100%}
-        #sigma-demo-banner.sigma-demo-bar .sigma-demo-note{font-size:10.5px}
-        #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{width:100%;flex-wrap:wrap;gap:4px}
-        #sigma-demo-banner.sigma-demo-bar button{padding:4px 7px;font-size:10.5px}
-        #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:0}
-      }
+      /* ROLE STRIP (round 2): real tap targets — 44px high, readable 13px label. */
+      #sigma-demo-banner.sigma-demo-bar button{min-height:44px;font-size:13px;padding:6px 10px;white-space:nowrap}
     </style>
     <script>
       (function () {
