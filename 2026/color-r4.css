@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Round 4 - colour layer (module accents, professional, not one flat hue)
+   Loaded after the app stylesheet. Neutral surfaces and 1px gray borders stay;
+   colour returns in small repeated blocks: icon tiles, one primary action per
+   view, state chips, section accents.
+   ========================================================================== */
+
+:root {
+  --r4-sales: #0d9488;
+  --r4-sales-2: #14b8a6;
+  --r4-analytics: #4f46e5;
+  --r4-analytics-2: #6366f1;
+  --r4-stock: #d97706;
+  --r4-stock-2: #f59e0b;
+  --r4-dispatch: #0284c7;
+  --r4-dispatch-2: #38bdf8;
+  --r4-customer: #7c3aed;
+  --r4-customer-2: #a78bfa;
+  --r4-it: #475569;
+  --r4-danger: #dc2626;
+  --r4-success: #059669;
+  --r4-ink: #0f172a;
+}
+
+/* ---------- brand mark ---------- */
+.nav-logo {
+  background: linear-gradient(135deg, var(--r4-sales), var(--r4-analytics)) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, .28);
+}
+
+/* ---------- role header ---------- */
+.role-icon-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--r4-customer), var(--r4-analytics));
+  color: #fff !important;
+  border: 0;
+}
+.role-title { color: var(--r4-ink); }
+
+/* ---------- stat tiles ---------- */
+.stat-box {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--r4-sales), var(--r4-sales-2));
+}
+.stat-box:nth-child(2) .stat-icon { background: linear-gradient(135deg, var(--r4-analytics), var(--r4-analytics-2)); }
+.stat-box:nth-child(3) .stat-icon { background: linear-gradient(135deg, var(--r4-stock), var(--r4-stock-2)); }
+.stat-box:nth-child(4) .stat-icon { background: linear-gradient(135deg, var(--r4-dispatch), var(--r4-dispatch-2)); }
+.stat-num { color: var(--r4-ink); font-weight: 800; }
+.stat-lbl { color: #475569; }
+
+/* ---------- cards ---------- */
+.card {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+  background: #f8fafc;
+  border-radius: 12px 12px 0 0;
+}
+.head-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--r4-analytics), var(--r4-analytics-2));
+}
+.card:nth-of-type(2) .head-icon { background: linear-gradient(135deg, var(--r4-sales), var(--r4-sales-2)); }
+.card:nth-of-type(3) .head-icon { background: linear-gradient(135deg, var(--r4-stock), var(--r4-stock-2)); }
+.card-title { color: var(--r4-ink); font-weight: 800; }
+
+/* thin accent line so a column of cards reads by module, without a wash */
+.order-queue-card {
+  border-left: 4px solid var(--r4-dispatch);
+  border-radius: 10px;
+}
+
+/* ---------- chips / pills ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(15, 23, 42, .10);
+  background: #f1f5f9;
+  color: #334155;
+  white-space: nowrap;
+}
+.pill-orange {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+.pill-blue {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #075985;
+}
+.pill-ghost {
+  background: #fff;
+  border-color: rgba(15, 23, 42, .12);
+  color: #475569;
+}
+/* optional solid promo chip, used for pre-order / campaign states */
+.pill-promo {
+  background: linear-gradient(135deg, var(--r4-customer), var(--r4-analytics));
+  border: 0;
+  color: #fff;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  border-radius: 10px;
+  min-height: 40px;
+  font-weight: 700;
+  border: 1px solid rgba(15, 23, 42, .12);
+  background: #fff;
+  color: #1f2937;
+}
+.btn:hover { border-color: rgba(15, 23, 42, .24); }
+
+.btn-admin {
+  background: linear-gradient(135deg, var(--r4-sales), var(--r4-sales-2)) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+.btn-super {
+  background: linear-gradient(135deg, var(--r4-analytics), var(--r4-analytics-2)) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+.btn-ghost {
+  background: #fff !important;
+  color: #334155 !important;
+}
+.btn-ghost:hover { background: #f8fafc !important; }
+.btn-block { width: 100%; }
+
+/* solid rounded pill for one-off promo actions (pre-order, campaigns) */
+.btn-promo {
+  border-radius: 999px !important;
+  padding: 0 20px !important;
+  min-height: 44px;
+  background: linear-gradient(135deg, var(--r4-customer), var(--r4-analytics)) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, .28);
+}
+.btn-promo:hover { filter: brightness(1.06); }
+
+/* ---------- tabs / segmented controls ---------- */
+.super-admin-dashboard-tabs button,
+.category-pill {
+  border: 1px solid rgba(15, 23, 42, .10) !important;
+  background: #fff !important;
+  color: #334155 !important;
+  border-radius: 999px !important;
+  min-height: 40px;
+}
+.super-admin-dashboard-tabs button:hover,
+.category-pill:hover { border-color: rgba(15, 23, 42, .22) !important; }
+.super-admin-dashboard-tabs button.active,
+.super-admin-dashboard-tabs button[aria-selected="true"],
+.category-pill.active,
+.category-pill[aria-pressed="true"] {
+  background: #ecfdf5 !important;
+  border-color: var(--r4-sales) !important;
+  color: #065f46 !important;
+  font-weight: 800 !important;
+}
+
+/* ---------- safe small screens ---------- */
+@media (max-width: 430px) {
+  .stat-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .head-icon { width: 30px; height: 30px; }
+  .pill { height: 24px; font-size: 11px; padding: 0 8px; }
+  .btn-promo { min-height: 44px; padding: 0 14px !important; }
+}
+
+/* colour must never bleed into print */
+@media print {
+  .nav-logo, .stat-icon, .head-icon, .role-icon-lg, .btn-promo {
+    background: #fff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+}
