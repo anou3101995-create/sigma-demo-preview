@@ -43,3 +43,4 @@
 - 2026-12-04 13:21 | Owner rejected boxed-chip and dark invoice panel; design brief saved at Shared/ops/reports/r4-design-brief.md. Subagents running: color-r4.css (branch feature/ui-r4-color, PR #20), audit at Shared/ops/reports/r4-audit.md. Task 3-11 verifying.
 - 2026-12-05 06:27 | 2026-12-05 | browser session restored: all 6 Google accounts still signed in; Manus switched from L1 (0 credits) to L2 anou lattana (300 credits); yesterday tabs reopened per lane in Chrome profiles (L1 5, L2 3, L3 3, L4 4, L5 4, L6 3)
 - 2026-12-05 07:16 | R4 badges: solid status chips (blue/amber) landed on feature/ui-r4-color, commit 4227564, PR #20 updated; 1440+390 checked, no overflow.
+- 2026-12-05 07:56 | R4 badges v2: all remaining bordered chips made solid (DEMO, stock, commission, mode, POS header, preview notice); filters now plain text tabs. New helper 2026/solid-badges.js for inline-styled chips. Commit 5ed68e0 on PR #20.
