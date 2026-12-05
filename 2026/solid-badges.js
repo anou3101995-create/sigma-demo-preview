@@ -27,6 +27,10 @@
   /* classes whose look color-r4.css already decides */
   var OWNED = /(^|[\s_-])(pill|sys-status|status-chip|status-badge|order-status|chip|badge|m-badge|stock-qty-badge|nav-badge|sigma-demo-badge|mode-switcher-btn|category-pill|filter-pill|role-option|stock-in-section-number|desktop-user-info)([\s_-]|$)/;
 
+  /* a bare coloured status word (no fill, no border) gets the same badge
+     treatment as the reference bar: solid fill, bold white text, 8px radius */
+  var STATUS_WORD = /^(ລໍຖ້າ|ລໍຖ້າຈັດສົ່ງ|ລໍຖ້າແພັກ|ລໍຖ້າຊຳລະ|ລໍຖ້າກວດ|ສົ່ງແລ້ວ|ຈັດສົ່ງແລ້ວ|ສຳເລັດ|ສຳເລັດແລ້ວ|ຍົກເລີກ|ຍົກເລີກແລ້ວ|ຊຳລະແລ້ວ|ຄ້າງຊຳລະ|ໝົດອາຍຸ|ໝົດສະຕັອກ|ໃກ້ໝົດ|ມີໃນສາງ|ປົກກະຕິ|ອອນລາຍ|ອອບໄລນ໌|ປິດອໍເດີ|ຢືນຢັນແລ້ວ|pending|paid|unpaid|cancelled|completed|shipped|delivered|active|inactive|online|offline|draft|expired)$/i;
+
   var SKIP_TAGS = /^(BUTTON|INPUT|SELECT|TEXTAREA|OPTION|LABEL|I|IMG|SVG|PATH|CANVAS|A)$/;
 
   function parseColor(v) {
@@ -78,8 +82,7 @@
   }
 
   function paint(el) {
-    if (!isChip(el)) return;
-    var cs = getComputedStyle(el);
+    if (!isChip(el)) return;    var cs = getComputedStyle(el);
     var bg = parseColor(cs.backgroundColor);
     var solid = bg && bg.a >= 0.9 && lum(bg) < 0.72;
     el.style.setProperty('border', '0', 'important');
@@ -102,11 +105,38 @@
     for (var i = 0; i < kids.length; i++) kids[i].style.setProperty('color', '#fff', 'important');
   }
 
+  function paintPlain(el) {
+    if (el.nodeType !== 1) return;
+    var t = (el.textContent || '').trim();
+    if (!t || t.length > 24 || !STATUS_WORD.test(t)) return;
+    if (el.children.length > 1) return;
+    if (el.closest('button, a, input, select, textarea, #sigma-demo-banner, .pill, .badge')) return;
+    if (OWNED.test(String(el.className || ''))) return;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || el.offsetParent === null) return;
+    if ((parseFloat(cs.fontSize) || 0) > 13) return;
+    if ((parseInt(cs.fontWeight, 10) || 400) < 600) return;
+    var bg = parseColor(cs.backgroundColor);
+    if (bg && bg.a > 0.05) return;            /* already has a fill */
+    if ((parseFloat(cs.borderTopWidth) || 0) > 0) return;
+    var fg = parseColor(cs.color);
+    if (!fg || lum(fg) > 0.6) return;         /* needs a semantic colour */
+    el.style.setProperty('display', 'inline-flex', 'important');
+    el.style.setProperty('align-items', 'center', 'important');
+    el.style.setProperty('padding', '2px 8px', 'important');
+    el.style.setProperty('border-radius', '8px', 'important');
+    el.style.setProperty('background', pickColor(el, t), 'important');
+    el.style.setProperty('color', '#fff', 'important');
+    el.style.setProperty('font-weight', '700', 'important');
+  }
+
   var pending = false;
   function sweep() {
     pending = false;
     var nodes = document.querySelectorAll('[style]');
     for (var i = 0; i < nodes.length; i++) paint(nodes[i]);
+    var plain = document.querySelectorAll('span, div, strong, b');
+    for (var j = 0; j < plain.length; j++) paintPlain(plain[j]);
   }
   function schedule() {
     if (pending) return;
