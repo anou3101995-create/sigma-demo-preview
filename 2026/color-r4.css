@@ -102,41 +102,143 @@
   border-radius: 10px;
 }
 
-/* ---------- chips / pills ---------- */
-.pill {
+/* ---------- status badges / chips (Owner rule, round 4) ----------
+   Solid fill, bold white text, 8-10px radius, no border, no outline, no
+   gradient. Colour carries the meaning:
+     blue   = admin / online / active / info
+     green  = success / paid / delivered / completed
+     amber  = pending / waiting / processing / low stock
+     red    = cancelled / overdue / failed / out of stock
+     slate  = neutral / draft / plain tag
+   Only badges (span/div .pill) are filled. Clickable .pill buttons are
+   filters, so they stay plain text with an accent underline (see tabs
+   section below) - never a row of filled chips.
+   The [class] attribute keeps these rules ahead of the neutralised
+   chip block the app stylesheet applies in round 3. */
+:root {
+  --r4-blue: #0b6ead;
+  --r4-green: #047857;
+  --r4-amber: #b45309;
+  --r4-red: #b91c1c;
+  --r4-slate: #334155;
+}
+
+html body span.pill[class],
+html body div.pill[class],
+html body .sys-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  border: 1px solid rgba(15, 23, 42, .10);
-  background: #f1f5f9;
-  color: #334155;
-  white-space: nowrap;
+  gap: 5px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 22px;
+  padding: 2px 9px;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--r4-slate) !important;
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: none !important;
+  vertical-align: middle;
 }
-.pill-orange {
-  background: #fef3c7;
-  border-color: #fcd34d;
-  color: #92400e;
+html body span.pill[class] i,
+html body div.pill[class] i,
+html body .sys-status i { color: #fff !important; }
+
+/* blue - admin, online, active, account context */
+html body span.pill[class].pill-blue,
+html body span.pill[class].pill-violet,
+html body span.pill[class].pill-purple,
+html body div.pill[class].pill-blue,
+html body div.pill[class].pill-violet,
+html body div.pill[class].pill-purple { background: var(--r4-blue) !important; }
+
+/* green - success, paid, delivered, in stock */
+html body span.pill[class].pill-green,
+html body div.pill[class].pill-green { background: var(--r4-green) !important; }
+
+/* amber - pending, waiting, pre-order, low stock */
+html body span.pill[class].pill-orange,
+html body div.pill[class].pill-orange { background: var(--r4-amber) !important; }
+
+/* red - cancelled, failed, expired, out of stock */
+html body span.pill[class].pill-red,
+html body div.pill[class].pill-red { background: var(--r4-red) !important; }
+
+/* slate - neutral tag, draft, plain label */
+html body span.pill[class].pill-ghost,
+html body span.pill[class].pill-gray,
+html body div.pill[class].pill-ghost,
+html body div.pill[class].pill-gray { background: var(--r4-slate) !important; }
+
+/* online indicator in the top bar */
+html body .sys-status {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--r4-blue) !important;
+  color: #fff !important;
 }
-.pill-blue {
-  background: #e0f2fe;
-  border-color: #7dd3fc;
-  color: #075985;
+html body .sys-status .dot {
+  width: 6px;
+  height: 6px;
+  background: #fff !important;
 }
-.pill-ghost {
-  background: #fff;
-  border-color: rgba(15, 23, 42, .12);
-  color: #475569;
+
+/* marketplace product state badges */
+html body .m-badge {
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fff !important;
+  background: var(--r4-slate) !important;
 }
-/* optional solid promo chip, used for pre-order / campaign states */
-.pill-promo {
-  background: linear-gradient(135deg, var(--r4-customer), var(--r4-analytics));
-  border: 0;
-  color: #fff;
+html body .m-badge.type-retail { background: var(--r4-green) !important; }
+html body .m-badge.type-auction { background: var(--r4-amber) !important; }
+html body .m-badge.commission { background: var(--r4-slate) !important; }
+html body .marketplace-page .m-badge.type-retail,
+html body .marketplace-product-type-badge.is-retail {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .marketplace-page .m-badge.type-auction,
+html body .marketplace-product-type-badge.is-preorder {
+  background: var(--r4-amber) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .stock-qty-badge {
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 800;
+  color: #fff !important;
+  background: var(--r4-slate) !important;
+}
+html body .marketplace-page .stock-qty-badge.in-stock {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .marketplace-page .stock-qty-badge.out-of-stock {
+  background: var(--r4-red) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+/* neutral chip that sits in the dark POS invoice header */
+html body .sales-portal .pos-invoice-card .card-head span.pill[class] {
+  background: var(--r4-slate) !important;
+  border: 0 !important;
+  color: #fff !important;
 }
 
 /* ---------- buttons ---------- */
@@ -200,6 +302,60 @@
   font-weight: 800 !important;
 }
 
+/* ---------- solid status badges (Owner 2026-12-05) ----------
+   Bordered white chips read as a template. Status badges are a solid fill
+   with bold white text and a 8-10px radius; colour carries the meaning. */
+.pill,
+.sys-status,
+.status-chip,
+.status-badge,
+.order-status,
+.chip,
+.badge {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.pill { background: #475569 !important; }
+.pill-blue { background: #0b6ead !important; }
+.pill-green { background: #047857 !important; }
+.pill-orange { background: #b45309 !important; }
+.pill-violet,
+.pill-purple { background: #4338ca !important; }
+.pill-ghost { background: #475569 !important; }
+
+.pill i,
+.sys-status i,
+.status-chip i,
+.order-status i { color: #fff !important; }
+
+/* top-bar account badge: "Preview Admin (Admin)" as one solid blue badge */
+.desktop-user-info {
+  background: #0b6ead !important;
+  color: #fff !important;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-weight: 700 !important;
+}
+.desktop-user-info i,
+.desktop-user-info span,
+.desktop-user-info a { color: #fff !important; }
+
+/* system status: one solid blue badge, white dot */
+.sys-status {
+  background: #0b6ead !important;
+  color: #fff !important;
+  padding: 5px 12px !important;
+}
+.sys-status .dot {
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
 /* ---------- safe small screens ---------- */
 @media (max-width: 430px) {
   .stat-icon { width: 34px; height: 34px; border-radius: 10px; }
@@ -214,5 +370,10 @@
     background: #fff !important;
     color: #111827 !important;
     box-shadow: none !important;
+  }
+  .pill, .sys-status, .desktop-user-info, .status-chip, .status-badge, .order-status {
+    background: #fff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
   }
 }
