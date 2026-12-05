@@ -234,11 +234,75 @@ html body .marketplace-page .stock-qty-badge.out-of-stock {
   border: 0 !important;
   color: #fff !important;
 }
-/* neutral chip that sits in the dark POS invoice header */
-html body .sales-portal .pos-invoice-card .card-head span.pill[class] {
+/* neutral chip that sits in the dark POS invoice header (colour variants keep
+   their own meaning colour) */
+html body .sales-portal .pos-invoice-card .card-head span.pill[class]:not(.pill-blue):not(.pill-green):not(.pill-orange):not(.pill-red):not(.pill-violet):not(.pill-purple) {
   background: var(--r4-slate) !important;
   border: 0 !important;
   color: #fff !important;
+}
+
+/* every remaining bordered chip in the app, made solid (Owner 2026-12-05) */
+html body .sigma-demo-badge {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  font-weight: 800 !important;
+}
+html body .stock-in-section-number {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .stock-qty-badge.in-stock { background: var(--r4-green) !important; border: 0 !important; color: #fff !important; }
+html body .stock-qty-badge.low-stock { background: var(--r4-amber) !important; border: 0 !important; color: #fff !important; }
+html body .stock-qty-badge.out-of-stock { background: var(--r4-red) !important; border: 0 !important; color: #fff !important; }
+html body .nav-badge {
+  background: var(--r4-red) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .mode-switcher-btn {
+  background: var(--r4-blue) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+html body .mode-switcher-btn.desktop-btn { background: var(--r4-analytics) !important; }
+html body span.pill[class].pill-primary,
+html body div.pill[class].pill-primary { background: var(--r4-green) !important; }
+
+/* the sales helper stylesheet paints the POS header chips light grey with a
+   border using a four-class selector; this block outranks it. */
+html body .sales-portal span.pill[class][class],
+html body .sales-portal div.pill[class][class] {
+  border: 0 !important;
+  color: #fff !important;
+  background: var(--r4-slate) !important;
+}
+html body .sales-portal span.pill[class][class].pill-blue,
+html body .sales-portal div.pill[class][class].pill-blue { background: var(--r4-blue) !important; }
+html body .sales-portal span.pill[class][class].pill-green,
+html body .sales-portal div.pill[class][class].pill-green { background: var(--r4-green) !important; }
+html body .sales-portal span.pill[class][class].pill-orange,
+html body .sales-portal div.pill[class][class].pill-orange { background: var(--r4-amber) !important; }
+html body .sales-portal span.pill[class][class].pill-red,
+html body .sales-portal div.pill[class][class].pill-red { background: var(--r4-red) !important; }
+html body .sales-portal span.pill[class][class].pill-violet,
+html body .sales-portal span.pill[class][class].pill-purple,
+html body .sales-portal div.pill[class][class].pill-violet,
+html body .sales-portal div.pill[class][class].pill-purple { background: var(--r4-analytics) !important; }
+
+/* the "PREVIEW ONLY - NO PAYMENT" notice is injected later by the sales
+   helper stylesheet, so it needs a heavier selector to win. */
+html body .marketplace-cart-footer::before,
+html body .online-checkout-footer::before {
+  background: var(--r4-amber) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
 }
 
 /* ---------- buttons ---------- */
@@ -263,10 +327,12 @@ html body .sales-portal .pos-invoice-card .card-head span.pill[class] {
   color: #fff !important;
 }
 .btn-ghost {
-  background: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
   color: #334155 !important;
+  box-shadow: none !important;
 }
-.btn-ghost:hover { background: #f8fafc !important; }
+.btn-ghost:hover { background: #eef2f7 !important; color: #0f172a !important; }
 .btn-block { width: 100%; }
 
 /* solid rounded pill for one-off promo actions (pre-order, campaigns) */
@@ -281,25 +347,34 @@ html body .sales-portal .pos-invoice-card .card-head span.pill[class] {
 }
 .btn-promo:hover { filter: brightness(1.06); }
 
-/* ---------- tabs / segmented controls ---------- */
+/* ---------- tabs / segmented controls ----------
+   Filters read as plain text tabs: no border, no box, no radius.
+   Active = ink text plus a 2px accent underline. */
 .super-admin-dashboard-tabs button,
-.category-pill {
-  border: 1px solid rgba(15, 23, 42, .10) !important;
-  background: #fff !important;
-  color: #334155 !important;
-  border-radius: 999px !important;
+.category-pill,
+.filter-pill {
+  border: 0 !important;
+  background: transparent !important;
+  color: #475569 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   min-height: 40px;
+  font-weight: 700;
 }
 .super-admin-dashboard-tabs button:hover,
-.category-pill:hover { border-color: rgba(15, 23, 42, .22) !important; }
+.category-pill:hover,
+.filter-pill:hover { color: #0f172a !important; background: transparent !important; }
 .super-admin-dashboard-tabs button.active,
 .super-admin-dashboard-tabs button[aria-selected="true"],
 .category-pill.active,
-.category-pill[aria-pressed="true"] {
-  background: #ecfdf5 !important;
-  border-color: var(--r4-sales) !important;
-  color: #065f46 !important;
+.category-pill[aria-pressed="true"],
+.filter-pill.active {
+  background: transparent !important;
+  border: 0 !important;
+  color: #0f172a !important;
   font-weight: 800 !important;
+  box-shadow: inset 0 -2px 0 var(--r4-sales) !important;
+  border-radius: 0 !important;
 }
 
 /* ---------- solid status badges (Owner 2026-12-05) ----------
