@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 04:26",
+  "updated": "2026-12-07 04:35",
   "round": {
     "version": 4,
     "name": "colour work - module layer"
@@ -47,8 +47,8 @@
     {
       "id": "3-6",
       "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L1",
       "result": null
     },
     {
@@ -92,9 +92,10 @@
       "id": "L1",
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
-      "credits": 0,
-      "status": "exhausted",
-      "task": null
+      "credits": 300,
+      "status": "busy",
+      "task": "3-6",
+      "note": "Free plan refilled to 300, verified on manus.im 2026-12-07"
     },
     {
       "id": "L2",

@@ -1,6 +1,6 @@
 {
   "schema": "sigma-board/1",
-  "updated": "2026-12-07 04:26",
+  "updated": "2026-12-07 04:35",
   "round": {
     "version": 4,
     "name": "colour work - module layer"
@@ -18,15 +18,15 @@
     "no purple or magenta UI; neutral gray 1px borders, teal accent",
     "check the live demo after a merge before calling it done"
   ],
-  "credits_total": 1500,
+  "credits_total": 1800,
   "lanes": [
     {
       "id": "L1",
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
-      "credits": 0,
-      "status": "exhausted",
-      "task": null
+      "credits": 300,
+      "status": "busy",
+      "task": "3-6"
     },
     {
       "id": "L2",
@@ -123,8 +123,8 @@
     {
       "id": "3-6",
       "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L1",
       "branch": null,
       "pr": null,
       "result": null,
@@ -209,7 +209,7 @@
     {
       "id": "3-6",
       "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "lane": null,
+      "lane": "L1",
       "packet": "ops/packets/3-6.md"
     },
     {

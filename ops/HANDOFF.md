@@ -1,7 +1,7 @@
 # Handoff - Sigma Pharma demo team
 
 Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
-Last desk update: 2026-12-07 04:26 - round 4 (colour work - module layer).
+Last desk update: 2026-12-07 04:35 - round 4 (colour work - module layer).
 
 ## Read order
 1. `ops/board.json` - one JSON object: fields
@@ -15,7 +15,7 @@ Last desk update: 2026-12-07 04:26 - round 4 (colour work - module layer).
 - [ ] **3-3** ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ _(lane L2)_ -> brief: `ops/packets/3-3.md`
 - [ ] **3-4** ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່ _(lane L3)_ -> brief: `ops/packets/3-4.md`
 - [ ] **3-5** ກວດ A4 print + contrast _(lane L5)_ -> brief: `ops/packets/3-5.md`
-- [ ] **3-6** ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ) -> brief: `ops/packets/3-6.md`
+- [ ] **3-6** ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ) _(lane L1)_ -> brief: `ops/packets/3-6.md`
 - [ ] **3-7** ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons) _(lane L2)_ -> brief: `ops/packets/3-7.md`
 - [ ] **3-9** ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ) _(lane L6)_ -> brief: `ops/packets/3-9.md`
 - [ ] **3-10** ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ -> brief: no brief yet - ask the lead for one
@@ -40,7 +40,7 @@ On the desk machine use the script instead of editing by hand:
 `node chain/secretary.mjs assign <lane> <task>` -> `done <lane> "<result>"` -> `sync`.
 
 ## Credit rule
-a lane under 50 credits is exhausted; the next account continues the same task. Total now: 1500 credits across 6 lanes.
+a lane under 50 credits is exhausted; the next account continues the same task. Total now: 1800 credits across 6 lanes.
 
 ## Hard rules
 - one branch and one PR per round; never push to main
