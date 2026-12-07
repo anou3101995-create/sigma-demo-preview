@@ -1,0 +1,246 @@
+/* Task 3-2 — narrow Lao labels and touch targets. Loaded after color-r4.css. */
+:root {
+  --r3n-accent: var(--r4-sales, #0d9488);
+}
+
+/* Keep Lao labels intact; allow wrapping at natural word boundaries rather than
+   breaking glyph sequences or hiding the end of an action label. */
+html body button,
+html body a,
+html body [role="button"],
+html body [role="tab"],
+html body .category-pill,
+html body .filter-pill {
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  text-overflow: clip !important;
+}
+
+/* Interactive controls have a reliable 44px minimum touch area. */
+html body button,
+html body a,
+html body [role="button"],
+html body [role="tab"],
+html body input[type="button"],
+html body input[type="submit"],
+html body select {
+  min-height: 49px !important;
+  box-sizing: border-box;
+}
+html body button,
+html body [role="button"],
+html body [role="tab"],
+html body input[type="button"],
+html body input[type="submit"] {
+  min-width: 49px !important;
+}
+html body button.btn.btn-super.btn-block {
+  height: auto !important;
+  min-height: 49px !important;
+}
+html body .modal-close-btn { min-width: 49px !important; min-height: 49px !important; }
+
+/* Plain-text tabs and filters: no pill shell; active state is ink + underline. */
+html body .super-admin-dashboard-tabs,
+html body .nav-tabs,
+html body .marketplace-filter-pills {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body .super-admin-dashboard-tabs button,
+html body .nav-tab,
+html body .category-pill,
+html body .filter-pill {
+  min-height: 49px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  padding: 8px 10px !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+}
+html body .super-admin-dashboard-tabs button.active,
+html body .super-admin-dashboard-tabs button[aria-selected="true"],
+html body .nav-tab[class*="active"],
+html body .category-pill.active,
+html body .category-pill[aria-pressed="true"],
+html body .filter-pill.active {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 -2px 0 var(--r3n-accent) !important;
+}
+html body .marketplace-filter-pills .filter-pill { flex: 1 1 auto; }
+html body .sales-portal .category-pill,
+html body .marketplace-page .category-pill {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body .sales-portal .category-pill.active,
+html body .marketplace-page .category-pill.active {
+  color: #0f172a !important;
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--r3n-accent) !important;
+}
+html body .analytics-portal { --r3n-accent: var(--r4-analytics, #4f46e5); }
+html body .inventory-portal { --r3n-accent: var(--r4-stock, #d97706); }
+html body .dispatch-portal { --r3n-accent: var(--r4-dispatch, #0284c7); }
+html body .customer-portal,
+html body .marketplace-page { --r3n-accent: var(--r4-customer, #7c3aed); }
+html body .itsupport-portal { --r3n-accent: var(--r4-it, #475569); }
+
+/* The preview role switcher is navigation, not a row of outlined chips. */
+html body #sigma-demo-banner.sigma-demo-bar {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+html body #sigma-demo-banner .sigma-demo-note { color: #475569 !important; }
+html body #sigma-demo-banner .sigma-demo-actions button {
+  min-width: 49px !important;
+  min-height: 49px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+  padding: 8px 10px !important;
+}
+html body #sigma-demo-banner .sigma-demo-actions button[aria-pressed="true"] {
+  color: #0f172a !important;
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--r3n-accent) !important;
+  font-weight: 800 !important;
+}
+html body #sigma-demo-banner .sigma-demo-actions button.sigma-demo-reset { color: #475569 !important; }
+
+/* Flatten any inherited gradient action to a solid module accent. */
+html body button[style*="linear-gradient"] { background-image: none !important; box-shadow: none !important; border-radius: 9px !important; }
+html body .sales-portal button[style*="linear-gradient"] { background-color: var(--r4-sales, #0d9488) !important; color: #fff !important; }
+html body .super-admin-portal button[style*="linear-gradient"],
+html body .analytics-portal button[style*="linear-gradient"] { background-color: var(--r4-analytics, #4f46e5) !important; color: #fff !important; }
+html body .inventory-portal button[style*="linear-gradient"] { background-color: var(--r4-stock, #d97706) !important; color: #fff !important; }
+html body .dispatch-portal button[style*="linear-gradient"] { background-color: var(--r4-dispatch, #0284c7) !important; color: #fff !important; }
+html body .customer-portal button[style*="linear-gradient"],
+html body .marketplace-page button[style*="linear-gradient"] { background-color: var(--r4-customer, #7c3aed) !important; color: #fff !important; }
+html body .itsupport-portal button[style*="linear-gradient"] { background-color: var(--r4-it, #475569) !important; color: #fff !important; }
+
+/* No document-level horizontal scrolling; preserve intentional inner scrollers. */
+html,
+html body,
+html body #root,
+html body .app-root,
+html body .page-wrapper,
+html body .role-portal {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+html,
+html body { overflow-x: clip !important; }
+html body #root,
+html body .app-root,
+html body .page-wrapper,
+html body .role-portal { overflow-x: clip; }
+html body img,
+html body video,
+html body canvas,
+html body svg { max-width: 100%; }
+
+/* Narrow POS/online mode selector (the wrapper is the inline-gradient mode row). */
+@media (max-width: 430px) {
+  html body .sales-portal div:has(> button.btn[style*="linear-gradient"]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-bottom: 16px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  html body .sales-portal div:has(> button.btn[style*="linear-gradient"]) > button.btn {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 3px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 64px !important;
+    padding: 8px 6px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    background-image: none !important;
+    background-color: transparent !important;
+    color: #0f172a !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+  html body .sales-portal div:has(> button.btn[style*="linear-gradient"]) > button.btn[style*="linear-gradient"] {
+    background-color: var(--r4-sales, #0d9488) !important;
+    color: #fff !important;
+  }
+  html body .sales-portal div:has(> button.btn[style*="linear-gradient"]) > button.btn > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+  }
+  html body .sales-portal div:has(> button.btn[style*="linear-gradient"]) > button.btn i {
+    display: none !important;
+  }
+
+  /* Flex/grid children must be allowed to shrink rather than widen the page. */
+  html body .role-portal,
+  html body .role-portal > *,
+  html body .sales-portal > *,
+  html body .super-admin-portal > *,
+  html body .admin-portal > *,
+  html body .itsupport-portal > *,
+  html body .customer-portal > * {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+  html body .super-admin-dashboard-tabs,
+  html body .category-scroll-container {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html body .category-scroll-container {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body .category-pill { flex: 0 0 auto; }
+  html body .marketplace-filter-pills { display: flex !important; flex-wrap: wrap; }
+  html body .btn,
+  html body a.btn,
+  html body button.btn,
+  html body .btn-sm,
+  html body .btn-xs {
+    height: auto;
+    white-space: normal !important;
+    line-height: 1.35 !important;
+  }
+}
+
+@media print {
+  html, html body { overflow: visible !important; }
+}
