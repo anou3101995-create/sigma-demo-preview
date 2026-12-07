@@ -50,3 +50,5 @@
 - 2026-12-07 04:20 | anousith lattanavong (L6) ຮັບວຽກ 3-9: ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)
 - 2026-12-07 04:20 | anou lattana (L2) ຮັບວຽກ 3-7: ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)
 - 2026-12-07 04:21 | R4 dispatch: L2->3-7 header/invoice/icons, L4->3-2 narrow Lao labels 360px, L5->3-5 A4 print+contrast, L6->3-9 live functional QA, L3 keeps 3-4. Hermes CLI blocked by Application Control, desk driven directly. PR #20 verification running.
+- 2026-12-07 04:26 | 3-11 ຈົບ (ນອກ lane): PR #20 merged to main 21767f5 after gate fix 15e138d: gradients and coloured glow removed. Live verified 200, colour layer v=r13 present, 1440 screenshot checked.
+- 2026-12-07 04:26 | R4 merge: PR #20 squash 21767f5 into main. Gate fix on branch (solid accents, no gradient/glow). Live /2026/ 200 and colour layer loaded, 1440 verified visually; 390 still has the pre-existing horizontal overflow which lanes 3-2/3-4 own. Manus tasks created so far: 3-7 (L2 header/invoice/icons), 3-2 (L4 narrow Lao labels). Awaiting 3-5 (L5) and 3-9 (L6).

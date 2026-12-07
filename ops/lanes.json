@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 04:21",
+  "updated": "2026-12-07 04:26",
   "round": {
     "version": 4,
     "name": "colour work - module layer"
@@ -82,9 +82,9 @@
     {
       "id": "3-11",
       "title": "colour layer per module (PR #20, branch feature/ui-r4-color)",
-      "status": "verifying",
-      "lane": "L2",
-      "result": "live measurement 390/1440 running; PR #18 & #19 open; PR #17 merged (main ad0bac0)"
+      "status": "done",
+      "lane": null,
+      "result": "PR #20 merged to main 21767f5 after gate fix 15e138d: gradients and coloured glow removed. Live verified 200, colour layer v=r13 present, 1440 screenshot checked."
     }
   ],
   "lanes": [

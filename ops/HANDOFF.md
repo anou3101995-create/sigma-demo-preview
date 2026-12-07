@@ -1,7 +1,7 @@
 # Handoff - Sigma Pharma demo team
 
 Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
-Last desk update: 2026-12-07 04:21 - round 4 (colour work - module layer).
+Last desk update: 2026-12-07 04:26 - round 4 (colour work - module layer).
 
 ## Read order
 1. `ops/board.json` - one JSON object: fields
@@ -19,7 +19,6 @@ Last desk update: 2026-12-07 04:21 - round 4 (colour work - module layer).
 - [ ] **3-7** ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons) _(lane L2)_ -> brief: `ops/packets/3-7.md`
 - [ ] **3-9** ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ) _(lane L6)_ -> brief: `ops/packets/3-9.md`
 - [ ] **3-10** ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ -> brief: no brief yet - ask the lead for one
-- [ ] **3-11** colour layer per module (PR #20, branch feature/ui-r4-color) _(lane L2)_ -> brief: no brief yet - ask the lead for one
 
 For a task you take:
 1. Branch from `main`: `feature/task-<task-id>`. Never work on `main`.
