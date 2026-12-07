@@ -45,3 +45,8 @@
 - 2026-12-05 07:16 | R4 badges: solid status chips (blue/amber) landed on feature/ui-r4-color, commit 4227564, PR #20 updated; 1440+390 checked, no overflow.
 - 2026-12-05 07:56 | R4 badges v2: all remaining bordered chips made solid (DEMO, stock, commission, mode, POS header, preview notice); filters now plain text tabs. New helper 2026/solid-badges.js for inline-styled chips. Commit 5ed68e0 on PR #20.
 - 2026-12-05 11:30 | R4 badges v3: Admin order page (Owner screenshot) verified - no bordered chips left; plain status words now solid badges via solid-badges.js. Commit d8b9b36 on PR #20. Lanes out of credit, so OpenCode did it directly.
+- 2026-12-07 04:20 | anou3. lo (L4) ຮັບວຽກ 3-2: ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px
+- 2026-12-07 04:20 | anou3 looo (L5) ຮັບວຽກ 3-5: ກວດ A4 print + contrast
+- 2026-12-07 04:20 | anousith lattanavong (L6) ຮັບວຽກ 3-9: ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)
+- 2026-12-07 04:20 | anou lattana (L2) ຮັບວຽກ 3-7: ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)
+- 2026-12-07 04:21 | R4 dispatch: L2->3-7 header/invoice/icons, L4->3-2 narrow Lao labels 360px, L5->3-5 A4 print+contrast, L6->3-9 live functional QA, L3 keeps 3-4. Hermes CLI blocked by Application Control, desk driven directly. PR #20 verification running.

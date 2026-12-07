@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05 11:30",
+  "updated": "2026-12-07 04:21",
   "round": {
     "version": 4,
     "name": "colour work - module layer"
@@ -19,8 +19,8 @@
     {
       "id": "3-2",
       "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L4",
       "result": null
     },
     {
@@ -40,8 +40,8 @@
     {
       "id": "3-5",
       "title": "ກວດ A4 print + contrast",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L5",
       "result": null
     },
     {
@@ -54,8 +54,8 @@
     {
       "id": "3-7",
       "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L2",
       "result": null
     },
     {
@@ -68,8 +68,8 @@
     {
       "id": "3-9",
       "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
-      "status": "todo",
-      "lane": null,
+      "status": "doing",
+      "lane": "L6",
       "result": null
     },
     {
@@ -101,8 +101,8 @@
       "account": "anou lattana",
       "profile": "Work (Profile 1)",
       "credits": 300,
-      "status": "ready",
-      "task": null,
+      "status": "busy",
+      "task": "3-7",
       "note": "no saved login"
     },
     {
@@ -118,24 +118,24 @@
       "account": "anou3. lo",
       "profile": "Work (Profile 4)",
       "credits": 300,
-      "status": "ready",
-      "task": null
+      "status": "busy",
+      "task": "3-2"
     },
     {
       "id": "L5",
       "account": "anou3 looo",
       "profile": "Work (Profile 5)",
       "credits": 300,
-      "status": "ready",
-      "task": null
+      "status": "busy",
+      "task": "3-5"
     },
     {
       "id": "L6",
       "account": "anousith lattanavong",
       "profile": "Default",
       "credits": 300,
-      "status": "ready",
-      "task": null
+      "status": "busy",
+      "task": "3-9"
     }
   ]
 }
