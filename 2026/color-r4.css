@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Round 4 - colour layer (module accents, professional, not one flat hue)
+   Loaded after the app stylesheet. Neutral surfaces and 1px gray borders stay;
+   colour returns in small repeated blocks: icon tiles, one primary action per
+   view, state chips, section accents.
+   ========================================================================== */
+
+:root {
+  --r4-sales: #0d9488;
+  --r4-sales-2: #14b8a6;
+  --r4-analytics: #4f46e5;
+  --r4-analytics-2: #6366f1;
+  --r4-stock: #d97706;
+  --r4-stock-2: #f59e0b;
+  --r4-dispatch: #0284c7;
+  --r4-dispatch-2: #38bdf8;
+  --r4-customer: #7c3aed;
+  --r4-customer-2: #a78bfa;
+  --r4-it: #475569;
+  --r4-danger: #dc2626;
+  --r4-success: #059669;
+  --r4-ink: #0f172a;
+}
+
+/* ---------- brand mark ---------- */
+.nav-logo {
+  background: var(--r4-sales) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none;
+}
+
+/* ---------- role header ---------- */
+.role-icon-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--r4-customer);
+  color: #fff !important;
+  border: 0;
+}
+.role-title { color: var(--r4-ink); }
+
+/* ---------- stat tiles ---------- */
+.stat-box {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #fff !important;
+  background: var(--r4-sales);
+}
+.stat-box:nth-child(2) .stat-icon { background: var(--r4-analytics); }
+.stat-box:nth-child(3) .stat-icon { background: var(--r4-stock); }
+.stat-box:nth-child(4) .stat-icon { background: var(--r4-dispatch); }
+.stat-num { color: var(--r4-ink); font-weight: 800; }
+.stat-lbl { color: #475569; }
+
+/* ---------- cards ---------- */
+.card {
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+  background: #f8fafc;
+  border-radius: 12px 12px 0 0;
+}
+.head-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: #fff !important;
+  background: var(--r4-analytics);
+}
+.card:nth-of-type(2) .head-icon { background: var(--r4-sales); }
+.card:nth-of-type(3) .head-icon { background: var(--r4-stock); }
+.card-title { color: var(--r4-ink); font-weight: 800; }
+
+/* thin accent line so a column of cards reads by module, without a wash */
+.order-queue-card {
+  border-left: 4px solid var(--r4-dispatch);
+  border-radius: 10px;
+}
+
+/* ---------- status badges / chips (Owner rule, round 4) ----------
+   Solid fill, bold white text, 8-10px radius, no border, no outline, no
+   gradient. Colour carries the meaning:
+     blue   = admin / online / active / info
+     green  = success / paid / delivered / completed
+     amber  = pending / waiting / processing / low stock
+     red    = cancelled / overdue / failed / out of stock
+     slate  = neutral / draft / plain tag
+   Only badges (span/div .pill) are filled. Clickable .pill buttons are
+   filters, so they stay plain text with an accent underline (see tabs
+   section below) - never a row of filled chips.
+   The [class] attribute keeps these rules ahead of the neutralised
+   chip block the app stylesheet applies in round 3. */
+:root {
+  --r4-blue: #0b6ead;
+  --r4-green: #047857;
+  --r4-amber: #b45309;
+  --r4-red: #b91c1c;
+  --r4-slate: #334155;
+}
+
+html body span.pill[class],
+html body div.pill[class],
+html body .sys-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 22px;
+  padding: 2px 9px;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--r4-slate) !important;
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: none !important;
+  vertical-align: middle;
+}
+html body span.pill[class] i,
+html body div.pill[class] i,
+html body .sys-status i { color: #fff !important; }
+
+/* blue - admin, online, active, account context */
+html body span.pill[class].pill-blue,
+html body span.pill[class].pill-violet,
+html body span.pill[class].pill-purple,
+html body div.pill[class].pill-blue,
+html body div.pill[class].pill-violet,
+html body div.pill[class].pill-purple { background: var(--r4-blue) !important; }
+
+/* green - success, paid, delivered, in stock */
+html body span.pill[class].pill-green,
+html body div.pill[class].pill-green { background: var(--r4-green) !important; }
+
+/* amber - pending, waiting, pre-order, low stock */
+html body span.pill[class].pill-orange,
+html body div.pill[class].pill-orange { background: var(--r4-amber) !important; }
+
+/* red - cancelled, failed, expired, out of stock */
+html body span.pill[class].pill-red,
+html body div.pill[class].pill-red { background: var(--r4-red) !important; }
+
+/* slate - neutral tag, draft, plain label */
+html body span.pill[class].pill-ghost,
+html body span.pill[class].pill-gray,
+html body div.pill[class].pill-ghost,
+html body div.pill[class].pill-gray { background: var(--r4-slate) !important; }
+
+/* online indicator in the top bar */
+html body .sys-status {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--r4-blue) !important;
+  color: #fff !important;
+}
+html body .sys-status .dot {
+  width: 6px;
+  height: 6px;
+  background: #fff !important;
+}
+
+/* marketplace product state badges */
+html body .m-badge {
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fff !important;
+  background: var(--r4-slate) !important;
+}
+html body .m-badge.type-retail { background: var(--r4-green) !important; }
+html body .m-badge.type-auction { background: var(--r4-amber) !important; }
+html body .m-badge.commission { background: var(--r4-slate) !important; }
+html body .marketplace-page .m-badge.type-retail,
+html body .marketplace-product-type-badge.is-retail {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .marketplace-page .m-badge.type-auction,
+html body .marketplace-product-type-badge.is-preorder {
+  background: var(--r4-amber) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .stock-qty-badge {
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 800;
+  color: #fff !important;
+  background: var(--r4-slate) !important;
+}
+html body .marketplace-page .stock-qty-badge.in-stock {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .marketplace-page .stock-qty-badge.out-of-stock {
+  background: var(--r4-red) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+/* neutral chip that sits in the dark POS invoice header (colour variants keep
+   their own meaning colour) */
+html body .sales-portal .pos-invoice-card .card-head span.pill[class]:not(.pill-blue):not(.pill-green):not(.pill-orange):not(.pill-red):not(.pill-violet):not(.pill-purple) {
+  background: var(--r4-slate) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+
+/* every remaining bordered chip in the app, made solid (Owner 2026-12-05) */
+html body .sigma-demo-badge {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 6px !important;
+  font-weight: 800 !important;
+}
+html body .stock-in-section-number {
+  background: var(--r4-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .stock-qty-badge.in-stock { background: var(--r4-green) !important; border: 0 !important; color: #fff !important; }
+html body .stock-qty-badge.low-stock { background: var(--r4-amber) !important; border: 0 !important; color: #fff !important; }
+html body .stock-qty-badge.out-of-stock { background: var(--r4-red) !important; border: 0 !important; color: #fff !important; }
+html body .nav-badge {
+  background: var(--r4-red) !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html body .mode-switcher-btn {
+  background: var(--r4-blue) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+html body .mode-switcher-btn.desktop-btn { background: var(--r4-analytics) !important; }
+html body span.pill[class].pill-primary,
+html body div.pill[class].pill-primary { background: var(--r4-green) !important; }
+
+/* the sales helper stylesheet paints the POS header chips light grey with a
+   border using a four-class selector; this block outranks it. */
+html body .sales-portal span.pill[class][class],
+html body .sales-portal div.pill[class][class] {
+  border: 0 !important;
+  color: #fff !important;
+  background: var(--r4-slate) !important;
+}
+html body .sales-portal span.pill[class][class].pill-blue,
+html body .sales-portal div.pill[class][class].pill-blue { background: var(--r4-blue) !important; }
+html body .sales-portal span.pill[class][class].pill-green,
+html body .sales-portal div.pill[class][class].pill-green { background: var(--r4-green) !important; }
+html body .sales-portal span.pill[class][class].pill-orange,
+html body .sales-portal div.pill[class][class].pill-orange { background: var(--r4-amber) !important; }
+html body .sales-portal span.pill[class][class].pill-red,
+html body .sales-portal div.pill[class][class].pill-red { background: var(--r4-red) !important; }
+html body .sales-portal span.pill[class][class].pill-violet,
+html body .sales-portal span.pill[class][class].pill-purple,
+html body .sales-portal div.pill[class][class].pill-violet,
+html body .sales-portal div.pill[class][class].pill-purple { background: var(--r4-analytics) !important; }
+
+/* the "PREVIEW ONLY - NO PAYMENT" notice is injected later by the sales
+   helper stylesheet, so it needs a heavier selector to win. */
+html body .marketplace-cart-footer::before,
+html body .online-checkout-footer::before {
+  background: var(--r4-amber) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  border-radius: 10px;
+  min-height: 40px;
+  font-weight: 700;
+  border: 1px solid rgba(15, 23, 42, .12);
+  background: #fff;
+  color: #1f2937;
+}
+.btn:hover { border-color: rgba(15, 23, 42, .24); }
+
+.btn-admin {
+  background: var(--r4-sales) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+.btn-super {
+  background: var(--r4-analytics) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+.btn-ghost {
+  background: transparent !important;
+  border: 0 !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+.btn-ghost:hover { background: #eef2f7 !important; color: #0f172a !important; }
+.btn-block { width: 100%; }
+
+/* solid rounded pill for one-off promo actions (pre-order, campaigns) */
+.btn-promo {
+  border-radius: 999px !important;
+  padding: 0 20px !important;
+  min-height: 44px;
+  background: var(--r4-customer) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: none;
+}
+.btn-promo:hover { filter: brightness(1.06); }
+
+/* ---------- tabs / segmented controls ----------
+   Filters read as plain text tabs: no border, no box, no radius.
+   Active = ink text plus a 2px accent underline. */
+.super-admin-dashboard-tabs button,
+.category-pill,
+.filter-pill {
+  border: 0 !important;
+  background: transparent !important;
+  color: #475569 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-height: 40px;
+  font-weight: 700;
+}
+.super-admin-dashboard-tabs button:hover,
+.category-pill:hover,
+.filter-pill:hover { color: #0f172a !important; background: transparent !important; }
+.super-admin-dashboard-tabs button.active,
+.super-admin-dashboard-tabs button[aria-selected="true"],
+.category-pill.active,
+.category-pill[aria-pressed="true"],
+.filter-pill.active {
+  background: transparent !important;
+  border: 0 !important;
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 -2px 0 var(--r4-sales) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- solid status badges (Owner 2026-12-05) ----------
+   Bordered white chips read as a template. Status badges are a solid fill
+   with bold white text and a 8-10px radius; colour carries the meaning. */
+.pill,
+.sys-status,
+.status-chip,
+.status-badge,
+.order-status,
+.chip,
+.badge {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.pill { background: #475569 !important; }
+.pill-blue { background: #0b6ead !important; }
+.pill-green { background: #047857 !important; }
+.pill-orange { background: #b45309 !important; }
+.pill-violet,
+.pill-purple { background: #4338ca !important; }
+.pill-ghost { background: #475569 !important; }
+
+.pill i,
+.sys-status i,
+.status-chip i,
+.order-status i { color: #fff !important; }
+
+/* top-bar account badge: "Preview Admin (Admin)" as one solid blue badge */
+.desktop-user-info {
+  background: #0b6ead !important;
+  color: #fff !important;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-weight: 700 !important;
+}
+.desktop-user-info i,
+.desktop-user-info span,
+.desktop-user-info a { color: #fff !important; }
+
+/* system status: one solid blue badge, white dot */
+.sys-status {
+  background: #0b6ead !important;
+  color: #fff !important;
+  padding: 5px 12px !important;
+}
+.sys-status .dot {
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+/* ---------- safe small screens ---------- */
+@media (max-width: 430px) {
+  .stat-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .head-icon { width: 30px; height: 30px; }
+  .pill { height: 24px; font-size: 11px; padding: 0 8px; }
+  .btn-promo { min-height: 44px; padding: 0 14px !important; }
+}
+
+/* colour must never bleed into print */
+@media print {
+  .nav-logo, .stat-icon, .head-icon, .role-icon-lg, .btn-promo {
+    background: #fff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+  .pill, .sys-status, .desktop-user-info, .status-chip, .status-badge, .order-status {
+    background: #fff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+  }
+}
