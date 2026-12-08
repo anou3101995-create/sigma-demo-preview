@@ -1,14 +1,13 @@
 {
-  "version": "1.0.3",
-  "label": "v1.0.3",
+  "version": "1.0.4",
+  "label": "v1.0.4",
   "date": "2026-12-08",
   "channel": "demo",
   "note": "Sigma Pharma demo preview, latest release",
   "live": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
   "changes": [
-    "the top bar is a white surface, not a dark panel",
-    "the role switcher is plain text tabs; the active role gets a 2px blue underline",
-    "Reset demo data is a plain red text link, no box or border",
-    "the DEMO badge is a solid green pill"
+    "the bar says it in plain words: no password needed, sample data",
+    "a small label marks the role row as the way in",
+    "role tabs read as tappable: darker text, grey hover underline, blue underline on the active role"
   ]
 }
