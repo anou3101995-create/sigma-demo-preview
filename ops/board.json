@@ -1,9 +1,9 @@
 {
   "schema": "sigma-board/1",
-  "updated": "2026-12-08 10:04",
+  "updated": "2026-12-08 10:05",
   "round": {
     "version": 5,
-    "name": "wake the team and hand out work"
+    "name": "v1.0.2 live - team verification"
   },
   "repo": {
     "name": "anou3101995-create/sigma-demo-preview",
@@ -179,6 +179,16 @@
       "pr": null,
       "result": "PR #20 merged to main 21767f5 after gate fix 15e138d: gradients and coloured glow removed. Live verified 200, colour layer v=r13 present, 1440 screenshot checked.",
       "packet": "ops/packets/3-11.md"
+    },
+    {
+      "id": "5-1",
+      "title": "release v1.0.2 live: Super Admin blue, flat crown icon, version label from version.json",
+      "status": "done",
+      "lane": null,
+      "branch": null,
+      "pr": null,
+      "result": "PR #26 squash cc511dc, annotated tag v1.0.2, live verified 1440/390: label v1.0.2, gradients 0, indigo 0, overflow 0, invoice 0->32",
+      "packet": "ops/packets/5-1.md"
     }
   ],
   "next": [
