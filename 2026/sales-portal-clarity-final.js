@@ -88,7 +88,16 @@
       border: 1px solid #cbd5e1 !important;
       border-radius: 14px !important;
       box-shadow: 0 10px 28px rgba(15, 23, 42, .12) !important;
-      overflow: hidden !important;
+      /* The base bundle makes this card the scroll container (max-height + overflow-y:auto).
+         Clipping it with overflow:hidden made the invoice bottom unreachable: clip x only. */
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: auto !important;
+    }
+    @media (min-width: 1051px) {
+      /* Reserve the gutter so the paper does not shift when the scrollbar appears. */
+      .sales-portal .pos-invoice-card { scrollbar-gutter: stable; }
     }
     .sales-portal .pos-invoice-card .card-head {
       background: #0f172a !important;
@@ -143,6 +152,19 @@
       border: 1px solid #64748b !important;
       color: #0f172a !important;
     }
+
+    /* QR codes stay small and inside their box (POS invoice + cart/checkout previews). */
+    .sales-portal .pos-invoice-card .card-body img,
+    .marketplace-cart-qr img,
+    .online-checkout-invoice img {
+      max-width: min(140px, 45vw) !important;
+      max-height: 192px !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+    }
+    .marketplace-cart-qr { max-width: 100%; }
 
     /* Keep the invoice preview readable on screen instead of relying on dim-on-dark inline colors. */
     .marketplace-cart-invoice,
