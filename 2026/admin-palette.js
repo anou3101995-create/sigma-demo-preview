@@ -30,9 +30,17 @@
     return (el && el.innerText ? el.innerText : '').replace(/\s+/g, ' ').trim();
   }
 
+  // The browser normalises hex to rgb(), so comparing against the raw value made
+  // every pass write again. Remember what we applied per element instead, and
+  // rewrite only when the value changes or React has replaced the inline style.
+  var applied = new WeakMap();
   function set(el, prop, val) {
-    if (el.style.getPropertyValue(prop) === val && el.style.getPropertyPriority(prop) === 'important') return;
-    el.style.setProperty(prop, val, 'important');
+    var st = el.style;
+    var rec = applied.get(el);
+    if (!rec) { rec = {}; applied.set(el, rec); }
+    if (rec[prop] === val && st.getPropertyPriority(prop) === 'important' && st.getPropertyValue(prop) !== '') return;
+    st.setProperty(prop, val, 'important');
+    rec[prop] = val;
   }
 
   function paint(el, bg, fg) {
