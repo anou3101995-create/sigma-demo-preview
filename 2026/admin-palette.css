@@ -213,6 +213,37 @@ html body .admin-portal .card:has(.fa-fingerprint) div.pill[class].pill-orange {
   color: var(--sig-admin-hover) !important;
 }
 
+/* ---------- Super Admin landing: same blue accent, flat role icons ----------
+   The landing screen is not part of the admin shell, so it kept the old
+   indigo buttons and a purple gradient crown. Both take the admin blue now
+   and the icon becomes a flat tinted tile, not a gradient. */
+.btn.btn-super {
+  background: var(--sig-admin) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+.btn.btn-super:hover,
+.btn.btn-super:focus-visible {
+  background: var(--sig-admin-hover) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+.btn.btn-super:disabled,
+.btn.btn-super[aria-disabled="true"] {
+  background: var(--sig-neutral) !important;
+  color: #ffffff !important;
+}
+.role-icon-lg.super {
+  background: var(--sig-info-tint) !important;
+  background-image: none !important;
+  color: var(--sig-admin) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
 /* ---------- mobile: keep the same system, just tighter ---------- */
 @media (max-width: 430px) {
   .admin-portal .order-queue-card button { padding: 7px 8px !important; }

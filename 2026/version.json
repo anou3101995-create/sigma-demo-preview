@@ -1,8 +1,13 @@
 {
-  "version": "1.0.0",
-  "label": "v1.0.0",
+  "version": "1.0.2",
+  "label": "v1.0.2",
   "date": "2026-12-08",
   "channel": "demo",
-  "note": "Sigma Pharma demo preview, first versioned release",
-  "live": "https://anou3101995-create.github.io/sigma-demo-preview/2026/"
+  "note": "Sigma Pharma demo preview, latest release",
+  "live": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
+  "changes": [
+    "Super Admin landing takes the admin blue instead of indigo",
+    "the crown role icon is a flat tinted tile, no gradient",
+    "the version label follows this file"
+  ]
 }
