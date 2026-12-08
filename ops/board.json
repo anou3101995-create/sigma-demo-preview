@@ -1,234 +1,76 @@
 {
   "schema": "sigma-board/1",
-  "updated": "2026-12-08 09:41",
+  "updated": "2026-12-08T17:05:00+07:00",
   "round": {
-    "version": 4,
-    "name": "colour work - module layer"
+    "version": 5,
+    "name": "wake the team and hand out work",
+    "demo": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
+    "repo": "anou3101995-create/sigma-demo-preview",
+    "main": "709a1c2",
+    "tags": ["v1.0.0", "v1.0.1"]
   },
-  "repo": {
-    "name": "anou3101995-create/sigma-demo-preview",
-    "target_branch": "main",
-    "live": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
-    "ops_branch": "ops/secretary-log"
-  },
-  "rules": [
-    "one branch and one PR per round; never push to main",
-    "lanes never merge and never deploy",
-    "a lane under 50 credits is exhausted; the next account continues the same task",
-    "no purple or magenta UI; neutral gray 1px borders, teal accent",
-    "check the live demo after a merge before calling it done"
-  ],
-  "credits_total": 1800,
   "lanes": [
     {
-      "id": "L1",
-      "account": "anou231 afg",
-      "profile": "Work (Profile 6)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-6"
-    },
-    {
-      "id": "L2",
+      "lane": "L1",
+      "profile": "Profile 1",
       "account": "anou lattana",
-      "profile": "Work (Profile 1)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-7"
+      "creditsAtDispatch": 138,
+      "task": "Design-rule audit of the live demo, every role, 1440 and 390, report only",
+      "state": "running",
+      "url": "https://manus.im/app/n8KzUP3itkpdxaSftl1Ncf",
+      "note": "browser authorization needed; granted by the operator 16:55"
     },
     {
-      "id": "L3",
+      "lane": "L2",
+      "profile": "Profile 2",
       "account": "amougmail luha",
-      "profile": "Work (Profile 2)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-4"
+      "creditsAtDispatch": 249,
+      "task": "Mobile and touch check at 390 and 360, 44px targets, A4 print of the invoice, console errors",
+      "state": "running",
+      "url": "https://manus.im/app/1qNxJ2MrULdkBdNhSiLMMZ"
     },
     {
-      "id": "L4",
+      "lane": "L3",
+      "profile": "Profile 3",
       "account": "anou3. lo",
-      "profile": "Work (Profile 4)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-2"
+      "creditsAtDispatch": 296,
+      "task": "Lao copy QA across all roles: spelling, one term per idea, clipped text at 390, sample-invoice wording",
+      "state": "running",
+      "url": "https://manus.im/app/qgYzogTnjHdBURtqYE0Jua"
     },
     {
-      "id": "L5",
+      "lane": "L4",
+      "profile": "Profile 4",
       "account": "anou3 looo",
-      "profile": "Work (Profile 5)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-5"
+      "creditsAtDispatch": 108,
+      "task": "Decide the stale PRs #18 and #19: overlap with main 709a1c2, mergeable, close or rebase; read only",
+      "state": "running",
+      "url": "https://manus.im/app/ThlM7CRTEUXNw4e9A08MW8"
     },
     {
-      "id": "L6",
+      "lane": "L5",
+      "profile": "Profile 5",
+      "account": "anou231 afg",
+      "creditsAtDispatch": 206,
+      "task": "Research: pharmacy back-office order and stock screens, 3-5 public sources with dates, 5 gaps ranked",
+      "state": "running",
+      "url": "https://manus.im/app/SWqZuS6syxh7x3hAkC51aR"
+    },
+    {
+      "lane": "L6",
+      "profile": "Profile 6",
       "account": "anousith lattanavong",
-      "profile": "Default",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-9"
+      "creditsAtDispatch": 197,
+      "task": "Accessibility and contrast audit: WCAG AA text pairs, icon-only buttons, focus, 44px targets, invoice wording",
+      "state": "running",
+      "url": "https://manus.im/app/aHYMkPVtm1YsrKJ7ndA2jr",
+      "note": "first task was the Super Admin palette fix and failed: no working GitHub connector on this profile. Re-tasked to a read-only audit at 17:02."
     }
   ],
-  "tasks": [
-    {
-      "id": "3-1",
-      "title": "tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ",
-      "status": "done",
-      "lane": "L1",
-      "branch": null,
-      "pr": null,
-      "result": "3-1 DONE PR #17 feature/ui-r3-3-1 commit e30879c",
-      "packet": "ops/packets/3-1.md"
-    },
-    {
-      "id": "3-2",
-      "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "status": "doing",
-      "lane": "L4",
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-2.md"
-    },
-    {
-      "id": "3-3",
-      "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
-      "status": "doing",
-      "lane": "L2",
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-3.md"
-    },
-    {
-      "id": "3-4",
-      "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
-      "status": "doing",
-      "lane": "L3",
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-4.md"
-    },
-    {
-      "id": "3-5",
-      "title": "ກວດ A4 print + contrast",
-      "status": "doing",
-      "lane": "L5",
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-5.md"
-    },
-    {
-      "id": "3-6",
-      "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "status": "doing",
-      "lane": "L1",
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-6.md"
-    },
-    {
-      "id": "3-7",
-      "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
-      "status": "doing",
-      "lane": "L2",
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-7.md"
-    },
-    {
-      "id": "3-8",
-      "title": "ລົບ emoji ກ້ອງ (broken glyph) ອອກຈາກປ້າຍ Cart/ສະແກນ",
-      "status": "done",
-      "lane": null,
-      "branch": null,
-      "pr": null,
-      "result": "emoji camera removed from 6 bundle files, commit fda0464, branch feat/ui-round2, PR 16",
-      "packet": "ops/packets/3-8.md"
-    },
-    {
-      "id": "3-9",
-      "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
-      "status": "doing",
-      "lane": "L6",
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-9.md"
-    },
-    {
-      "id": "3-10",
-      "title": "ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ",
-      "status": "todo",
-      "lane": null,
-      "branch": null,
-      "pr": null,
-      "result": null,
-      "packet": "ops/packets/3-10.md"
-    },
-    {
-      "id": "3-11",
-      "title": "colour layer per module (PR #20, branch feature/ui-r4-color)",
-      "status": "done",
-      "lane": null,
-      "branch": null,
-      "pr": null,
-      "result": "PR #20 merged to main 21767f5 after gate fix 15e138d: gradients and coloured glow removed. Live verified 200, colour layer v=r13 present, 1440 screenshot checked.",
-      "packet": "ops/packets/3-11.md"
-    }
+  "open_work": [
+    "Super Admin landing screen still has indigo #4f46e5 primaries and the purple gradient .role-icon-lg.super from the old bundle; fix in a CSS layer, no bundle edit, one branch, one PR.",
+    "PRs #18 and #19 are stale; L4 decides close or rebase.",
+    "Free OpenCode models on the OpenBot side are out of quota, so OpenBot teammates stay idle until a key is added."
   ],
-  "next": [
-    {
-      "id": "3-2",
-      "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "lane": "L4",
-      "packet": "ops/packets/3-2.md"
-    },
-    {
-      "id": "3-3",
-      "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
-      "lane": "L2",
-      "packet": "ops/packets/3-3.md"
-    },
-    {
-      "id": "3-4",
-      "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
-      "lane": "L3",
-      "packet": "ops/packets/3-4.md"
-    },
-    {
-      "id": "3-5",
-      "title": "ກວດ A4 print + contrast",
-      "lane": "L5",
-      "packet": "ops/packets/3-5.md"
-    },
-    {
-      "id": "3-6",
-      "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "lane": "L1",
-      "packet": "ops/packets/3-6.md"
-    },
-    {
-      "id": "3-7",
-      "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
-      "lane": "L2",
-      "packet": "ops/packets/3-7.md"
-    },
-    {
-      "id": "3-9",
-      "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
-      "lane": "L6",
-      "packet": "ops/packets/3-9.md"
-    },
-    {
-      "id": "3-10",
-      "title": "ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ",
-      "lane": null,
-      "packet": "ops/packets/3-10.md"
-    }
-  ]
+  "next": "Collect lane reports when they arrive, fold the verified findings into one round-5 branch, one PR, then tag v1.0.2 and check live."
 }
