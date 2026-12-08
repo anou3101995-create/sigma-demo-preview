@@ -28,26 +28,32 @@
     <script src="/sigma-demo-preview/2026/contact-admin-settings.js"></script>
     <script src="/sigma-demo-preview/2026/sales-portal-clarity-final.js?v=r14"></script>
     <style id="sigma-demo-chrome">
-      #sigma-demo-banner.sigma-demo-bar{max-width:none;width:100%;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:#132338;color:#fff;font:600 12px/1.35 Phetsarath,system-ui,sans-serif;border-bottom:1px solid rgba(68,197,139,.35)}
+      /* Header bar: white surface, one neutral hairline, no dark panel. */
+      #sigma-demo-banner.sigma-demo-bar{max-width:none;width:100%;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;background:#fff!important;color:#0f172a;font:600 12px/1.35 Phetsarath,system-ui,sans-serif;border:0;border-bottom:1px solid #e2e8f0!important;box-shadow:none!important;background-image:none!important}
       #sigma-demo-banner.sigma-demo-bar .sigma-demo-left{display:flex;align-items:center;gap:8px;min-width:0}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-badge{flex:none;padding:2px 6px;border-radius:4px;background:rgba(68,197,139,.14);border:1px solid rgba(68,197,139,.45);color:#8af0bb;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1.5}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-note{color:#c3d2df;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-version{flex:none;color:#93a7bb;font-size:11px;font-weight:600;padding:0 2px}
-      #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{display:flex;align-items:center;gap:4px;flex:none}
-      #sigma-demo-banner.sigma-demo-bar button{background:transparent;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#dbe6ef;padding:4px 8px;font:600 11px/1.4 Phetsarath,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-      #sigma-demo-banner.sigma-demo-bar button:hover{background:rgba(255,255,255,.08)}
-      #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]{background:#13734f;border-color:#54d69b;color:#fff}
-      #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:8px;border-color:rgba(194,123,135,.5);color:#f2cbd1}
+      #sigma-demo-banner.sigma-demo-bar .sigma-demo-badge{flex:none;padding:2px 8px;border-radius:8px!important;background:#15803d!important;border:0!important;color:#fff!important;font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1.7;box-shadow:none!important}
+      #sigma-demo-banner.sigma-demo-bar .sigma-demo-note{color:#64748b;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      #sigma-demo-banner.sigma-demo-bar .sigma-demo-version{flex:none;color:#94a3b8;font-size:11px;font-weight:600;padding:0 2px}
+      #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{display:flex;align-items:center;gap:0;flex:none;min-height:44px}
+      /* Role strip: plain text tabs. No border, no box, no fill, no radius. */
+      #sigma-demo-banner.sigma-demo-bar button{position:relative;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#64748b;min-height:44px;padding:0 10px;font:600 13px/1.4 Phetsarath,system-ui,sans-serif;cursor:pointer;white-space:nowrap;outline-offset:-2px}
+      #sigma-demo-banner.sigma-demo-bar button:hover{background:transparent!important;color:#0f172a}
+      #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]{background:transparent!important;border:0!important;color:#0f172a;font-weight:700}
+      #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;background:#1d4ed8;border-radius:0}
+      /* Reset stays a plain danger text link, never a button. */
+      #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:12px;border:0!important;background:transparent!important;color:#b91c1c;font-weight:600}
+      #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset:hover{color:#7f1d1d}
+      #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset::after{display:none}
       @media(max-width:760px){
-        #sigma-demo-banner.sigma-demo-bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+        #sigma-demo-banner.sigma-demo-bar{flex-wrap:wrap;gap:4px;padding:6px 12px}
         #sigma-demo-banner.sigma-demo-bar .sigma-demo-left{width:100%}
         #sigma-demo-banner.sigma-demo-bar .sigma-demo-note{font-size:10.5px}
-        #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{width:100%;flex-wrap:wrap;gap:4px}
-        #sigma-demo-banner.sigma-demo-bar button{padding:4px 7px;font-size:10.5px}
-        #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:0}
+        #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{width:100%;flex-wrap:nowrap;gap:0;overflow-x:auto;overscroll-behavior-x:contain;-ms-overflow-style:none;scrollbar-width:none}
+        #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions::-webkit-scrollbar{display:none}
+        #sigma-demo-banner.sigma-demo-bar button{padding:0 8px;font-size:12px;min-height:40px}
+        #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]::after{left:6px;right:6px;height:2px}
+        #sigma-demo-banner.sigma-demo-bar button.sigma-demo-reset{margin-left:6px;padding-left:12px}
       }
-      /* ROLE STRIP (round 2): real tap targets — 44px high, readable 13px label. */
-      #sigma-demo-banner.sigma-demo-bar button{min-height:44px;font-size:13px;padding:6px 10px;white-space:nowrap}
     </style>
     <script>
       (function () {
