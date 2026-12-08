@@ -196,6 +196,23 @@ html body .admin-portal .card:has(.fa-fingerprint) div.pill[class].pill-orange {
 .admin-portal .order-queue-card button:last-of-type i { color: #fff !important; }
 .admin-portal .order-queue-card button:last-of-type:hover { background: var(--sig-admin-hover) !important; }
 
+/* ---------- module nav: plain text tab with accent underline ----------
+   The active module tab was a solid blue box of the same weight as the page
+   primary, so the screen had two primaries. Tabs are text; only the underline
+   carries the accent. */
+.page-wrapper > div > .btn.btn-admin:not(.btn-block) {
+  background: transparent !important;
+  color: var(--sig-ink, #0f172a) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -2px 0 var(--sig-admin) !important;
+  padding: 10px 14px !important;
+}
+.page-wrapper > div > .btn.btn-admin:not(.btn-block):hover {
+  background: transparent !important;
+  color: var(--sig-admin-hover) !important;
+}
+
 /* ---------- mobile: keep the same system, just tighter ---------- */
 @media (max-width: 430px) {
   .admin-portal .order-queue-card button { padding: 7px 8px !important; }

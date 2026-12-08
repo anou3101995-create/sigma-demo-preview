@@ -143,6 +143,19 @@
     }
   }
 
+  // Demo role strip: its active chip was green, the success hue, on an admin
+  // page whose accent is blue. Keep it neutral so colour carries meaning only.
+  function paintDemoStrip() {
+    var chips = document.querySelectorAll('#sigma-demo-banner .sigma-demo-actions button');
+    for (var i = 0; i < chips.length; i++) {
+      var bg = getComputedStyle(chips[i]).backgroundColor;
+      if (bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') continue;
+      set(chips[i], 'background', C.neutral);
+      set(chips[i], 'color', '#ffffff');
+      set(chips[i], 'border-color', C.neutral);
+    }
+  }
+
   var pending = null;
   function schedule() {
     if (pending) return;
@@ -151,6 +164,7 @@
 
   function start() {
     run();
+    paintDemoStrip();
     schedule();
   }
 
