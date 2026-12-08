@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Admin palette layer (Owner, 2026-12-08)
+   One accent system for the Admin module: blue = admin/primary. Status colour
+   carries meaning only (green success, amber pending, red danger, slate
+   neutral). Loaded after color-r4.css so it wins on equal specificity, and
+   everything here is scoped to the admin shell. No gradients, no glow.
+   ========================================================================== */
+
+:root {
+  --sig-admin: #1d4ed8;
+  --sig-admin-hover: #1e40af;
+  --sig-info: #1d4ed8;
+  --sig-success: #15803d;
+  --sig-pending: #b45309;
+  --sig-danger: #b91c1c;
+  --sig-neutral: #475569;
+  --sig-ink: #0f172a;
+  --sig-muted: #475569;
+  --sig-border: #e2e8f0;
+  --sig-surface: #ffffff;
+  --sig-info-tint: #eff6ff;
+  --sig-success-tint: #ecfdf5;
+  --sig-neutral-tint: #f1f5f9;
+}
+
+/* ---------- one primary action: admin blue ---------- */
+.btn-admin {
+  background: var(--sig-admin) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.btn-admin:hover {
+  background: var(--sig-admin-hover) !important;
+  color: #fff !important;
+}
+.btn-admin i { color: #fff !important; }
+
+/* ---------- admin section tabs: neutral panel, one blue primary ---------- */
+[role="tablist"][aria-label="Admin Dashboard sections"] {
+  background: var(--sig-surface) !important;
+  border: 1px solid var(--sig-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+[role="tablist"][aria-label="Admin Dashboard sections"] .btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--sig-muted) !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+[role="tablist"][aria-label="Admin Dashboard sections"] .btn:hover {
+  background: var(--sig-info-tint) !important;
+  color: var(--sig-ink) !important;
+}
+[role="tablist"][aria-label="Admin Dashboard sections"] .btn.btn-admin {
+  background: var(--sig-admin) !important;
+  color: #fff !important;
+}
+[role="tablist"][aria-label="Admin Dashboard sections"] .btn.btn-admin:hover {
+  background: var(--sig-admin-hover) !important;
+}
+
+/* ---------- role header: solid blue tile, no gradient/glow ---------- */
+.admin-portal .role-icon-lg {
+  background: var(--sig-admin) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+.admin-portal .role-icon-lg i { color: #fff !important; }
+.admin-portal .role-title h2 { color: var(--sig-ink); }
+
+/* the app's --success var paints the heartbeat sparkline; align it to the token */
+.admin-portal { --success: var(--sig-success); }
+
+/* admin chrome around the module: brand mark, account badge, system status */
+body:has(.admin-portal) .nav-logo {
+  background: var(--sig-admin) !important;
+  color: #fff !important;
+}
+body:has(.admin-portal) .desktop-user-info {
+  background: var(--sig-admin) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+body:has(.admin-portal) .desktop-user-info i,
+body:has(.admin-portal) .desktop-user-info span,
+body:has(.admin-portal) .desktop-user-info a { color: #fff !important; }
+body:has(.admin-portal) .sys-status {
+  background: var(--sig-admin) !important;
+  color: #fff !important;
+}
+body:has(.admin-portal) .sys-status .dot { background: #fff !important; }
+body:has(.admin-portal) .modal-container .btn-super {
+  background: var(--sig-admin) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* ---------- status badges: solid fill, bold white, meaning only ---------- */
+html body .admin-portal .pill {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+}
+html body .admin-portal .pill i { color: #fff !important; }
+html body .admin-portal span.pill[class],
+html body .admin-portal div.pill[class] { color: #fff !important; }
+html body .admin-portal span.pill[class].pill-blue,
+html body .admin-portal span.pill[class].pill-violet,
+html body .admin-portal span.pill[class].pill-purple,
+html body .admin-portal div.pill[class].pill-blue,
+html body .admin-portal div.pill[class].pill-violet,
+html body .admin-portal div.pill[class].pill-purple { background: var(--sig-info) !important; }
+html body .admin-portal span.pill[class].pill-green,
+html body .admin-portal div.pill[class].pill-green { background: var(--sig-success) !important; }
+html body .admin-portal span.pill[class].pill-orange,
+html body .admin-portal div.pill[class].pill-orange { background: var(--sig-pending) !important; }
+html body .admin-portal span.pill[class].pill-red,
+html body .admin-portal div.pill[class].pill-red { background: var(--sig-danger) !important; }
+html body .admin-portal span.pill[class].pill-ghost,
+html body .admin-portal span.pill[class].pill-gray,
+html body .admin-portal div.pill[class].pill-ghost,
+html body .admin-portal div.pill[class].pill-gray { background: var(--sig-neutral) !important; }
+
+/* "system healthy" reads green, not amber; security/system info reads blue */
+html body .admin-portal .role-header span.pill[class].pill-orange,
+html body .admin-portal .role-header div.pill[class].pill-orange { background: var(--sig-success) !important; }
+html body .admin-portal .card:has(.fa-fingerprint) span.pill[class].pill-orange,
+html body .admin-portal .card:has(.fa-fingerprint) div.pill[class].pill-orange { background: var(--sig-info) !important; }
+
+/* ---------- stat tiles: same tonal weight, meaning by tile ---------- */
+.admin-portal .stat-box {
+  border-color: var(--sig-border) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04) !important;
+}
+.admin-portal .stat-box.g { border-bottom-color: var(--sig-success) !important; }
+.admin-portal .stat-box.o { border-bottom-color: var(--sig-pending) !important; }
+.admin-portal .stat-box.b { border-bottom-color: var(--sig-info) !important; }
+
+.admin-portal .stat-icon {
+  background: var(--sig-info) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.admin-portal .stat-icon i { color: #fff !important; }
+.admin-portal .stat-box.g .stat-icon { background: var(--sig-success) !important; }
+.admin-portal .stat-box.o .stat-icon { background: var(--sig-pending) !important; }
+.admin-portal .stat-box.b .stat-icon { background: var(--sig-info) !important; }
+
+/* the small "(tap to view)" hint is not a second accent */
+.admin-portal .stat-box .stat-lbl + span { color: var(--sig-muted) !important; }
+
+/* ---------- card head icons: soft tint + coloured glyph, equal weight ------ */
+.admin-portal .card .head-icon {
+  background: var(--sig-info-tint) !important;
+  color: var(--sig-info) !important;
+  box-shadow: none !important;
+}
+.admin-portal .card .head-icon i { color: var(--sig-info) !important; }
+.admin-portal .card:has(.fa-boxes-stacked) .head-icon { background: var(--sig-success-tint) !important; }
+.admin-portal .card:has(.fa-boxes-stacked) .head-icon i { color: var(--sig-success) !important; }
+.admin-portal .card:has(.fa-fingerprint) .head-icon { background: var(--sig-neutral-tint) !important; }
+.admin-portal .card:has(.fa-fingerprint) .head-icon i { color: var(--sig-neutral) !important; }
+
+/* ---------- order queue: one solid primary, the rest plain text ---------- */
+.admin-portal .order-queue-card {
+  border-left: 4px solid var(--sig-admin) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04) !important;
+}
+.admin-portal .order-queue-card button {
+  background: transparent !important;
+  color: var(--sig-admin) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 10px !important;
+  font-weight: 700 !important;
+}
+.admin-portal .order-queue-card button i { color: var(--sig-admin) !important; }
+.admin-portal .order-queue-card button:hover { background: var(--sig-info-tint) !important; }
+
+/* the main step is the last action in the row: confirm payment, else view bill */
+.admin-portal .order-queue-card button:last-of-type {
+  background: var(--sig-admin) !important;
+  color: #fff !important;
+  padding: 9px 16px !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+.admin-portal .order-queue-card button:last-of-type i { color: #fff !important; }
+.admin-portal .order-queue-card button:last-of-type:hover { background: var(--sig-admin-hover) !important; }
+
+/* ---------- module nav: plain text tab with accent underline ----------
+   The active module tab was a solid blue box of the same weight as the page
+   primary, so the screen had two primaries. Tabs are text; only the underline
+   carries the accent. */
+.page-wrapper > div > .btn.btn-admin:not(.btn-block) {
+  background: transparent !important;
+  color: var(--sig-ink, #0f172a) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -2px 0 var(--sig-admin) !important;
+  padding: 10px 14px !important;
+}
+.page-wrapper > div > .btn.btn-admin:not(.btn-block):hover {
+  background: transparent !important;
+  color: var(--sig-admin-hover) !important;
+}
+
+/* ---------- mobile: keep the same system, just tighter ---------- */
+@media (max-width: 430px) {
+  .admin-portal .order-queue-card button { padding: 7px 8px !important; }
+  .admin-portal .order-queue-card button:last-of-type { padding: 8px 13px !important; }
+}
