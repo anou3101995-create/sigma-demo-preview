@@ -35,9 +35,11 @@
       #sigma-demo-banner.sigma-demo-bar .sigma-demo-note{color:#64748b;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       #sigma-demo-banner.sigma-demo-bar .sigma-demo-version{flex:none;color:#94a3b8;font-size:11px;font-weight:600;padding:0 2px}
       #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions{display:flex;align-items:center;gap:0;flex:none;min-height:44px}
+      #sigma-demo-banner.sigma-demo-bar .sigma-demo-roles-label{flex:none;color:#94a3b8;font-size:11px;font-weight:600;padding:0 6px 0 0;white-space:nowrap}
       /* Role strip: plain text tabs. No border, no box, no fill, no radius. */
-      #sigma-demo-banner.sigma-demo-bar button{position:relative;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#64748b;min-height:44px;padding:0 10px;font:600 13px/1.4 Phetsarath,system-ui,sans-serif;cursor:pointer;white-space:nowrap;outline-offset:-2px}
+      #sigma-demo-banner.sigma-demo-bar button{position:relative;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#334155;min-height:44px;padding:0 10px;font:600 13px/1.4 Phetsarath,system-ui,sans-serif;cursor:pointer;white-space:nowrap;outline-offset:-2px}
       #sigma-demo-banner.sigma-demo-bar button:hover{background:transparent!important;color:#0f172a}
+      #sigma-demo-banner.sigma-demo-bar button:hover::before{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;background:#cbd5e1}
       #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]{background:transparent!important;border:0!important;color:#0f172a;font-weight:700}
       #sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;background:#1d4ed8;border-radius:0}
       /* Reset stays a plain danger text link, never a button. */
@@ -71,7 +73,7 @@
           badge.textContent = 'DEMO';
           var note = document.createElement('span');
           note.className = 'sigma-demo-note';
-          note.textContent = 'ຂໍ້ມູນຕົວຢ່າງ · ບໍ່ເຊື່ອມຕໍ່ລະບົບຈິງ';
+          note.textContent = 'ບໍ່ຕ້ອງໃສ່ລະຫັດຜ່ານ · ຂໍ້ມູນຕົວຢ່າງ';
           left.appendChild(badge);
           var version = document.createElement('span');
           version.className = 'sigma-demo-version';
@@ -87,6 +89,10 @@
           left.appendChild(note);
           var actions = document.createElement('div');
           actions.className = 'sigma-demo-actions';
+          var roleLabel = document.createElement('span');
+          roleLabel.className = 'sigma-demo-roles-label';
+          roleLabel.textContent = 'ເຂົ້າເປັນ:';
+          actions.appendChild(roleLabel);
           Array.prototype.forEach.call(buttons, function (btn) {
             if (btn.className.indexOf('reset') >= 0) btn.classList.add('sigma-demo-reset');
             actions.appendChild(btn);
