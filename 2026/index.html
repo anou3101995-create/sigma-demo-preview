@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/sigma-demo-preview/2026/admin-palette.css?v=r16">
     <script defer src="/sigma-demo-preview/2026/admin-palette.js?v=r16"></script>
     <script defer src="/sigma-demo-preview/2026/solid-badges.js?v=r15"></script>
+    <link rel="stylesheet" href="/sigma-demo-preview/2026/version.css?v=r17" />
   </head>
   <body>
     <div id="root"></div>
@@ -69,6 +70,10 @@
           left.appendChild(note);
           var actions = document.createElement('div');
           actions.className = 'sigma-demo-actions';
+          var version = document.createElement('span');
+          version.className = 'sigma-demo-version';
+          version.textContent = 'v1.0.0';
+          actions.appendChild(version);
           Array.prototype.forEach.call(buttons, function (btn) {
             if (btn.className.indexOf('reset') >= 0) btn.classList.add('sigma-demo-reset');
             actions.appendChild(btn);

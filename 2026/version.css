@@ -1,0 +1,23 @@
+/* v1.0.0 version label for the demo strip.
+   Plain muted text on the dark bar: no box, no border, no background, no icon,
+   and no new accent hue (stays in the strip's grey-blue text ramp). */
+#sigma-demo-banner.sigma-demo-bar .sigma-demo-version {
+  flex: none;
+  margin: 0 8px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #c3ccd8;
+  font: 500 11.5px/1.4 Phetsarath, system-ui, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  #sigma-demo-banner.sigma-demo-bar .sigma-demo-version {
+    margin: 0 4px 0 0;
+    font-size: 11px;
+  }
+}
