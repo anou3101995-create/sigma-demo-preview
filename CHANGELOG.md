@@ -4,6 +4,17 @@ All notable changes to the Sigma Pharma demo preview.
 The demo itself lives at https://anou3101995-create.github.io/sigma-demo-preview/2026/ .
 Version `1.0.0` is the first frozen release of that demo.
 
+## 1.0.2 - 2026-12-08
+
+- Super Admin landing screen: the two indigo primary buttons are admin blue `#1d4ed8` now, with a 9px radius and no shadow.
+- The purple gradient crown role icon is a flat tinted tile in admin blue; the site has no gradient left on any role screen.
+- The version label in the demo strip reads `version.json`, so it always shows the release that is actually live.
+- No bundle change, no layout change, one CSS layer plus the label.
+
+## 1.0.1 - 2026-12-08
+
+- Fixed the admin palette layer rewriting every colour on each pass; palette output unchanged, idle DOM changes drop from 32 to 2 per 1.8s.
+
 ## 1.0.0 - 2026-12-08
 
 First versioned release of the demo. State of the site at this tag:
