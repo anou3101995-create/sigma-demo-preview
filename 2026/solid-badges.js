@@ -8,10 +8,10 @@
    ========================================================================== */
 (function () {
   var COLORS = {
-    green: '#047857',
+    green: '#15803d',
     amber: '#b45309',
     red: '#b91c1c',
-    blue: '#0b6ead',
+    blue: '#1d4ed8',
     slate: '#475569'
   };
 
@@ -89,7 +89,7 @@
     el.style.setProperty('box-shadow', 'none', 'important');
     el.style.setProperty('border-radius', '8px', 'important');
     el.style.setProperty('font-weight', '700', 'important');
-    if (!solid) {
+    if (!solid || (el.closest && el.closest('.admin-portal'))) {
       el.style.setProperty('background', pickColor(el, (el.textContent || '').trim()), 'important');
     } else if (contrastWhite(bg) < 4.5) {
       /* keep the app's colour but darken it until white text is readable */
