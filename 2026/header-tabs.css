@@ -1,0 +1,243 @@
+/* Sigma Pharma — header role strip as plain text tabs (round 6)
+   Owner rule: no row of bordered chips, no dark panel. Filters are plain text
+   tabs: inactive slate, active ink + 2px accent underline on the bar's edge.
+   CSS layer only; the bundle is never touched.
+
+   This layer also defuses admin-palette.js's demo-strip pass: that helper only
+   repaints a chip whose computed background is NOT transparent, so painting the
+   tabs transparent here keeps it from writing inline !important fills at run
+   time (verified: every tab keeps an empty style="" attribute after clicking). */
+
+:root {
+  --ht-ink: #0f172a;
+  --ht-slate: #64748b;
+  --ht-line: #e2e8f0;
+  --ht-accent: #1d4ed8;
+  --ht-danger: #b91c1c;
+  --ht-danger-dark: #991b1b;
+  --ht-ok: #15803d;
+  --ht-muted: #94a3b8;
+}
+
+/* ---------- 1. the bar: white sheet, one hairline, no panel ---------- */
+html body #sigma-demo-banner.sigma-demo-bar {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: var(--ht-ink) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ht-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  padding: 0 16px !important;
+  min-height: 52px;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  gap: 16px !important;
+}
+
+/* ---------- 2. left block: DEMO badge + version + note ---------- */
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-left {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+
+/* status badge only — solid green fill, bold white, 8px radius, no outline */
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-badge {
+  flex: none;
+  background: var(--ht-ok) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  padding: 2px 8px !important;
+  font-family: Phetsarath, system-ui, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+}
+
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-version {
+  flex: none;
+  color: var(--ht-muted) !important;
+  font-family: Phetsarath, system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+}
+
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-note {
+  color: var(--ht-slate) !important;
+  font-family: Phetsarath, system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 3. the tabs: text only, no box of any kind ---------- */
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  width: auto !important;
+  min-width: 0 !important;
+  gap: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-height: 44px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  color: var(--ht-slate) !important;
+  font-family: Phetsarath, system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* hover darkens the text only */
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button:hover {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  color: var(--ht-ink) !important;
+}
+
+/* active tab: ink text, bold, 2px accent underline on the header's bottom edge */
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button[aria-pressed="true"],
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button[aria-current="true"],
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button.is-active {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--ht-ink) !important;
+  font-weight: 700 !important;
+}
+
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button[aria-pressed="true"]::after,
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button[aria-current="true"]::after,
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ht-accent);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* keyboard focus stays visible without drawing a box */
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button:focus-visible {
+  outline: 2px solid var(--ht-accent) !important;
+  outline-offset: -4px !important;
+}
+
+/* ---------- 4. reset demo data: secondary danger text link ---------- */
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button.sigma-demo-reset {
+  margin-left: 12px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--ht-danger) !important;
+  font-family: Phetsarath, system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+}
+
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button.sigma-demo-reset:hover {
+  background: transparent !important;
+  color: var(--ht-danger-dark) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button.sigma-demo-reset::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ---------- 5. narrow: one scrollable text row, no page overflow ---------- */
+@media (max-width: 639px) {
+  html body #sigma-demo-banner.sigma-demo-bar {
+    gap: 10px !important;
+    padding: 0 12px !important;
+    min-height: 48px;
+    overflow: hidden !important;
+  }
+
+  html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-left {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+
+  /* the long sample-data sentence is what forced the bar past 390px */
+  html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-note {
+    display: none !important;
+  }
+
+  html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button {
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+  }
+
+  html body #sigma-demo-banner.sigma-demo-bar .sigma-demo-actions > button.sigma-demo-reset {
+    margin-left: 6px !important;
+    font-size: 12px !important;
+  }
+}
