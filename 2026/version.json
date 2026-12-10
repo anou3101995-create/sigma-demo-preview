@@ -1,13 +1,15 @@
 {
-  "version": "1.0.4",
-  "label": "v1.0.4",
-  "date": "2026-12-08",
+  "version": "1.0.5",
+  "label": "v1.0.5",
+  "date": "2026-12-10",
   "channel": "demo",
   "note": "Sigma Pharma demo preview, latest release",
   "live": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
   "changes": [
-    "the bar says it in plain words: no password needed, sample data",
-    "a small label marks the role row as the way in",
-    "role tabs read as tappable: darker text, grey hover underline, blue underline on the active role"
+    "dashboard look from the reference: KPI cards with tinted icon tiles, donut/bar/trend charts, clean tables",
+    "filters are plain text tabs with one accent underline, no boxes or chips",
+    "status badges are solid colour with white text, colour by meaning",
+    "no dark panels, no gradients, no purple: colour by module (POS teal, orders blue, stock green, reports amber, IT slate)",
+    "works on phone: 390px stacks the KPI cards and scrolls the tables"
   ]
 }
