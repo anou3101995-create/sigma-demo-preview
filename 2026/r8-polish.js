@@ -62,6 +62,68 @@
         heads[h].style.setProperty("color", "#0f172a", "important");
       }
     }
+    try { styleStatBoxes(root === document.body ? document : root); } catch (e) {}
+  }
+
+  // KPI cards: the app paints the icon with an inline !important square and a
+  // coloured bottom edge. Rewrite them as the reference tile: tinted 52px
+  // rounded square, coloured glyph, big ink number.
+  var TILES = {
+    g: ["#dcfce7", "#15803d"],
+    o: ["#fce7f3", "#be185d"],
+    b: ["#cffafe", "#0e7490"],
+    default: ["#ede9fe", "#7c3aed"]
+  };
+
+  function styleStatBoxes(root) {
+    var boxes = root.querySelectorAll(".stat-box");
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i];
+      var key = "default";
+      if (box.classList.contains("g")) key = "g";
+      else if (box.classList.contains("o")) key = "o";
+      else if (box.classList.contains("b")) key = "b";
+      var tint = TILES[key];
+
+      box.style.setProperty("border", "0", "important");
+      box.style.setProperty("background", "#f4f8fc", "important");
+      box.style.setProperty("border-radius", "18px", "important");
+      box.style.setProperty("box-shadow", "0 6px 18px rgba(11,27,51,.07)", "important");
+      box.style.setProperty("min-height", "132px", "important");
+      box.style.setProperty("padding", "18px", "important");
+
+      var icon = box.querySelector(".stat-icon");
+      if (icon) {
+        icon.style.setProperty("width", "52px", "important");
+        icon.style.setProperty("height", "52px", "important");
+        icon.style.setProperty("min-width", "52px", "important");
+        icon.style.setProperty("border-radius", "14px", "important");
+        icon.style.setProperty("background", tint[0], "important");
+        icon.style.setProperty("color", tint[1], "important");
+        icon.style.setProperty("display", "flex", "important");
+        icon.style.setProperty("align-items", "center", "important");
+        icon.style.setProperty("justify-content", "center", "important");
+        icon.style.setProperty("font-size", "22px", "important");
+        icon.style.setProperty("border", "0", "important");
+        icon.style.setProperty("order", "1", "important");
+        var glyph = icon.querySelector("i");
+        if (glyph) glyph.style.setProperty("color", tint[1], "important");
+      }
+      var num = box.querySelector(".stat-num");
+      if (num) {
+        num.style.setProperty("color", "#0b1b33", "important");
+        num.style.setProperty("font-size", "30px", "important");
+        num.style.setProperty("font-weight", "800", "important");
+        num.style.setProperty("order", "2", "important");
+      }
+      var first = box.firstElementChild;
+      if (first) {
+        first.style.setProperty("display", "flex", "important");
+        first.style.setProperty("flex-direction", "row", "important");
+        first.style.setProperty("align-items", "center", "important");
+        first.style.setProperty("justify-content", "space-between", "important");
+      }
+    }
   }
 
   function schedule() {
@@ -73,7 +135,8 @@
   }
 
   function start() {
-    fix();
+    try { fix(); } catch (e) {}
+    try { styleStatBoxes(document); } catch (e) {}
     schedule();
     try {
       new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
