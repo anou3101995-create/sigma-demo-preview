@@ -1127,3 +1127,142 @@ body:has(.customer-portal) {
 @media (prefers-reduced-motion: reduce) {
   .page-wrapper * { transition: none !important; animation: none !important; }
 }
+
+/* ================= r8 rev 9: match the Owner's reference ================= */
+:root {
+  --r8-accent: #7c3aed;
+  --r8-accent-strong: #6d28d9;
+  --r8-accent-soft: #ede9fe;
+  --r8-cyan: #22b8cf;
+  --r8-cyan-soft: #cffafe;
+  --r8-amber: #f59e0b;
+  --r8-amber-soft: #fef3c7;
+  --r8-pink: #ec4899;
+  --r8-pink-soft: #fce7f3;
+  --r8-green: #22c55e;
+  --r8-green-soft: #dcfce7;
+  --r8-ink: #0b1b33;
+  --r8-card: #f4f8fc;
+  --r8-border: #e6edf6;
+  --r8-radius: 18px;
+  --r8-shadow: 0 6px 18px rgba(11, 27, 51, .07);
+}
+
+/* cards: tinted surface, no hairline, bigger radius, soft lift (like the reference) */
+.page-wrapper .card,
+.page-wrapper .stat-box,
+.page-wrapper .super-admin-dashboard-tabs,
+.page-wrapper .pos-invoice-card {
+  background: var(--r8-card) !important;
+  border: 0 !important;
+  border-radius: var(--r8-radius) !important;
+  box-shadow: var(--r8-shadow) !important;
+}
+.page-wrapper .card-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--r8-border) !important;
+}
+
+/* KPI: one big tinted tile, then label, then the number */
+.page-wrapper .stat-box {
+  padding: 18px 18px 16px !important;
+  min-height: 132px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+.page-wrapper .stat-icon,
+.page-wrapper .head-icon,
+.page-wrapper .role-icon-lg {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 14px !important;
+  font-size: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-image: none !important;
+  margin-bottom: 6px !important;
+}
+.page-wrapper .stat-icon { background: var(--r8-accent-soft) !important; color: var(--r8-accent) !important; }
+.page-wrapper .stat-box.b .stat-icon,
+.page-wrapper .stat-box:nth-child(2) .stat-icon { background: var(--r8-cyan-soft) !important; color: #0e7490 !important; }
+.page-wrapper .stat-box.g .stat-icon,
+.page-wrapper .stat-box:nth-child(3) .stat-icon { background: var(--r8-green-soft) !important; color: #15803d !important; }
+.page-wrapper .stat-box.o .stat-icon,
+.page-wrapper .stat-box:nth-child(4) .stat-icon { background: var(--r8-pink-soft) !important; color: #be185d !important; }
+.page-wrapper .stat-lbl {
+  color: #475569 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  order: 2 !important;
+}
+.page-wrapper .stat-num {
+  color: var(--r8-ink) !important;
+  font-size: 30px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.5px !important;
+  order: 3 !important;
+}
+.page-wrapper .stat-change { order: 4 !important; color: #16a34a !important; font-weight: 700 !important; }
+
+/* primary action and active tab take the reference violet */
+.page-wrapper button.btn-primary,
+.page-wrapper button.btn-accent {
+  background-color: var(--r8-accent) !important;
+  border-color: var(--r8-accent) !important;
+  color: #fff !important;
+}
+.page-wrapper button.btn-primary:hover,
+.page-wrapper button.btn-accent:hover {
+  background-color: var(--r8-accent-strong) !important;
+  border-color: var(--r8-accent-strong) !important;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, .28) !important;
+}
+.super-admin-dashboard-tabs > .btn-super,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]) {
+  border-bottom-color: var(--r8-accent) !important;
+}
+.super-admin-dashboard-tabs > .btn-super:hover,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]):hover {
+  border-bottom-color: var(--r8-accent-strong) !important;
+}
+.page-wrapper .filter-pill.active,
+.page-wrapper .category-pill.active {
+  color: var(--r8-ink) !important;
+  border-bottom: 2px solid var(--r8-accent) !important;
+}
+
+/* the zoom the Owner misses: cards and product tiles grow a little under the cursor */
+.page-wrapper .marketplace-card,
+.page-wrapper .m-card,
+.page-wrapper .product-card,
+.page-wrapper .quick-action {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease !important;
+  transform-origin: center !important;
+}
+.page-wrapper .marketplace-card:hover,
+.page-wrapper .m-card:hover,
+.page-wrapper .product-card:hover,
+.page-wrapper .quick-action:hover {
+  transform: scale(1.03) !important;
+  box-shadow: 0 10px 26px rgba(11, 27, 51, .14) !important;
+  z-index: 3 !important;
+}
+.page-wrapper .marketplace-card:hover .m-card-image,
+.page-wrapper .m-card:hover .m-card-image,
+.page-wrapper .product-card:hover img {
+  transform: scale(1.06) !important;
+}
+.page-wrapper .m-card-image,
+.page-wrapper .product-card img {
+  transition: transform .25s ease !important;
+}
+
+/* status chips stay solid (Owner rule) but take the reference hues */
+.page-wrapper .pill-blue { background: #1d4ed8 !important; color: #fff !important; }
+.page-wrapper .pill-violet, .page-wrapper .pill-purple { background: var(--r8-accent) !important; color: #fff !important; }
+.page-wrapper .pill-green { background: #15803d !important; color: #fff !important; }
+.page-wrapper .pill-orange, .page-wrapper .pill-amber { background: #b45309 !important; color: #fff !important; }
+.page-wrapper .pill-red, .page-wrapper .pill-rose { background: #be123c !important; color: #fff !important; }
+
