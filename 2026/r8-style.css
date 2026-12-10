@@ -1035,3 +1035,95 @@ body:has(.customer-portal) {
     background: #f8fafc !important;
   }
 }
+
+/* ---------- r8 rev 8: bring back click/hover feedback (felt "slow" without it) ---------- */
+.page-wrapper button.btn,
+.page-wrapper .btn,
+.page-wrapper .filter-pill,
+.page-wrapper .category-pill,
+.page-wrapper .nav-tab,
+.page-wrapper .marketplace-card,
+.page-wrapper .m-card,
+.page-wrapper .super-admin-dashboard-tabs > .btn,
+.page-wrapper .card,
+.page-wrapper table.data-table tbody tr {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease,
+              box-shadow .15s ease, transform .12s ease !important;
+}
+
+/* plain buttons and tabs get a soft hover wash */
+.page-wrapper button.btn:hover,
+.page-wrapper .btn-ghost:hover,
+.page-wrapper .btn-secondary:hover {
+  background-color: #eef2f7 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.page-wrapper button.btn:active,
+.page-wrapper .btn:active {
+  transform: translateY(1px) !important;
+}
+
+/* primary action */
+.page-wrapper button.btn-primary,
+.page-wrapper button.btn-accent {
+  cursor: pointer !important;
+}
+.page-wrapper button.btn-primary:hover,
+.page-wrapper button.btn-accent:hover {
+  background-color: #1e40af !important;
+  border-color: #1e40af !important;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, .22) !important;
+}
+
+/* text tabs: underline thickens and text darkens on hover */
+.super-admin-dashboard-tabs > .btn:hover,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]):hover,
+.itsupport-portal .btn.btn-sm.btn-ghost:not([style]):hover {
+  background-color: transparent !important;
+  color: #0f172a !important;
+  border-bottom-color: #94a3b8 !important;
+}
+.super-admin-dashboard-tabs > .btn-super:hover,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]):hover {
+  border-bottom-color: #1d4ed8 !important;
+}
+
+/* filter pills / category pills: pointer + light tint, active keeps the accent */
+.page-wrapper .filter-pill,
+.page-wrapper .category-pill { cursor: pointer !important; }
+.page-wrapper .filter-pill:hover,
+.page-wrapper .category-pill:hover { background-color: #f1f5f9 !important; color: #0f172a !important; }
+.page-wrapper .filter-pill.active:hover,
+.page-wrapper .category-pill.active:hover { background-color: #e2e8f0 !important; }
+
+/* cards lift a hair so the click lands somewhere visible */
+.page-wrapper .marketplace-card:hover,
+.page-wrapper .m-card:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .08) !important;
+  transform: translateY(-2px) !important;
+}
+.page-wrapper table.data-table tbody tr:hover td {
+  background-color: #f8fafc !important;
+}
+
+/* keyboard users keep a visible ring */
+.page-wrapper button:focus-visible,
+.page-wrapper a:focus-visible,
+.page-wrapper input:focus-visible,
+.page-wrapper select:focus-visible,
+.page-wrapper .filter-pill:focus-visible,
+.page-wrapper .category-pill:focus-visible {
+  outline: 2px solid #1d4ed8 !important;
+  outline-offset: 2px !important;
+}
+.page-wrapper button:focus:not(:focus-visible) { outline: none !important; }
+
+/* a short, visible spinner while a screen swaps (no reload, but data is fetched) */
+.page-wrapper .card-body,
+.page-wrapper .stat-num { will-change: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wrapper * { transition: none !important; animation: none !important; }
+}
