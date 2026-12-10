@@ -720,3 +720,202 @@ body:has(.customer-portal) {
     border: 1px solid #cbd5e1 !important;
   }
 }
+
+/* ---------- r8 revision 2: keep the app's own top bar, kill dark and purple fills ---------- */
+/* The app has no sidebar menu; the bar stays horizontal so the rail is not left empty. */
+.top-nav {
+  position: sticky !important;
+  inset: auto !important;
+  z-index: 60 !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 10px 18px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--r8-border) !important;
+  border-radius: 0 !important;
+  background: var(--r8-surface) !important;
+}
+.nav-tabs,
+.nav-right,
+.sys-status,
+.zoom-ctrl {
+  position: static !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+.nav-brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  min-height: 0 !important;
+}
+.page-wrapper {
+  margin-left: 0 !important;
+  padding: 18px 22px 40px !important;
+}
+
+/* flat colour only: inline purple gradients from the bundle are cancelled here */
+.page-wrapper [style*="linear-gradient"],
+.top-nav [style*="linear-gradient"],
+.page-wrapper .btn,
+.top-nav .btn {
+  background-image: none !important;
+}
+.page-wrapper button.btn {
+  background-color: var(--r8-surface) !important;
+  color: var(--r8-ink) !important;
+  border: 1px solid var(--r8-border) !important;
+}
+.page-wrapper button.btn-primary,
+.page-wrapper button.btn-accent {
+  background-color: var(--r8-accent) !important;
+  color: #fff !important;
+  border-color: var(--r8-accent) !important;
+}
+/* the mode switch in the sales portal is the one wide button in the row */
+.sales-portal button.btn[style*="flex: 1 1 0%"],
+.sales-portal button.btn[style*="flex:1 1 0%"] {
+  background-color: var(--r8-surface-soft) !important;
+  color: var(--r8-ink) !important;
+  border: 1px solid var(--r8-border) !important;
+  border-radius: 12px !important;
+}
+
+/* sub-tabs (Super Admin / Admin dashboards) as plain text tabs */
+.super-admin-dashboard-tabs,
+.page-wrapper > div:first-child:has(> .btn-admin),
+.page-wrapper > div:first-child:has(> .btn-super) {
+  display: flex !important;
+  gap: 26px !important;
+  background: var(--r8-surface) !important;
+  border: 1px solid var(--r8-border) !important;
+  border-radius: var(--r8-radius) !important;
+  padding: 6px 18px !important;
+  margin-bottom: 14px !important;
+  box-shadow: var(--r8-shadow) !important;
+}
+.super-admin-dashboard-tabs .btn,
+.page-wrapper > div:first-child:has(> .btn-admin) .btn,
+.page-wrapper > div:first-child:has(> .btn-super) .btn {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 10px 0 !important;
+  border-bottom: 2px solid transparent !important;
+}
+.super-admin-dashboard-tabs .btn-super,
+.super-admin-dashboard-tabs .btn-admin,
+.page-wrapper > div:first-child:has(> .btn-admin) .btn-admin,
+.page-wrapper > div:first-child:has(> .btn-super) .btn-super {
+  color: var(--r8-ink) !important;
+  border-bottom-color: var(--r8-accent) !important;
+}
+
+/* no dark panels in day mode */
+.card-head {
+  background: var(--r8-surface-soft) !important;
+  color: var(--r8-ink) !important;
+  border-bottom: 1px solid var(--r8-border) !important;
+  padding: 12px 16px !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+.card-head * {
+  color: inherit !important;
+}
+
+/* pink, purple and magenta icon tiles from older layers become module colours */
+[style*="rgb(219, 39, 119)"],
+[style*="rgb(124, 58, 237)"],
+[style*="rgb(168, 85, 247)"],
+[style*="rgb(147, 51, 234)"],
+[style*="rgb(126, 34, 206)"] {
+  background: var(--r8-accent-soft) !important;
+  background-image: none !important;
+  color: var(--r8-accent) !important;
+}
+[style*="rgb(15, 23, 42)"],
+[style*="rgb(15, 76, 129)"],
+[style*="rgb(30, 41, 59)"],
+[style*="rgb(17, 24, 39)"] {
+  background-image: none !important;
+}
+
+@media (max-width: 760px) {
+  .top-nav {
+    padding: 8px 12px !important;
+    position: sticky !important;
+  }
+  .page-wrapper {
+    padding: 12px !important;
+  }
+  .super-admin-dashboard-tabs,
+  .page-wrapper > div:first-child:has(> .btn-admin),
+  .page-wrapper > div:first-child:has(> .btn-super) {
+    gap: 16px !important;
+    padding: 4px 12px !important;
+    overflow-x: auto !important;
+  }
+}
+
+
+/* nav right: dark ink on the white bar */
+.top-nav .nav-right,
+.top-nav .nav-right *,
+.top-nav .desktop-user-info,
+.top-nav .desktop-user-info * {
+  color: #334155 !important;
+}
+.top-nav .nav-logo i { color: #fff !important; }
+.top-nav .nav-right .btn {
+  background: #fff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+.top-nav .desktop-user-info {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+}
+
+/* final touches: no glow, no wrapping labels */
+.marketplace-floating-action, .marketplace-floating-action * { box-shadow: none !important; filter: none !important; }
+.marketplace-floating-action > div { background: #0f766e !important; color: #fff !important; border: 0 !important; }
+.marketplace-floating-action + .marketplace-floating-action > div { background: #fff !important; color: #334155 !important; border: 1px solid #e2e8f0 !important; }
+.page-wrapper .pill { white-space: nowrap !important; }
+.page-wrapper .card-head .pill { flex: 0 0 auto !important; }
+
+/* mobile tab strips stay plain text, not filled blocks */
+@media (max-width: 760px) {
+  .page-wrapper .btn.btn-super,
+  .page-wrapper .btn.btn-admin {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 2px solid #1d4ed8 !important;
+    border-radius: 0 !important;
+    color: #0f172a !important;
+  }
+  .page-wrapper .btn.btn-ghost {
+    background: transparent !important;
+    border: 0 !important;
+    color: #334155 !important;
+  }
+  .page-wrapper .nav-tab,
+  .page-wrapper .tab {
+    background: transparent !important;
+    border: 0 !important;
+  }
+}
