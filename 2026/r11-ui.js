@@ -42,7 +42,6 @@
   ];
 
   function clean(root) {
-    if (themeDark()) return; // the night skin owns presentation while it is on
     var scope = root && root.querySelectorAll ? root : document;
     for (var g = 0; g < GROUPS.length; g++) {
       var sel = GROUPS[g][0], props = GROUPS[g][1];
@@ -78,8 +77,7 @@
       liftDarkGradients();
       fillProductModal();
       markBadgeMeaning();
-      markHeaderActions();
-      applyDarkSkin();
+    markDrawerSettings();
     });
   }
 
@@ -183,7 +181,6 @@
     return 255;
   }
   function fixPaleText() {
-    if (themeDark()) return;
     var els = document.querySelectorAll('#root p, #root span, #root strong, #root b, #root small, #root li, #root td, #root th, #root h1, #root h2, #root h3, #root h4, #root label, #root div');
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
@@ -216,7 +213,6 @@
   function chan(c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
   function relLum(c) { return 0.2126 * chan(c[0]) + 0.7152 * chan(c[1]) + 0.0722 * chan(c[2]); }
   function fixCartInk() {
-    if (themeDark()) return;
     var host = document.querySelector('.marketplace-cart-drawer');
     if (!host) return;
     var els = host.querySelectorAll('p, span, strong, b, small, div, td, th, h1, h2, h3, h4, li, label');
@@ -241,7 +237,6 @@
 
   /* ---- dark gradients inside sheets: the demo paints them, we do not ---- */
   function liftDarkGradients() {
-    if (themeDark()) return;
     var roots = document.querySelectorAll('.modal-container, .marketplace-product-modal-card, .marketplace-cart-drawer, .barcode-scanner-card, [role="dialog"]');
     for (var r = 0; r < roots.length; r++) {
       var nodes = roots[r].querySelectorAll('div,section,aside,header,footer,form');
@@ -274,7 +269,6 @@
     }
   }
   function liftDarkPanels() {
-    if (themeDark()) return;
     var nodes = document.querySelectorAll('div,section,aside,nav,form,label,ul,li,header,footer,span,p,strong,b,small');
     for (var i = 0; i < nodes.length; i++) {
       var e = nodes[i];
@@ -356,150 +350,78 @@
       else e.removeAttribute('data-r11-mean');
     }
   }
-  /* ---- header actions: account settings and the theme pair, right beside the logo ---- */
-  var HDR_SETTINGS = /^(ຕັ້ງຄ່າບັນຊີຜູ້ໃຊ້|ຈັດການບັນຊີ ແອັດມິນ|ຈັດການບັນຊີ ລູກຄ້າ|ຕັ້ງຄ່າບັນຊີບໍລິສັດ|ຜູ້ໃຊ້ ແລະ ສິດ)$/;
-
-  function themeDark() {
-    return document.documentElement.classList.contains('dark-theme');
+  /* ---- drawer settings group: account settings and the theme pair live here, not in the header ---- */
+  function drawerThemeRows(group) {
+    var dark = group.querySelector('[data-r11-drawer="dark"]');
+    var light = group.querySelector('[data-r11-drawer="light"]');
+    var on = document.documentElement.classList.contains('dark-theme');
+    if (dark) dark.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (light) light.setAttribute('aria-pressed', on ? 'false' : 'true');
   }
 
-  function settingsPill() {
-    var pills = document.querySelectorAll('.category-pill');
-    for (var i = 0; i < pills.length; i++) {
-      var t = (pills[i].innerText || '').trim();
-      if (HDR_SETTINGS.test(t)) return pills[i];
-    }
-    return null;
+  function setDrawerTheme(dark) {
+    document.documentElement.classList.toggle('dark-theme', dark);
+    try { localStorage.setItem('sigma-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    var group = document.querySelector('.r11-drawer-settings');
+    if (group) drawerThemeRows(group);
   }
 
-  function hdrButton(kind, icon, label) {
+  function drawerRow(kind, icon, label) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('data-r11-hdr', kind);
-    b.setAttribute('title', label);
-    b.setAttribute('aria-label', label);
+    b.setAttribute('data-r11-drawer', kind);
     b.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i><span>' + label + '</span>';
     return b;
   }
 
-  function syncThemeButtons() {
-    var g = document.getElementById('r11-hdr-actions');
-    if (!g) return;
-    var dark = g.querySelector('[data-r11-hdr="dark"]');
-    var light = g.querySelector('[data-r11-hdr="light"]');
-    var on = themeDark();
-    if (dark) dark.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (light) light.setAttribute('aria-pressed', on ? 'false' : 'true');
-    var set = g.querySelector('[data-r11-hdr="settings"]');
-    if (set) set.style.display = settingsPill() ? '' : 'none';
-  }
-
-  function setTheme(dark) {
-    document.documentElement.classList.toggle('dark-theme', dark);
-    try { localStorage.setItem('sigma-theme', dark ? 'dark' : 'light'); } catch (e) {}
-    syncThemeButtons();
-    if (dark) applyDarkSkin(); else clearDarkSkin();
-    setTimeout(function () { if (themeDark()) applyDarkSkin(); }, 280);
-  }
-
-  function markHeaderActions() {
-    var nav = document.querySelector('.top-nav');
-    if (!nav || !nav.children.length) return;
-    var group = document.getElementById('r11-hdr-actions');
+  function markDrawerSettings() {
+    var drawer = document.querySelector('.mobile-drawer');
+    if (!drawer) return;
+    // the app's own single theme switch is replaced by the pair below
+    var anchor = null;
+    var btns = drawer.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].closest('.r11-drawer-settings')) continue;
+      if (!/Light Mode|Dark Mode|ໂໝດສະຫວ່າງ|ໂໝດກາງຄືນ/.test(btns[i].innerText || '')) continue;
+      btns[i].style.setProperty('display', 'none', 'important');
+      if (!anchor) anchor = btns[i];
+    }
+    var appSettings = null;
+    var cands = drawer.querySelectorAll('button.btn-ghost');
+    for (var c = 0; c < cands.length; c++) {
+      if (cands[c].closest('.r11-drawer-settings')) continue;
+      if (/ຕັ້ງຄ/.test(cands[c].innerText || '')) { appSettings = cands[c]; break; }
+    }
+    var group = drawer.querySelector('.r11-drawer-settings');
     if (!group) {
       group = document.createElement('div');
-      group.id = 'r11-hdr-actions';
-      group.className = 'r11-hdr-actions';
-      var settings = hdrButton('settings', 'fa-user-gear', 'ຕັ້ງຄ່າບັນຊີຜູ້ໃຊ້');
-      var dark = hdrButton('dark', 'fa-moon', 'ກາງຄືນ');
-      var light = hdrButton('light', 'fa-sun', 'ສະຫວ່າງ');
+      group.className = 'r11-drawer-settings';
+      var settings = drawerRow('settings', 'fa-user-gear', 'ຕັ້ງຄ່າບັນຊີຜູ້ໃຊ້');
+      var dark = drawerRow('dark', 'fa-moon', 'ກາງຄືນ');
+      var light = drawerRow('light', 'fa-sun', 'ສະຫວ່າງ');
       settings.addEventListener('click', function () {
-        var pill = settingsPill();
-        if (!pill) return;
-        pill.click();
-        try { pill.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+        var own = null;
+        var cands = drawer.querySelectorAll('button.btn-ghost');
+        for (var k = 0; k < cands.length; k++) {
+          if (cands[k].closest('.r11-drawer-settings')) continue;
+          if (/ຕັ້ງຄ/.test(cands[k].innerText || '')) { own = cands[k]; break; }
+        }
+        if (own) own.click();
       });
-      dark.addEventListener('click', function () { setTheme(true); });
-      light.addEventListener('click', function () { setTheme(false); });
+      dark.addEventListener('click', function () { setDrawerTheme(true); });
+      light.addEventListener('click', function () { setDrawerTheme(false); });
       group.appendChild(settings);
       group.appendChild(dark);
       group.appendChild(light);
     }
-    var brand = nav.children[0];
-    if (group.parentNode !== nav || group.previousElementSibling !== brand) {
-      try { brand.insertAdjacentElement('afterend', group); } catch (e) {}
+    if (!group.parentNode) {
+      var item = drawer.querySelector('.drawer-item');
+      if (item && item.parentElement) item.parentElement.insertAdjacentElement('afterend', group);
+      else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(group, anchor);
     }
-    syncThemeButtons();
-  }
-
-  /* ---- night skin: one pass recolours the light surfaces, no per-screen rules ---- */
-  var DK = [];
-  function dk(el, prop, val) {
-    if (el.style.getPropertyValue(prop) === val) return;
-    el.style.setProperty(prop, val, 'important');
-    if (DK.length < 24000) DK.push([el, prop]);
-  }
-  function clearDarkSkin() {
-    for (var i = 0; i < DK.length; i++) {
-      try { DK[i][0].style.removeProperty(DK[i][1]); } catch (e) {}
-    }
-    DK = [];
-  }
-  function rgbOf(s) {
-    var m = String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
-    return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : parseFloat(m[4])] : null;
-  }
-  function chromaOf(c) { return Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]); }
-  function lighten(c, k) {
-    return 'rgb(' + Math.round(c[0] + (255 - c[0]) * k) + ',' +
-      Math.round(c[1] + (255 - c[1]) * k) + ',' + Math.round(c[2] + (255 - c[2]) * k) + ')';
-  }
-  var DK_BASE = '#0b1220', DK_SURFACE = '#131d2c', DK_RAISED = '#1a2434';
-  var DK_SKIP = 'svg,path,img,i,script,style,br,hr,#r11-hdr-actions,.sigma-demo-badge,.toast-icon';
-  var DK_SEL = '#root div,#root section,#root article,#root nav,#root header,#root footer,#root aside,#root main,#root form,#root ul,#root li,#root table,#root thead,#root tbody,#root tr,#root td,#root th,#root span,#root p,#root label,#root strong,#root b,#root small,#root h1,#root h2,#root h3,#root h4,#root a,#root button,#root input,#root select,#root textarea,#root textarea,#sigma-demo-banner,#sigma-demo-banner span,#sigma-demo-banner button,.page-wrapper,.page-footer';
-
-  function applyDarkSkin() {
-    if (!themeDark()) { clearDarkSkin(); return; }
-    dk(document.body, 'background-color', DK_BASE);
-    dk(document.body, 'color', '#e8eef7');
-    var all = document.querySelectorAll(DK_SEL);
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (el.closest(DK_SKIP)) continue;
-      var s = getComputedStyle(el);
-      if (s.display === 'none') continue;
-      var bg = rgbOf(s.backgroundColor);
-      var accentFill = false;
-      if (bg && bg[3] >= 0.45) {
-        var L = lumOf(s.backgroundColor), C = chromaOf(bg);
-        if (bg[3] < 0.8) {
-          // a translucent light wash (btn secondary) reads as a raised dark card
-          if (L >= 205 && C <= 20) dk(el, 'background-color', 'rgba(255,255,255,0.08)');
-        } else if (C <= 12) {
-          if (L >= 205) dk(el, 'background-color', DK_SURFACE);
-          else if (L >= 150) dk(el, 'background-color', DK_RAISED);
-        } else if (L >= 185) {
-          dk(el, 'background-color', 'rgba(255,255,255,0.06)');
-        } else if (L <= 130) {
-          accentFill = true;
-        }
-      }
-      var bc = rgbOf(s.borderTopColor);
-      if (bc && bc[3] > 0.4 && lumOf(s.borderTopColor) >= 185) dk(el, 'border-color', 'rgba(255,255,255,0.10)');
-      if (!accentFill && (el.textContent || '').trim()) {
-        var c = rgbOf(s.color);
-        if (c) {
-          var ln = lumOf(s.color), ch = chromaOf(c);
-          if (ln <= 172) dk(el, 'color', ch > 45 ? lighten(c, 0.5) : (ln < 140 ? '#e8eef7' : '#a9b8cc'));
-        }
-      }
-      var tag = el.tagName;
-      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
-        dk(el, 'background-color', '#0f1826');
-        dk(el, 'color', '#e8eef7');
-        dk(el, 'border-color', 'rgba(255,255,255,0.14)');
-      }
-    }
+    drawerThemeRows(group);
+    var setRow = group.querySelector('[data-r11-drawer="settings"]');
+    if (setRow) setRow.style.setProperty('display', appSettings ? '' : 'none', appSettings ? '' : 'important');
   }
 
   function start() {
@@ -516,8 +438,7 @@
     liftDarkGradients();
     fillProductModal();
     markBadgeMeaning();
-    markHeaderActions();
-    applyDarkSkin();
+    markDrawerSettings();
     schedule();
     // the old layers re-apply on render, on role change and on some timers
     var obs = new MutationObserver(function (records) {
@@ -529,7 +450,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fixCartInk(); liftDarkGradients(); fillProductModal(); markBadgeMeaning(); markHeaderActions(); applyDarkSkin(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fixCartInk(); liftDarkGradients(); fillProductModal(); markBadgeMeaning(); markDrawerSettings(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
