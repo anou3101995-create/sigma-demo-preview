@@ -1298,3 +1298,12 @@ html body #root .marketplace-product-modal-actions {
 html body #root .marketplace-product-seller,
 html body #root .marketplace-product-seller * { color: #64748b !important; }
 html body #root .marketplace-product-description-label { color: #111827 !important; }
+
+/* ============ round 11: sheet badge hugs the card corner ============ */
+html body #root .marketplace-product-modal-card { overflow: hidden !important; }
+html body #root .pill.marketplace-product-type-badge,
+html body #root .marketplace-product-type-badge {
+  border-radius: 0 8px 8px 0 !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+}
