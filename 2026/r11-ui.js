@@ -72,6 +72,7 @@
       fillCardMedia();
       stackFloats();
       liftDarkPanels();
+      fixPaleText();
       fillProductModal();
       markBadgeMeaning();
     });
@@ -160,6 +161,37 @@
     return Math.round(+m[1] * 0.299 + +m[2] * 0.587 + +m[3] * 0.114);
   }
   var DARK_SKIP = 'button,.btn,.pill,.badge,.chip,.tag,.dot,.nav-logo,.sigma-demo-bar,.sigma-demo-badge,.toast,.m-badge,.stock-qty-badge,.icon-tile,.stat-icon';
+
+  /* ---- pale text on a light surface: read it as ink ---- */
+  function effBg(e) {
+    var n = e;
+    while (n && n.nodeType === 1) {
+      var s = getComputedStyle(n);
+      if (s.backgroundImage && s.backgroundImage !== 'none') return -1;
+      var m = String(s.backgroundColor).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+      if (m) {
+        var a = m[4] === undefined ? 1 : parseFloat(m[4]);
+        if (a >= 0.9) return lumOf(s.backgroundColor);
+      }
+      n = n.parentElement;
+    }
+    return 255;
+  }
+  function fixPaleText() {
+    var els = document.querySelectorAll('#root p, #root span, #root strong, #root b, #root small, #root li, #root td, #root th, #root h1, #root h2, #root h3, #root h4, #root label, #root div');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (!e.offsetParent) continue;
+      if (e.children.length) continue;
+      if (!(e.innerText || '').trim()) continue;
+      if (e.closest(DARK_SKIP)) continue;
+      var s = getComputedStyle(e);
+      if (lumOf(s.color) <= 198) continue;
+      if (effBg(e) < 196) continue;
+      var strong = parseInt(s.fontWeight, 10) >= 600 || parseFloat(s.fontSize) >= 16;
+      e.style.setProperty('color', strong ? '#111827' : '#475569', 'important');
+    }
+  }
   function liftDarkPanels() {
     var nodes = document.querySelectorAll('div,section,aside,nav,form,label,ul,li,header,footer,span,p,strong,b,small');
     for (var i = 0; i < nodes.length; i++) {
@@ -242,6 +274,7 @@
     fillCardMedia();
     stackFloats();
     liftDarkPanels();
+    fixPaleText();
     fillProductModal();
     markBadgeMeaning();
     schedule();
@@ -255,7 +288,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fillProductModal(); markBadgeMeaning(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fillProductModal(); markBadgeMeaning(); }, ms); });
   }
 
   if (document.readyState === 'loading') {

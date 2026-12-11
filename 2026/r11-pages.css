@@ -1258,3 +1258,15 @@ html body #root .marketplace-cart-empty i {
 }
 html body #root .marketplace-cart-empty { color: #64748b !important; }
 html body #root .marketplace-cart-drawer .btn-ghost { color: #475569 !important; }
+
+/* ============ round 11: cart sheet reads in ink ============ */
+html body #root .marketplace-cart-drawer [style*="accent-green"],
+html body #root .marketplace-cart-drawer [style*="accent-violet"],
+html body #root .marketplace-cart-drawer [style*="accent-green-text"],
+html body #root .marketplace-cart-drawer [style*="accent-violet-text"] {
+  color: #111827 !important;
+}
+html body #root .marketplace-cart-drawer .marketplace-cart-item strong,
+html body #root .marketplace-cart-drawer .marketplace-cart-total strong {
+  color: #111827 !important;
+}
