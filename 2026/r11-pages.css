@@ -702,3 +702,41 @@ html body #root [data-r11-tabs="1"] > button.btn-super {
   border-bottom: 2px solid var(--r8-accent, #15803d) !important;
 }
 html body #root [data-r11-tabs="1"] > button.btn-ghost:not(.btn-sm) { color: #475569 !important; }
+
+/* ============ round 11: segmented switch + icon-only filter buttons ============ */
+html body #root [data-r11-switch="1"] {
+  display: flex !important;
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+  box-shadow: none !important;
+  margin-bottom: 20px !important;
+}
+html body #root [data-r11-switch="1"] > button.btn {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  padding: 10px 12px !important;
+  min-height: 44px !important;
+  font-size: 13.5px !important;
+}
+html body #root [data-r11-switch="1"] > button.btn[data-r11-on="1"] {
+  background: var(--r8-accent, #15803d) !important;
+  color: #ffffff !important;
+}
+html body #root [data-r11-switch="1"] > button.btn[data-r11-on="1"] * { color: #ffffff !important; }
+html body #root [data-r11-tabs="1"] > button[data-r11-icon="1"],
+html body #root [data-r11-switch="1"] > button[data-r11-icon="1"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #94a3b8 !important;
+  width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+}

@@ -81,9 +81,45 @@
       row.dataset.r11Tabs = '1';
     }
   }
+
+  /* ---- segmented switches: sibling .btn cells with flex:1 ---- */
+  function markSwitches() {
+    var cells = document.querySelectorAll('div > button.btn');
+    var seen = [];
+    for (var i = 0; i < cells.length; i++) {
+      var b = cells[i];
+      var st = b.getAttribute('style') || '';
+      if (!/flex:\s*1/.test(st)) continue;
+      var box = b.parentElement;
+      if (!box || seen.indexOf(box) >= 0) continue;
+      var kids = box.querySelectorAll(':scope > button.btn');
+      if (kids.length < 2) continue;
+      seen.push(box);
+      box.setAttribute('data-r11-switch', '1');
+      for (var k = 0; k < kids.length; k++) {
+        var s = kids[k].getAttribute('style') || '';
+        var bg = (s.match(/background:\s*([^;]+)/) || [])[1] || '';
+        var strong = /gradient|rgb\(/.test(bg) && !/248,\s*250,\s*252|255,\s*255,\s*255|transparent/.test(bg);
+        kids[k].setAttribute('data-r11-on', strong ? '1' : '0');
+      }
+    }
+  }
+
+  /* ---- icon-only buttons inside a marked filter row ---- */
+  function markIconButtons() {
+    var rows = document.querySelectorAll('[data-r11-tabs="1"], [data-r11-switch="1"]');
+    for (var i = 0; i < rows.length; i++) {
+      var bs = rows[i].querySelectorAll(':scope > button');
+      for (var k = 0; k < bs.length; k++) {
+        if (!(bs[k].innerText || '').trim()) bs[k].setAttribute('data-r11-icon', '1');
+      }
+    }
+  }
   function start() {
     clean(document);
     markFilterRows();
+    markSwitches();
+    markIconButtons();
     schedule();
     // the old layers re-apply on render, on role change and on some timers
     var obs = new MutationObserver(function (records) {
@@ -95,7 +131,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markSwitches(); markIconButtons(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
