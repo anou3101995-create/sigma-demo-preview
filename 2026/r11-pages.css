@@ -1199,3 +1199,28 @@ html body #root .modal-container .btn-block.btn-super {
   box-shadow: none !important;
 }
 html body #root .modal-container label { color: #334155 !important; }
+
+/* ============ round 11: contact sheet actions were white on white ============ */
+html body #root .marketplace-contact-modal-card h3 { color: #111827 !important; }
+html body #root .marketplace-contact-modal-card h3 i { color: #b45309 !important; }
+html body #root .marketplace-contact-modal-card p { color: #64748b !important; }
+html body #root .marketplace-contact-modal-card a.btn {
+  background: #b45309 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+html body #root .marketplace-contact-modal-card a.btn[href*="wa.me"] {
+  background: #475569 !important;
+  opacity: 1 !important;
+}
+html body #root .marketplace-contact-modal-card .btn-ghost {
+  background: #ffffff !important;
+  color: #475569 !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 9px !important;
+}
