@@ -74,6 +74,7 @@
       liftDarkPanels();
       fixPaleText();
       fixCartInk();
+      liftDarkGradients();
       fillProductModal();
       markBadgeMeaning();
     });
@@ -232,6 +233,40 @@
       e.style.setProperty('color', strong ? '#111827' : '#475569', 'important');
     }
   }
+
+  /* ---- dark gradients inside sheets: the demo paints them, we do not ---- */
+  function liftDarkGradients() {
+    var roots = document.querySelectorAll('.modal-container, .marketplace-product-modal-card, .marketplace-cart-drawer, .barcode-scanner-card, [role="dialog"]');
+    for (var r = 0; r < roots.length; r++) {
+      var nodes = roots[r].querySelectorAll('div,section,aside,header,footer,form');
+      for (var i = 0; i < nodes.length; i++) {
+        var e = nodes[i];
+        if (!e.offsetParent) continue;
+        if (e.closest(DARK_SKIP)) continue;
+        var s = getComputedStyle(e);
+        var bi = s.backgroundImage || 'none';
+        if (bi.indexOf('gradient') < 0) continue;
+        var hits = bi.match(/rgba?\(\d+,\s*\d+,\s*\d+/g) || [];
+        if (!hits.length) continue;
+        var darkest = 999;
+        for (var h = 0; h < hits.length; h++) {
+          var l = lumOf(hits[h] + ')');
+          if (l < darkest) darkest = l;
+        }
+        if (darkest > 118) continue;
+        e.style.setProperty('background', '#ffffff', 'important');
+        e.style.setProperty('background-image', 'none', 'important');
+        e.style.setProperty('color', '#111827', 'important');
+        var kids = e.querySelectorAll('*');
+        for (var k = 0; k < kids.length; k++) {
+          var kd = kids[k];
+          if (kd.closest(DARK_SKIP)) continue;
+          var ks = getComputedStyle(kd);
+          if (lumOf(ks.color) > 185 || lumOf(ks.color) < 70) kd.style.setProperty('color', '#334155', 'important');
+        }
+      }
+    }
+  }
   function liftDarkPanels() {
     var nodes = document.querySelectorAll('div,section,aside,nav,form,label,ul,li,header,footer,span,p,strong,b,small');
     for (var i = 0; i < nodes.length; i++) {
@@ -325,6 +360,7 @@
     liftDarkPanels();
     fixPaleText();
     fixCartInk();
+    liftDarkGradients();
     fillProductModal();
     markBadgeMeaning();
     schedule();
@@ -338,7 +374,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fixCartInk(); fillProductModal(); markBadgeMeaning(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fixCartInk(); liftDarkGradients(); fillProductModal(); markBadgeMeaning(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
