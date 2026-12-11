@@ -65,6 +65,7 @@
       queued = false;
       clean(document);
       markFilterRows();
+      markTabStrips();
       markSwitches();
       markIconButtons();
       fillCardMedia();
@@ -74,6 +75,26 @@
   }
 
 
+
+  /* ---- module tab strips: a top-level row of buttons inside a portal ---- */
+  function markTabStrips() {
+    var hosts = document.querySelectorAll('[class*="portal"]');
+    for (var i = 0; i < hosts.length; i++) {
+      var kids = hosts[i].children;
+      for (var k = 0; k < kids.length; k++) {
+        var row = kids[k];
+        if (row.tagName !== 'DIV' || row.dataset.r11Tabs === '1') continue;
+        var btns = row.children;
+        if (btns.length < 2 || btns.length > 8) continue;
+        var allBtn = true;
+        for (var b = 0; b < btns.length; b++) {
+          if (!/^btn(\s|$)/.test(btns[b].className || '')) { allBtn = false; break; }
+        }
+        if (!allBtn) continue;
+        row.dataset.r11Tabs = '1';
+      }
+    }
+  }
   /* ---- filter rows: a run of small buttons that starts with "all" is a tab row ---- */
   function markFilterRows() {
     var rows = document.querySelectorAll('div');
@@ -184,6 +205,7 @@
   function start() {
     clean(document);
     markFilterRows();
+    markTabStrips();
     markSwitches();
     markIconButtons();
     fillCardMedia();
@@ -200,7 +222,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); }, ms); });
   }
 
   if (document.readyState === 'loading') {

@@ -943,3 +943,8 @@ html body #root .m-card-seller * {
   color: #64748b !important;
   font-size: 12px !important;
 }
+
+/* ============ round 11: module tab strips read as text tabs ============ */
+html body #root [data-r11-tabs="1"] > button.btn > i { font-size: 12px !important; margin-right: 6px !important; }
+html body #root [data-r11-tabs="1"] > button.btn[aria-selected="true"],
+html body #root [data-r11-tabs="1"] > button.btn.active { color: #111827 !important; font-weight: 700 !important; }
