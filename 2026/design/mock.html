@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<title>Sigma Pharma · ແບບອອກແບບ</title>
+<script>
+var q=(location.hash||'').slice(1).split(','), v=(q[1]||'a');
+document.write('<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="'+v+'.css">');
+</script>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><span class="logo" id="logo"></span> Sigma Pharma <span class="ver">v1.0.5</span></div>
+    <div class="topright">
+      <div class="search" id="search"></div>
+      <div class="avatar">ອ</div>
+    </div>
+  </div>
+  <div class="roles" id="roles"><span class="lbl">ເຂົ້າເປັນ:</span></div>
+  <div class="mnav" id="mnav"></div>
+  <div class="body">
+    <aside class="side" id="side"></aside>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<script>
+var I={
+ home:'<path d="M4 11l8-7 8 7v9H4z"/>',
+ chart:'<path d="M4 19V10M10 19V5M16 19v-6"/>',
+ cart:'<path d="M3 4h2l2.2 10h9.4L19 7H5.6"/><circle cx="9.5" cy="18" r="1.3"/><circle cx="16" cy="18" r="1.3"/>',
+ box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+ users:'<circle cx="9" cy="9" r="3"/><path d="M3.5 19c1.4-3 3.9-4.4 5.9-4.4S14 16 15.4 19"/><circle cx="17" cy="9.5" r="2.2"/>',
+ ticket:'<path d="M4 7h16v3.5a2 2 0 000 4V18H4v-3.5a2 2 0 000-4z"/>',
+ alert:'<path d="M12 4.5l8 14.5H4z"/><path d="M12 10v4"/>',
+ pill:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',
+ receipt:'<path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h5"/>',
+ truck:'<path d="M3 7h10v9H3z"/><path d="M13 11h4l4 4v1h-8z"/><circle cx="7" cy="18" r="1.4"/><circle cx="17" cy="18" r="1.4"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/>',
+ bell:'<path d="M6 16.5V11a6 6 0 1112 0v5.5l2 2H4z"/><path d="M10 20.5h4"/>',
+ grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ star:'<path d="M12 4.5l2.3 4.9 5.2.7-3.8 3.7.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 10l5.2-.7z"/>'
+};
+function ic(n,s){s=s||20;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>'}
+var C={blue:['#2563eb','#e8efff'],teal:['#0f766e','#e2f3f0'],green:['#15803d','#e5f6e9'],
+       amber:['#b45309','#fdf0dd'],rose:['#be123c','#fde8ee'],slate:['#3f4a5a','#eceff4']};
+function tile(c,n,s){s=s||20;return '<div class="tile" style="background:'+C[c][1]+';color:'+C[c][0]+'">'+ic(n,s)+'</div>'}
+function kpi(c,n,lab,num,d){
+  return '<div class="kpi" style="--k:'+C[c][0]+'">'+tile(c,n)+
+    '<div class="lab">'+lab+'</div><div class="num">'+num+'</div><div class="d">'+d+'</div></div>';
+}
+function badge(t){var m={'ສຳເລັດ':'b-ok','ກຳລັງດຳເນີນການ':'b-run','ລໍຖ້າກວດສອບ':'b-wait','ຍົກເລີກ':'b-cancel','ປິດແລ້ວ':'b-neutral','ສູງ':'b-cancel','ກາງ':'b-wait','ຕ່ຳ':'b-neutral'};
+  return '<span class="badge '+(m[t]||'b-neutral')+'">'+t+'</span>';}
+function table(cols,rows){
+  var h='<table><thead><tr>'+cols.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'});
+  return h+'</tbody></table>';
+}
+function tabs(list){return '<div class="tabs">'+list.map(function(t){return '<span class="'+(t==='ທັງໝົດ'?'on':'')+'">'+t+'</span>'}).join('')+'</div>'}
+
+function areaChart(){
+  var pts=[[20,90],[106,74],[192,83],[278,59],[364,67],[450,41],[536,50]];
+  var line=pts.map(function(p){return p[0]+','+p[1]}).join(' ');
+  var area='M'+pts.map(function(p){return p[0]+','+p[1]}).join(' L')+' L536,140 L20,140 Z';
+  var dots=pts.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2" fill="'+'var(--accent)'+'"/>'}).join('');
+  return '<svg width="100%" viewBox="0 0 560 150" preserveAspectRatio="none" style="display:block">'+
+    '<line x1="0" y1="50" x2="560" y2="50" stroke="var(--line)" stroke-width="1"/>'+
+    '<line x1="0" y1="95" x2="560" y2="95" stroke="var(--line)" stroke-width="1"/>'+
+    '<path d="'+area+'" fill="var(--accent)" opacity="0.09"/>'+
+    '<polyline points="'+line+'" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'+
+    dots+'</svg>';
+}
+function donut(){
+  var seg=[['38','0','blue'],['26','-38','teal'],['20','-64','amber'],['16','-84','rose']];
+  var c=seg.map(function(s){return '<circle cx="21" cy="21" r="15.9" fill="none" stroke="'+C[s[2]][0]+'" stroke-width="5" stroke-dasharray="'+s[0]+' 100" stroke-dashoffset="'+s[1]+'"/>'}).join('');
+  var leg=[['ຢາແກ້ປວດ','38%','blue'],['ວິຕາມິນ','26%','teal'],['ເດັກນ້ອຍ','20%','amber'],['ອຸປະກອນ','16%','rose']];
+  return '<div style="display:flex;align-items:center;gap:18px">'+
+    '<svg width="132" height="132" viewBox="0 0 42 42" style="transform:rotate(-90deg);flex:0 0 132px">'+
+      '<circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--inset)" stroke-width="5"/>'+c+'</svg>'+
+    '<div style="flex:1;display:flex;flex-direction:column;gap:8px">'+
+      leg.map(function(l){return '<div style="display:flex;justify-content:space-between;font-size:12px"><span><span class="dot" style="background:'+C[l[2]][0]+'"></span>'+l[0]+'</span><b>'+l[1]+'</b></div>'}).join('')+
+    '</div></div>';
+}
+
+var ROLE={
+ superadmin:{name:'Super Admin',acc:C.blue,nav:[['home','ພາບລວມ'],['receipt','ຄຳສັ່ງຊື້'],['box','ສະຕັອກ'],['chart','ລາຍງານ'],['users','ຜູ້ໃຊ້']]},
+ admin:{name:'Admin',acc:C.teal,nav:[['receipt','ຄິວຄຳສັ່ງຊື້'],['box','ສະຕັອກ'],['truck','ຈັດສົ່ງ'],['chart','ລາຍງານ'],['users','ລູກຄ້າ']]},
+ sales:{name:'Sales',acc:C.green,nav:[['cart','ຂາຍໜ້າຮ້ານ'],['box','ສິນຄ້າ'],['receipt','ໃບບິນ'],['users','ລູກຄ້າ']]},
+ itsupport:{name:'IT Support',acc:C.slate,nav:[['ticket','ປີ້ແຈ້ງບັນຫາ'],['alert','ສະຖານະລະບົບ'],['users','ຜູ້ໃຊ້'],['star','ຄູ່ມື']]},
+ customer:{name:'Customer / Marketplace',acc:C.amber,nav:[['grid','ຕະຫຼາດ'],['cart','ກະຕ່າ'],['receipt','ຄຳສັ່ງຂອງຂ້ອຍ'],['users','ບັນຊີຂ້ອຍ']]}
+};
+
+function head(title,sub,btn){
+  return '<div class="phead"><div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+
+    (btn?'<button class="btn">'+btn+'</button>':'')+'</div>';
+}
+var VIEW={};
+
+VIEW.superadmin=function(){
+  return head('ພາບລວມທຸລະກິດ','ຍອດຂາຍ ສະຕັອກ ແລະ ກຳໄລ ຂອງມື້ນີ້ · 11 ທັນວາ 2026','ສິ່ງອອກລາຍງານ')+
+  '<div class="kpis">'+
+   kpi('blue','cart','ຍອດຂາຍມື້ນີ້','184,200 ₭','▲ 12.4% ທຽບມື້ວານ')+
+   kpi('teal','receipt','ຄຳສັ່ງຊື້ໃໝ່','42','▲ 8 ລາຍ ທຽບມື້ວານ')+
+   kpi('amber','alert','ສິນຄ້າໃກ້ໝົດ','9','▼ 2 ລາຍການ')+
+   kpi('green','chart','ກຳໄລລວມ','38,400 ₭','▲ 5.6% ທຽບມື້ວານ')+
+  '</div>'+
+  '<div class="cards2"><div class="card"><div class="ctitle">ຍອດຂາຍ 7 ວັນ <span class="chip">ອາທິດນີ້</span></div>'+areaChart()+
+   '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px">'+
+   ['5','6','7','8','9','10','11'].map(function(d){return '<span>'+d+' ທັນວາ</span>'}).join('')+'</div></div>'+
+   '<div class="card"><div class="ctitle">ໝວດສິນຄ້າທີ່ຂາຍດີ</div>'+donut()+'</div></div>'+
+  '<div class="card"><div class="ctitle">ຄຳສັ່ງຊື້ລ່າສຸດ <span class="chip">ທັງໝົດ 42</span></div>'+
+   table(['ເລກທີ','ລູກຄ້າ','ຍອດເງິນ','ສະຖານະ','ເວລາ'],[
+    ['<b>#10241</b>','ຮ້ານ ສີສະຫວາດ','<b>12,450 ₭</b>',badge('ສຳເລັດ'),'<span class="muted">09:12</span>'],
+    ['<b>#10240</b>','ຄລີນິກ ໄຊສະຫວາດ','<b>8,900 ₭</b>',badge('ກຳລັງດຳເນີນການ'),'<span class="muted">08:47</span>'],
+    ['<b>#10239</b>','ບໍລິສັດ ພູຄຳ','<b>24,300 ₭</b>',badge('ລໍຖ້າກວດສອບ'),'<span class="muted">08:20</span>'],
+    ['<b>#10238</b>','ຮ້ານ ນາງ ຄຳພອນ','<b>5,200 ₭</b>',badge('ຍົກເລີກ'),'<span class="muted">07:55</span>']
+   ])+'</div>';
+};
+
+VIEW.admin=function(){
+  return head('ຈັດການຄຳສັ່ງຊື້','42 ລາຍການລໍຖ້າດຳເນີນການ · ກວດສອບ ແລ້ວຈັດສົ່ງ','ສ້າງຄຳສັ່ງຊື້')+
+  '<div class="kpis">'+
+   kpi('amber','alert','ລໍຖ້າກວດສອບ','12','ຕ້ອງແກ້ພາຍໃນມື້')+
+   kpi('blue','receipt','ກຳລັງດຳເນີນການ','18','ປົກກະຕິ')+
+   kpi('teal','truck','ຈັດສົ່ງມື້ນີ້','7','ລົດ 2 ຄັນ')+
+   kpi('rose','box','ຍົກເລີກ','3','▼ 1 ລາຍການ')+
+  '</div>'+
+  tabs(['ທັງໝົດ','ລໍຖ້າກວດສອບ','ກຳລັງດຳເນີນການ','ສຳເລັດ','ຍົກເລີກ'])+
+  '<div class="cards2" style="grid-template-columns:1.7fr 1fr">'+
+   '<div class="card"><div class="ctitle">ຄິວຄຳສັ່ງຊື້</div>'+
+    table(['ເລກທີ','ລູກຄ້າ','ລາຍການ','ຍອດ','ສະຖານະ'], [
+     ['<b>#10241</b>','ຮ້ານ ສີສະຫວາດ','4 ລາຍການ','<b>12,450 ₭</b>',badge('ສຳເລັດ')],
+     ['<b>#10240</b>','ຄລີນິກ ໄຊສະຫວາດ','2 ລາຍການ','<b>8,900 ₭</b>',badge('ກຳລັງດຳເນີນການ')],
+     ['<b>#10239</b>','ບໍລິສັດ ພູຄຳ','7 ລາຍການ','<b>24,300 ₭</b>',badge('ລໍຖ້າກວດສອບ')],
+     ['<b>#10238</b>','ຮ້ານ ນາງ ຄຳພອນ','1 ລາຍການ','<b>5,200 ₭</b>',badge('ຍົກເລີກ')],
+     ['<b>#10237</b>','ໂຮງໝໍ ມິດຕະພາບ','9 ລາຍການ','<b>31,700 ₭</b>',badge('ສຳເລັດ')]
+    ])+'</div>'+
+   '<div class="card"><div class="ctitle">ຕ້ອງກວດສອບດ່ວນ</div><div class="rows">'+
+    [['ຢາເມັດ ພາລາ 500mg','ເຫຼືອ 12 ກ່ອງ','amber'],
+     ['ຢານ້ຳ ເດັກນ້ອຍ','ເຫຼືອ 6 ຂວດ','rose'],
+     ['ວິຕາມິນ C 1000','ເຫຼືອ 20 ກ່ອງ','blue'],
+     ['ເຈວ ປາຣາໂມນ','ໝົດອາຍຸ 12/2026','teal']].map(function(r){
+      return '<div class="row"><span><span class="dot" style="background:'+C[r[2]][0]+'"></span>'+r[0]+'</span><span class="muted">'+r[1]+'</span></div>'}).join('')+
+   '</div></div></div>';
+};
+
+VIEW.sales=function(){
+  var prods=[['ພາລາເຊຕາມອນ 500mg','12,000 ₭','pill','blue'],
+             ['ອາມອກຊີຊີລິນ 500mg','28,000 ₭','pill','teal'],
+             ['ວິຕາມິນ C 1000','18,500 ₭','pill','amber'],
+             ['ໂອເອສ ເກືອແຮ່ທາດ','6,000 ₭','box','green'],
+             ['ໂອມີປຣາໂຊນ 20mg','34,000 ₭','pill','rose'],
+             ['ໜ້າກາກ ອະນາໄມ','9,000 ₭','box','slate'],
+             ['ວິຕາມິນ D3','15,000 ₭','pill','amber'],
+             ['ເຈວ ປາຣາໂມນ','7,500 ₭','pill','teal'],
+             ['ເຄື່ອງວັດຄວາມດັນ','129,000 ₭','box','blue']];
+  return head('ຂາຍໜ້າຮ້ານ (POS)','ເລືອກສິນຄ້າ ຈາກນັ້ນກົດຊຳລະເງິນ','ເປີດລິ້ນຊີດໃໝ່')+
+  '<div class="pos"><div><div class="tabs" style="margin-bottom:12px"><span class="on">ທັງໝົດ</span><span>ແກ້ປວດ</span><span>ວິຕາມິນ</span><span>ເດັກນ້ອຍ</span><span>ອຸປະກອນ</span></div>'+
+   '<div class="pgrid">'+prods.map(function(p){
+     return '<div class="prod"><div class="thumb" style="height:92px;color:'+C[p[3]][0]+';background:'+C[p[3]][1]+'">'+ic(p[2],26)+'</div>'+
+      '<div class="n">'+p[0]+'</div><div class="p">'+p[1]+'</div></div>'}).join('')+'</div></div>'+
+   '<div class="cart"><div class="ctitle">ບິນຂາຍ #INV-2087</div>'+
+    '<div class="line"><span>ພາລາເຊຕາມອນ 500mg ×2</span><b>24,000 ₭</b></div>'+
+    '<div class="line"><span>ວິຕາມິນ C 1000 ×1</span><b>18,500 ₭</b></div>'+
+    '<div class="line"><span>ໂອເອສ ເກືອແຮ່ທາດ ×3</span><b>18,000 ₭</b></div>'+
+    '<div class="total"><span>ລວມທັງໝົດ</span><span>60,500 ₭</span></div>'+
+    '<button class="pay">ຊຳລະເງິນ · ພິມໃບບິນ</button>'+
+    '<div style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center">ລູກຄ້າ: ທ້າວ ສົມພອນ · ສະມາຊິກ</div></div></div>';
+};
+
+VIEW.itsupport=function(){
+  return head('ໜ່ວຍຊ່ວຍເຫຼືອ IT','ຕິດຕາມບັນຫາທີ່ແຈ້ງເຂົ້າ ແລະ ສະຖານະລະບົບ','ເປີດປີ້ໃໝ່')+
+  '<div class="kpis">'+
+   kpi('amber','ticket','ປີ້ທີ່ເປີດຢູ່','5','ສູງສຸດ 1 ປີ້')+
+   kpi('green','alert','ແກ້ແລ້ວມື້ນີ້','9','▲ 3 ປີ້')+
+   kpi('blue','chart','ເວລາຕອບສະເລ່ຍ','12 ນາທີ','ໄວກວ່າເປົ້າ 15 ນາທີ')+
+   kpi('teal','star','ລະບົບອອນລາຍ','99.8%','30 ວັນຜ່ານມາ')+
+  '</div>'+
+  '<div class="cards2" style="grid-template-columns:1.7fr 1fr"><div class="card">'+
+   '<div class="ctitle">ປີ້ແຈ້ງບັນຫາຫຼ້າສຸດ <span class="chip">5 ປີ້ເປີດ</span></div>'+
+   table(['ຫົວຂໍ້','ຜູ້ແຈ້ງ','ຄວາມສຳຄັນ','ສະຖານະ'],[
+    ['ພິມໃບບິນບໍ່ອອກ','L1 Sales',badge('ສູງ'),badge('ກຳລັງດຳເນີນການ')],
+    ['ເຂົ້າລະບົບຊ້າ','L3 Admin',badge('ກາງ'),badge('ລໍຖ້າກວດສອບ')],
+    ['ສະຕັອກບໍ່ຕົງ','L4 Sales',badge('ກາງ'),badge('ກຳລັງດຳເນີນການ')],
+    ['ລືມລະຫັດຜ່ານ','L5 Customer',badge('ຕ່ຳ'),badge('ປິດແລ້ວ')],
+    ['ການແຈ້ງເຕືອນບໍ່ຂຶ້ນ','L6 Admin',badge('ຕ່ຳ'),badge('ປິດແລ້ວ')]
+   ])+'</div>'+
+   '<div class="card"><div class="ctitle">ສະຖານະລະບົບ</div><div class="rows">'+
+    [['ເວັບຂາຍໜ້າຮ້ານ','ປົກກະຕິ','green'],['ຖານຂໍ້ມູນສະຕັອກ','ປົກກະຕິ','green'],
+     ['ລະບົບພິມໃບບິນ','ຊ້າໜ້ອຍໜຶ່ງ','amber'],['ສຳຮອງຂໍ້ມູນຄືນ','ສຳເລັດ 02:00','blue']]
+     .map(function(r){return '<div class="row"><span><span class="dot" style="background:'+C[r[2]][0]+'"></span>'+r[0]+'</span><span class="muted">'+r[1]+'</span></div>'}).join('')+
+   '</div></div></div>';
+};
+
+VIEW.customer=function(){
+  var prods=[['ພາລາເຊຕາມອນ 500mg','12,000 ₭','pill','blue'],
+             ['ວິຕາມິນ C 1000','18,500 ₭','pill','amber'],
+             ['ອາມອກຊີຊີລິນ 500mg','28,000 ₭','pill','teal'],
+             ['ໂອເອສ ເກືອແຮ່ທາດ','6,000 ₭','box','green'],
+             ['ໂອມີປຣາໂຊນ 20mg','34,000 ₭','pill','rose'],
+             ['ວິຕາມິນ D3','15,000 ₭','pill','amber'],
+             ['ໜ້າກາກ ອະນາໄມ','9,000 ₭','box','slate'],
+             ['ເຄື່ອງວັດຄວາມດັນ','129,000 ₭','box','blue'],
+             ['ເຈວ ປາຣາໂມນ','7,500 ₭','pill','teal'],
+             ['ຢານ້ຳ ເດັກນ້ອຍ','11,000 ₭','pill','rose'],
+             ['ເຄື່ອງວັດອຸນຫະພູມ','45,000 ₭','box','slate'],
+             ['ຜ້າພັນແຜ ອະນາໄມ','4,500 ₭','box','green']];
+  return head('ຕະຫຼາດສິນຄ້າ','ສັ່ງຢາພາຍໃນ 24 ຊົ່ວໂມງ · ສົ່ງຟຣີໃນເມືອງ')+
+  '<div class="cards2" style="grid-template-columns:1fr 330px;margin-bottom:0">'+
+   '<div><div class="tabs" style="margin-bottom:12px"><span class="on">ທັງໝົດ</span><span>ແກ້ປວດ</span><span>ວິຕາມິນ</span><span>ເດັກນ້ອຍ</span><span>ອຸປະກອນ</span></div>'+
+    '<div class="pgrid" style="grid-template-columns:repeat(4,1fr)">'+prods.map(function(p){
+      return '<div class="prod"><div class="thumb" style="height:78px;color:'+C[p[3]][0]+';background:'+C[p[3]][1]+'">'+ic(p[2],26)+'</div>'+
+       '<div class="n">'+p[0]+'</div><div class="p">'+p[1]+'</div></div>'}).join('')+'</div></div>'+
+   '<div class="cart"><div class="ctitle">ກະຕ່າຂອງຂ້ອຍ <span class="chip">2 ລາຍການ</span></div>'+
+    '<div class="line"><span>ພາລາເຊຕາມອນ ×2</span><b>24,000 ₭</b></div>'+
+    '<div class="line"><span>ວິຕາມິນ C ×1</span><b>18,500 ₭</b></div>'+
+    '<div class="total"><span>ລວມ</span><span>42,500 ₭</span></div>'+
+    '<button class="pay">ສັ່ງຊື້ · ສົ່ງຟຣີ</button>'+
+    '<div style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center">ຈ່າຍປາຍທາງ ຫຼື ໂອນ</div></div></div>';
+};
+
+/* render */
+var roles=Object.keys(ROLE);
+var cur=((location.hash||'').slice(1).split(',')[0])||'superadmin';
+if(roles.indexOf(cur)<0) cur='superadmin';
+var R=ROLE[cur];
+document.documentElement.style.setProperty('--accent',R.acc[0]);
+document.documentElement.style.setProperty('--accent-soft',R.acc[1]);
+document.body.className='role-'+cur;
+document.getElementById('logo').innerHTML=ic('pill',15);
+document.getElementById('search').innerHTML=ic('search',15)+'<span>ຄົ້ນຫາສິນຄ້າ ຫຼື ຄຳສັ່ງຊື້</span>';
+var rr=document.getElementById('roles');
+rr.innerHTML='<span class="lbl">ເຂົ້າເປັນ:</span>'+roles.map(function(k){
+  return '<button class="rtab'+(k===cur?' on':'')+'">'+ROLE[k].name+'</button>'}).join('');
+document.getElementById('mnav').innerHTML=R.nav.map(function(n,i){
+  return '<div class="m'+(i===0?' on':'')+'">'+ic(n[0],16)+n[1]+'</div>'}).join('');
+document.getElementById('side').innerHTML='<div class="sh">ໂມດູນ</div>'+R.nav.map(function(n,i){
+  return '<div class="nav'+(i===0?' on':'')+'"><span class="ic">'+ic(n[0],16)+'</span>'+n[1]+'</div>'}).join('');
+document.getElementById('main').innerHTML=VIEW[cur]();
+</script>
+</body>
+</html>
