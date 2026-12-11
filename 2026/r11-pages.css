@@ -1135,3 +1135,25 @@ html body #root .marketplace-product-modal-body > div:first-child [data-r11-ph] 
   font-size: 46px !important;
   color: #94a3b8 !important;
 }
+
+/* ============ round 11: scanner modal uses the module accent ============ */
+html body #root .barcode-scanner-card .barcode-scanner-header i,
+html body #root .barcode-scanner-card .barcode-scanner-header svg {
+  color: #15803d !important;
+}
+html body #root .barcode-scanner-card .barcode-scanner-close i { color: #475569 !important; }
+html body #root .barcode-scanner-card .barcode-scanner-body > div:last-child button,
+html body #root .barcode-scanner-card button.btn,
+html body #root .barcode-scanner-card button[type="submit"] {
+  background: #15803d !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+}
+html body #root .barcode-scanner-card .barcode-scanner-retry {
+  background: #ffffff !important;
+  border: 1px solid #e2e6ee !important;
+  color: #334155 !important;
+}
