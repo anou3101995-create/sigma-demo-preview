@@ -73,6 +73,7 @@
       stackFloats();
       liftDarkPanels();
       fixPaleText();
+      fixCartInk();
       fillProductModal();
       markBadgeMeaning();
     });
@@ -192,6 +193,45 @@
       e.style.setProperty('color', strong ? '#111827' : '#475569', 'important');
     }
   }
+
+  /* ---- cart sheet: documents read in ink, not in accent tints ---- */
+  function effBgRgb(e) {
+    var n = e;
+    while (n && n.nodeType === 1) {
+      var s = getComputedStyle(n);
+      var m = String(s.backgroundColor).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+      if (m) {
+        var a = m[4] === undefined ? 1 : parseFloat(m[4]);
+        if (a >= 0.9) return [+m[1], +m[2], +m[3]];
+      }
+      n = n.parentElement;
+    }
+    return [255, 255, 255];
+  }
+  function chan(c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function relLum(c) { return 0.2126 * chan(c[0]) + 0.7152 * chan(c[1]) + 0.0722 * chan(c[2]); }
+  function fixCartInk() {
+    var host = document.querySelector('.marketplace-cart-drawer');
+    if (!host) return;
+    var els = host.querySelectorAll('p, span, strong, b, small, div, td, th, h1, h2, h3, h4, li, label');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (!e.offsetParent || e.children.length) continue;
+      if (!(e.innerText || '').trim()) continue;
+      if (e.closest('button,.btn,.pill,.badge,.chip,.tag')) continue;
+      var s = getComputedStyle(e);
+      var m = String(s.color).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      if (!m) continue;
+      var col = [+m[1], +m[2], +m[3]];
+      var chroma = Math.max(col[0], col[1], col[2]) - Math.min(col[0], col[1], col[2]);
+      var bg = effBgRgb(e);
+      var l1 = relLum(col), l2 = relLum(bg);
+      var ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      if (chroma <= 28 && ratio >= 4.5) continue;
+      var strong = parseInt(s.fontWeight, 10) >= 600 || parseFloat(s.fontSize) >= 15;
+      e.style.setProperty('color', strong ? '#111827' : '#475569', 'important');
+    }
+  }
   function liftDarkPanels() {
     var nodes = document.querySelectorAll('div,section,aside,nav,form,label,ul,li,header,footer,span,p,strong,b,small');
     for (var i = 0; i < nodes.length; i++) {
@@ -275,6 +315,7 @@
     stackFloats();
     liftDarkPanels();
     fixPaleText();
+    fixCartInk();
     fillProductModal();
     markBadgeMeaning();
     schedule();
@@ -288,7 +329,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fillProductModal(); markBadgeMeaning(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fixCartInk(); fillProductModal(); markBadgeMeaning(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
