@@ -651,3 +651,54 @@ html body #root .role-header .pill i {
   font-size: 10px !important;
 }
 html body #root .stat-box .stat-num { margin-top: 4px !important; }
+
+/* ============ round 11: sales mode switch + filter rows as plain tabs ============ */
+html body #root .sales-portal > div:has(> button[style*="linear-gradient"]) {
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+html body #root .sales-portal button[style*="linear-gradient"] {
+  background: var(--r8-accent, #15803d) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+html body #root .sales-portal button[style*="linear-gradient"] * { color: #ffffff !important; }
+
+html body #root [data-r11-tabs="1"] {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 20px !important;
+  flex-wrap: wrap !important;
+  box-shadow: none !important;
+}
+html body #root [data-r11-tabs="1"] > button.btn {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  padding: 9px 0 !important;
+  min-height: 36px !important;
+}
+html body #root [data-r11-tabs="1"] > button.btn-primary,
+html body #root [data-r11-tabs="1"] > button.btn-admin,
+html body #root [data-r11-tabs="1"] > button.btn-super {
+  background: transparent !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid var(--r8-accent, #15803d) !important;
+}
+html body #root [data-r11-tabs="1"] > button.btn-ghost:not(.btn-sm) { color: #475569 !important; }
