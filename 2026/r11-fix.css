@@ -1,0 +1,137 @@
+/*
+ * Sigma Pharma — Round 11 fix layer (loaded last, after every runtime style)
+ * Runtime layers (sales-portal-clarity-final.js, admin-palette.js, solid-badges.js)
+ * inject <style> elements after r11-refresh.css, so they win on equal specificity.
+ * These rules carry an id-level prefix (html body #root) so the round 11 direction
+ * always wins: white cards, 16px radius, soft 42px icon tiles, one accent per module,
+ * no dark panels, one solid primary action at 9px radius.
+ */
+
+/* ---------- surfaces: white, 16px, hairline ---------- */
+html body #root .card,
+html body #root .panel,
+html body #root .stat-box,
+html body #root .data-table-container,
+html body #root .modal-card,
+html body #root .role-header,
+html body #root .login-card,
+html body #root .showcase-card,
+html body #root .profile-settings-card,
+html body #root .inventory-edit-card,
+html body #root .inventory-stock-in-card,
+html body #root .barcode-scanner-card,
+html body #root .payment-slip-upload-card,
+html body #root .sales-order-card,
+html body #root .marketplace-card,
+html body #root .product-card,
+html body #root .quick-action,
+html body #root .list-item,
+html body #root .stock-item,
+html body #root .notif-item,
+html body #root .m-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #111827 !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 20px rgba(16, 24, 40, .03) !important;
+}
+
+/* card headers stay light, never a dark bar */
+html body #root .card-head,
+html body #root .pos-invoice-card .card-head,
+html body #root .panel-head,
+html body #root .modal-head {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #111827 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  border-radius: 16px 16px 0 0 !important;
+  box-shadow: none !important;
+}
+
+html body #root .card-head *,
+html body #root .pos-invoice-card .card-head *,
+html body #root .card-body [style*="color"],
+html body #root .pos-invoice-card .card-body [style*="color"] {
+  color: inherit !important;
+}
+
+html body #root .pos-invoice-card .card-body {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+/* ---------- soft 42px icon tiles, accent ink ---------- */
+html body #root .stat-icon,
+html body #root .head-icon,
+html body #root .role-icon-lg,
+html body #root .pos-invoice-card .card-head .head-icon {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  border-radius: 12px !important;
+  background: var(--r8-accent-soft, #e8efff) !important;
+  background-image: none !important;
+  color: var(--r8-accent, #2563eb) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body #root .stat-icon i,
+html body #root .head-icon i,
+html body #root .role-icon-lg i {
+  color: var(--r8-accent, #2563eb) !important;
+  font-size: 18px !important;
+}
+
+/* ---------- one solid primary action per screen ---------- */
+html body #root .page-wrapper .btn-super,
+html body #root .page-wrapper .btn-admin,
+html body #root .page-wrapper .btn-primary,
+html body #root .page-wrapper .btn-accent,
+html body #root .sales-portal .btn-super,
+html body #root .sales-portal .btn-primary,
+html body #root .marketplace-page .btn-super,
+html body #root .marketplace-cart-drawer .btn-super {
+  background: var(--r8-accent, #2563eb) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+html body #root .page-wrapper .btn-secondary,
+html body #root .page-wrapper .btn-ghost,
+html body #root .page-wrapper .btn-outline {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- print: keep the sheet white when the page is printed ---------- */
+@media print {
+  html body #root .card,
+  html body #root .panel,
+  html body #root .stat-box,
+  html body #root .data-table-container,
+  html body #root .pos-invoice-card,
+  html body #root .marketplace-card,
+  html body #root .card-head,
+  html body #root .pos-invoice-card .card-head,
+  html body #root .pos-invoice-card .card-body,
+  html body #root .pos-invoice-card .card-head .head-icon {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  html body #root .pos-invoice-card .card-head *,
+  html body #root .card-head * {
+    color: #111827 !important;
+  }
+}
