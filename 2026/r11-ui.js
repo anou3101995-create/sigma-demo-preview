@@ -37,7 +37,8 @@
     ['.pill, .pill *', VISUAL],
     ['.card, .card *', ['background', 'background-color', 'background-image', 'box-shadow', 'border', 'border-color', 'border-width', 'border-style', 'border-radius', 'min-height']],
     ['.desktop-user-info, .desktop-user-info *', VISUAL],
-    ['.marketplace-card, .product-card, .stock-item', VISUAL]
+    ['.marketplace-card, .product-card, .stock-item', VISUAL],
+    ['.marketplace-product-price, .marketplace-product-bulk-price, .marketplace-product-category-name, .marketplace-product-stock-value, .marketplace-product-modal-card > div:first-child', VISUAL]
   ];
 
   function clean(root) {
