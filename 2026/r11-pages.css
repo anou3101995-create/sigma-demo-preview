@@ -1307,3 +1307,92 @@ html body #root .marketplace-product-type-badge {
   padding: 5px 10px !important;
   font-size: 11px !important;
 }
+
+/* ===== header actions beside the brand: plain text, one hairline, accent underline ===== */
+html body #root .r11-hdr-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  margin-left: 10px !important;
+  padding-left: 8px !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  border-left: 1px solid #e8eaf0 !important;
+}
+html body #root .r11-hdr-actions > button {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #64748b !important;
+  font: 600 12.5px/1.4 Phetsarath, system-ui, sans-serif !important;
+  cursor: pointer;
+  white-space: nowrap;
+}
+html body #root .r11-hdr-actions > button i { font-size: 12px !important; color: #94a3b8 !important; }
+html body #root .r11-hdr-actions > button:hover { color: #0f172a !important; }
+html body #root .r11-hdr-actions > button:hover i { color: #475569 !important; }
+html body #root .r11-hdr-actions > button[aria-pressed="true"] { color: #0f172a !important; }
+html body #root .r11-hdr-actions > button[aria-pressed="true"] i { color: #1d4ed8 !important; }
+html body #root .r11-hdr-actions > button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -6px;
+  height: 2px;
+  background: #1d4ed8;
+  border-radius: 2px;
+}
+/* the old header theme switch is replaced by the group above */
+html body #root .top-nav .nav-right > button[title*="Dark Mode"] { display: none !important; }
+
+/* night skin: keep the header group readable on the dark surface */
+html.dark-theme { background: #0b1220 !important; }
+html.dark-theme body #root .r11-hdr-actions { border-left-color: rgba(255,255,255,0.10) !important; }
+html.dark-theme body #root .r11-hdr-actions > button { color: #93a3b8 !important; }
+html.dark-theme body #root .r11-hdr-actions > button:hover { color: #e8eef7 !important; }
+html.dark-theme body #root .r11-hdr-actions > button[aria-pressed="true"] { color: #e8eef7 !important; }
+html.dark-theme body #root .r11-hdr-actions > button[aria-pressed="true"] i { color: #8ab0ff !important; }
+html.dark-theme body #root .r11-hdr-actions > button[aria-pressed="true"]::after { background: #8ab0ff; }
+
+@media (max-width: 760px) {
+  html body #root .r11-hdr-actions { margin-left: 6px !important; padding-left: 4px !important; }
+  html body #root .r11-hdr-actions > button { padding: 0 7px !important; }
+  html body #root .r11-hdr-actions > button span { display: none; }
+  html body #root .r11-hdr-actions > button[aria-pressed="true"]::after { left: 4px; right: 4px; bottom: -4px; }
+}
+
+/* the brand keeps its width so the header group never squeezes it */
+@media (min-width: 761px) {
+  html body #root .top-nav > div:first-child { flex: 0 0 auto !important; }
+}
+
+/* narrower screens: the group keeps its three actions as icons, the header stays one row */
+@media (max-width: 1180px) {
+  html body #root .r11-hdr-actions { margin-left: 8px !important; padding-left: 6px !important; }
+  html body #root .r11-hdr-actions > button { padding: 0 8px !important; }
+  html body #root .r11-hdr-actions > button span { display: none; }
+  html body #root .r11-hdr-actions > button[aria-pressed="true"]::after { left: 5px; right: 5px; }
+}
+
+/* the app renames the old switch title when the theme flips (Dark Mode / Light Mode) */
+html body #root .top-nav .nav-right > button[title*="Mode"] { display: none !important; }
+
+/* middle widths: the brand keeps the mark only, so the header stays on one row */
+@media (min-width: 761px) and (max-width: 1000px) {
+  html body #root .top-nav .nav-title { display: none !important; }
+}
+
+/* night skin: scrollbars follow the dark surface */
+html.dark-theme ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.dark-theme ::-webkit-scrollbar-track { background: #10192a; }
+html.dark-theme ::-webkit-scrollbar-thumb { background: #2a3a52; border-radius: 8px; }
+html.dark-theme ::-webkit-scrollbar-thumb:hover { background: #37495f; }
