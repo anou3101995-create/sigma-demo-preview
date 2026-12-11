@@ -876,3 +876,41 @@ html body #root .marketplace-mobile-action:not(.primary) * { color: #334155 !imp
   html body #root .marketplace-floating-action[data-r11-float="0"] { bottom: 88px !important; }
   html body #root .marketplace-floating-action[data-r11-float="1"] { bottom: 88px !important; }
 }
+
+/* ============ round 11: status chips are solid, bold, white ============ */
+html body #root .pill {
+  border: 0 !important;
+  font-weight: 700 !important;
+  font-size: 11.5px !important;
+  padding: 4px 9px !important;
+  border-radius: 8px !important;
+  min-height: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  line-height: 1.5 !important;
+}
+html body #root .pill.pill-blue {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html body #root .pill.pill-orange,
+html body #root .pill.pill-amber {
+  background: #b45309 !important;
+  color: #ffffff !important;
+}
+html body #root .pill.pill-green,
+html body #root .pill.pill-success {
+  background: #15803d !important;
+  color: #ffffff !important;
+}
+html body #root .pill.pill-red,
+html body #root .pill.pill-danger {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+}
+html body #root .pill:not(.pill-blue):not(.pill-orange):not(.pill-amber):not(.pill-green):not(.pill-success):not(.pill-red):not(.pill-danger) {
+  background: #475569 !important;
+  color: #ffffff !important;
+}
+html body #root .pill * { color: currentColor !important; }
