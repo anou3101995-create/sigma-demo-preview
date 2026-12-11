@@ -1,0 +1,243 @@
+/*
+ * Sigma Pharma — Round 11 page layer (loaded last)
+ * Fixes the per-page defects found on the live build, module by module:
+ *  - user chip was a dark plaque on Admin and white text on white on other roles
+ *  - status pill used a dark fill with dark slate text (unreadable)
+ *  - IT support search field was an underline-only input
+ *  - customer category filters were a row of bordered rounded pills
+ *  - tables, form fields and mobile spacing were uneven
+ * Accent comes from --r8-accent (per module), so every role keeps its own colour.
+ */
+
+/* ---------- signed-in user chip: light surface, ink text ---------- */
+html body #root .desktop-user-info,
+html body #root .mobile-user-info {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 10px !important;
+  padding: 7px 12px !important;
+  box-shadow: none !important;
+  gap: 8px !important;
+}
+html body #root .desktop-user-info > *,
+html body #root .mobile-user-info > * {
+  color: #111827 !important;
+}
+html body #root .desktop-user-info > i,
+html body #root .mobile-user-info > i {
+  color: var(--r8-accent, #2563eb) !important;
+}
+html body #root .desktop-user-info .logout-btn,
+html body #root .desktop-user-info button,
+html body #root .mobile-user-info button {
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  color: #b91c1c !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* ---------- status pills: solid fill, bold white text, 9px ---------- */
+html body #root .sys-status,
+html body #root .pill,
+html body #root .pill-blue,
+html body #root .pill-orange,
+html body #root .pill-ghost {
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+html body #root .sys-status,
+html body #root .pill-blue {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html body #root .pill-orange {
+  background: #b45309 !important;
+  color: #ffffff !important;
+}
+html body #root .pill-ghost {
+  background: #eef2f7 !important;
+  color: #334155 !important;
+}
+html body #root .sys-status *,
+html body #root .pill-blue *,
+html body #root .pill-orange * {
+  color: #ffffff !important;
+}
+
+/* ---------- form fields: real boxes, never an underline-only input ---------- */
+html body #root .input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 10px !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  box-shadow: none !important;
+}
+html body #root .input-wrap .input-field,
+html body #root .input-wrap input {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  min-height: 40px !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+html body #root .input-wrap:focus-within {
+  border-color: var(--r8-accent, #2563eb) !important;
+}
+html body #root .input-field,
+html body #root input[type="text"],
+html body #root input[type="search"],
+html body #root input[type="number"],
+html body #root input[type="date"],
+html body #root select,
+html body #root textarea {
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 10px !important;
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+html body #root .search-pill-wrapper {
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 10px !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+html body #root .search-pill-wrapper input {
+  border: 0 !important;
+  background: transparent !important;
+  min-height: 38px !important;
+  padding: 0 8px !important;
+  color: #111827 !important;
+}
+html body #root .search-pill-wrapper:focus-within {
+  border-color: var(--r8-accent, #2563eb) !important;
+}
+
+/* ---------- category filters: plain text tabs, no boxes, no pills ---------- */
+html body #root .category-scroll-container {
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  gap: 18px !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  padding: 0 0 0 2px !important;
+}
+html body #root .category-pill {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #4b5563 !important;
+  font-weight: 500 !important;
+  padding: 10px 0 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+html body #root .category-pill.active {
+  background: transparent !important;
+  color: var(--r8-accent, #2563eb) !important;
+  border-bottom-color: var(--r8-accent, #2563eb) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- tables: quiet header, hairline rows, comfortable cells ---------- */
+html body #root table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-size: 13px !important;
+}
+html body #root thead th {
+  background: #f8fafc !important;
+  color: #64748b !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .03em !important;
+  text-transform: uppercase !important;
+  padding: 11px 14px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  white-space: nowrap !important;
+}
+html body #root tbody td {
+  padding: 12px 14px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #f1f3f8 !important;
+  color: #1f2937 !important;
+  vertical-align: middle !important;
+}
+html body #root tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+html body #root tbody tr:hover td {
+  background: #fafbfe !important;
+}
+
+/* ---------- top bar: keep it white per module, one hairline ---------- */
+html body #root .top-nav {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- mobile: no sideways overflow, filters scroll, fields full width ---------- */
+@media (max-width: 480px) {
+  html, body { max-width: 100% !important; overflow-x: hidden !important; }
+  html body #root .app-root { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #root .container,
+  html body #root .main-content,
+  html body #root .page-wrapper { padding-left: 12px !important; padding-right: 12px !important; }
+  html body #root .category-scroll-container {
+    flex-wrap: nowrap !important;
+    gap: 14px !important;
+  }
+  html body #root .input-wrap,
+  html body #root .search-pill-wrapper { width: 100% !important; }
+  html body #root .desktop-user-info { display: none !important; }
+  html body #root .btn,
+  html body #root button {
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+  html body #root table { font-size: 12.5px !important; }
+  html body #root thead th,
+  html body #root tbody td { padding: 9px 10px !important; }
+}
+
+/* ---------- print: A4 sheet, no chrome, no colour fills ---------- */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html body #root .top-nav,
+  html body #root .desktop-user-info,
+  html body #root .mobile-user-info,
+  html body #root .sys-status,
+  html body #root .sigma-demo-bar,
+  html body #root .sigma-demo-banner,
+  html body #root button { display: none !important; }
+  html body #root,
+  html body #root .app-root,
+  html body #root .page-wrapper { background: #ffffff !important; padding: 0 !important; }
+  html body #root table { font-size: 11pt !important; }
+  html body #root thead th { background: #ffffff !important; color: #111827 !important; border-bottom: 1px solid #111827 !important; }
+  html body #root tbody td { border-bottom: 1px solid #d1d5db !important; color: #111827 !important; }
+  html body #root .card,
+  html body #root .panel,
+  html body #root .stat-box,
+  html body #root .data-table-container { border: 1px solid #d1d5db !important; box-shadow: none !important; }
+}
