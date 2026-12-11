@@ -213,10 +213,7 @@
     if (!col || (col.innerText || '').trim()) return;
     if (col.querySelector('img, i, svg, [data-r11-ph]')) return;
     if (col.offsetWidth < 80) return;
-    var box = document.createElement('div');
-    box.setAttribute('data-r11-ph', '1');
-    box.innerHTML = '<i class="fa-solid fa-pills" aria-hidden="true"></i>';
-    col.appendChild(box);
+    col.innerHTML = '<div data-r11-ph="1"><i class="fa-solid fa-pills" aria-hidden="true"></i></div>';
   }
   function start() {
     clean(document);
