@@ -71,6 +71,7 @@
       fillCardMedia();
       stackFloats();
       liftDarkPanels();
+      fillProductModal();
     });
   }
 
@@ -202,6 +203,20 @@
     for (var i = 0; i < f.length; i++) f[i].setAttribute('data-r11-float', String(i));
   }
 
+
+  /* ---- product modal: the media column is empty, give it a placeholder ---- */
+  function fillProductModal() {
+    var body = document.querySelector('.marketplace-product-modal-body');
+    if (!body || !body.children.length) return;
+    var col = body.children[0];
+    if (!col || (col.innerText || '').trim()) return;
+    if (col.querySelector('img, i, svg, [data-r11-ph]')) return;
+    if (col.offsetWidth < 80) return;
+    var box = document.createElement('div');
+    box.setAttribute('data-r11-ph', '1');
+    box.innerHTML = '<i class="fa-solid fa-pills" aria-hidden="true"></i>';
+    col.appendChild(box);
+  }
   function start() {
     clean(document);
     markFilterRows();
@@ -211,6 +226,7 @@
     fillCardMedia();
     stackFloats();
     liftDarkPanels();
+    fillProductModal();
     schedule();
     // the old layers re-apply on render, on role change and on some timers
     var obs = new MutationObserver(function (records) {
@@ -222,7 +238,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fillProductModal(); }, ms); });
   }
 
   if (document.readyState === 'loading') {

@@ -948,3 +948,132 @@ html body #root .m-card-seller * {
 html body #root [data-r11-tabs="1"] > button.btn > i { font-size: 12px !important; margin-right: 6px !important; }
 html body #root [data-r11-tabs="1"] > button.btn[aria-selected="true"],
 html body #root [data-r11-tabs="1"] > button.btn.active { color: #111827 !important; font-weight: 700 !important; }
+
+/* ============ round 11: modals, toasts and the product sheet ============ */
+html body [class*="modal-overlay"],
+html body [class*="scanner-overlay"],
+html body [class*="dialog-overlay"],
+html body .modal-backdrop {
+  background: rgba(15, 23, 42, 0.32) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+  backdrop-filter: blur(2px) !important;
+}
+html body .modal-container,
+html body .barcode-scanner-card,
+html body .marketplace-product-modal-card,
+html body [role="dialog"] {
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+  color: #111827 !important;
+  overflow: hidden !important;
+}
+html body .modal-header,
+html body .barcode-scanner-header,
+html body [class*="modal-header"],
+html body [class*="modal-head"] {
+  background: #ffffff !important;
+  border-bottom: 1px solid #eef1f6 !important;
+  padding: 16px 20px !important;
+}
+html body .modal-title,
+html body [class*="modal-title"] {
+  color: #111827 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+html body .modal-close-btn,
+html body .barcode-scanner-close,
+html body [class*="modal-close"] {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  border: 1px solid #e8eaf0 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+}
+html body .modal-footer,
+html body [class*="modal-footer"] {
+  background: #ffffff !important;
+  border-top: 1px solid #eef1f6 !important;
+  padding: 14px 20px !important;
+}
+html body .modal-container input,
+html body .modal-container select,
+html body .modal-container textarea,
+html body .marketplace-product-modal-card input,
+html body .barcode-scanner-card input {
+  border: 1px solid #e2e6ee !important;
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  min-height: 42px !important;
+  box-shadow: none !important;
+}
+html body .modal-container .btn-primary,
+html body .modal-container .btn-super,
+html body .modal-container .btn-admin,
+html body .barcode-scanner-card button:not(.barcode-scanner-close):not(.barcode-scanner-retry) {
+  background: var(--r8-accent, #15803d) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+html body .barcode-scanner-retry {
+  background: #ffffff !important;
+  border: 1px solid #e2e6ee !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+
+/* product sheet */
+html body .marketplace-product-price,
+html body .marketplace-product-price * {
+  color: #111827 !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+html body .marketplace-product-category-name {
+  color: #64748b !important;
+  font-weight: 600 !important;
+}
+html body .marketplace-product-bulk-price {
+  background: #f8fafc !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 8px !important;
+  color: #475569 !important;
+}
+html body .marketplace-product-bulk-price * { color: #475569 !important; }
+html body .marketplace-product-stock-value { color: #111827 !important; }
+html body .marketplace-product-type-badge { background: #047857 !important; color: #ffffff !important; }
+html body .marketplace-product-modal-card .btn-super { background: #b45309 !important; color: #ffffff !important; }
+html body .marketplace-product-modal-body > div:first-child [data-r11-ph] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 260px !important;
+  background: #f1f4f9 !important;
+  border-radius: 12px !important;
+}
+html body .marketplace-product-modal-body > div:first-child [data-r11-ph] i {
+  font-size: 46px !important;
+  color: #94a3b8 !important;
+}
+
+/* toast */
+html body .toast {
+  background: #ffffff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+  color: #111827 !important;
+}
+html body .toast .toast-title { color: #111827 !important; font-weight: 700 !important; }
+html body .toast .toast-sub { color: #64748b !important; }
