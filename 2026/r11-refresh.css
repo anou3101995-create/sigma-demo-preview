@@ -1,0 +1,562 @@
+/*
+ * Sigma Pharma — Round 11 design refresh (Option A: soft tint, clean SaaS)
+ * CSS-only layer, loaded last. No bundle, JS or markup changes.
+ * Direction: white cards on a soft grey canvas, one accent per module,
+ * soft icon tiles, plain text tabs with a 2px accent underline,
+ * solid status badges, no gradients, no glow, no hand-drawn shapes.
+ */
+
+:root {
+  --r11-bg: #f6f7fb;
+  --r11-surface: #ffffff;
+  --r11-line: #e8eaf0;
+  --r11-ink: #111827;
+  --r11-muted: #6b7280;
+  --r11-subtle: #9ca3af;
+  --r11-radius: 16px;
+  --r11-radius-sm: 10px;
+  --r11-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 20px rgba(16, 24, 40, .03);
+  --r11-shadow-hover: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --r11-ok: #059669;
+  --r11-info: #2563eb;
+  --r11-warn: #d97706;
+  --r11-danger: #e11d48;
+  --r11-neutral: #475569;
+  --r11-inset: #f2f4f8;
+}
+
+/* ---------- one accent per module ---------- */
+body:has(.super-admin-portal) {
+  --r8-accent: #2563eb;
+  --r8-accent-soft: #e8efff;
+  --r8-accent-strong: #1d4ed8;
+}
+body:has(.admin-portal) {
+  --r8-accent: #0f766e;
+  --r8-accent-soft: #e2f3f0;
+  --r8-accent-strong: #115e59;
+}
+body:has(.dispatch-portal) {
+  --r8-accent: #1d4ed8;
+  --r8-accent-soft: #e8efff;
+  --r8-accent-strong: #1e40af;
+}
+body:has(.sales-portal) {
+  --r8-accent: #15803d;
+  --r8-accent-soft: #e5f6e9;
+  --r8-accent-strong: #166534;
+}
+body:has(.inventory-portal) {
+  --r8-accent: #0f766e;
+  --r8-accent-soft: #e2f3f0;
+  --r8-accent-strong: #115e59;
+}
+body:has(.itsupport-portal) {
+  --r8-accent: #3f4a5a;
+  --r8-accent-soft: #eceff4;
+  --r8-accent-strong: #27303d;
+}
+body:has(.customer-portal),
+body:has(.marketplace-page) {
+  --r8-accent: #b45309;
+  --r8-accent-soft: #fdf0dd;
+  --r8-accent-strong: #92400e;
+}
+
+/* ---------- canvas and type ---------- */
+html,
+body,
+#root {
+  background: var(--r11-bg) !important;
+  color: var(--r11-ink) !important;
+  background-image: none !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.role-title h2,
+.card-title,
+.stat-num,
+.stat-lbl,
+.nav-title,
+.page-wrapper > header h1,
+.page-wrapper > header h2 {
+  font-family: Phetsarath, 'Noto Sans Lao', system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+  color: var(--r11-ink) !important;
+  font-weight: 700 !important;
+}
+
+.page-wrapper p,
+.page-wrapper label,
+.page-wrapper small,
+.muted {
+  color: var(--r11-muted) !important;
+}
+
+.page-wrapper {
+  background: var(--r11-bg) !important;
+}
+
+/* ---------- shell ---------- */
+.top-nav {
+  background: var(--r11-surface) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--r11-line) !important;
+  box-shadow: none !important;
+}
+
+.nav-logo {
+  background: var(--r8-accent) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+.nav-tab {
+  border: 0 !important;
+  border-radius: 8px !important;
+  color: var(--r11-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.nav-tab:hover {
+  color: var(--r11-ink) !important;
+  background: var(--r11-inset) !important;
+}
+.nav-tab.active,
+.nav-tab.active-super,
+.nav-tab.active-admin,
+.nav-tab.active-customer {
+  color: var(--r11-ink) !important;
+  background: var(--r8-accent-soft) !important;
+  box-shadow: inset 0 -2px 0 var(--r8-accent) !important;
+}
+
+/* demo strip: same language as the app */
+#sigma-demo-banner.sigma-demo-bar {
+  background: var(--r11-surface) !important;
+  border-bottom: 1px solid var(--r11-line) !important;
+  color: var(--r11-ink) !important;
+  box-shadow: none !important;
+}
+#sigma-demo-banner.sigma-demo-bar .sigma-demo-badge {
+  background: var(--r11-ok) !important;
+  border-radius: 8px !important;
+}
+#sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]::after,
+#sigma-demo-banner.sigma-demo-bar button:hover::before {
+  background: var(--r8-accent, #2563eb) !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+}
+
+/* ---------- surfaces ---------- */
+.card,
+.panel,
+.stat-box,
+.data-table-container,
+.modal-card,
+.showcase-card,
+.profile-settings-card,
+.inventory-edit-card,
+.inventory-stock-in-card,
+.barcode-scanner-card,
+.payment-slip-upload-card,
+.sales-order-card,
+.pos-invoice-card,
+.marketplace-card,
+.login-card,
+.role-header,
+.marketplace-page,
+.super-admin-dashboard-tabs,
+.quick-action,
+.product-card,
+.list-item,
+.stock-item,
+.notif-item,
+.m-card {
+  background: var(--r11-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--r11-line) !important;
+  border-radius: var(--r11-radius) !important;
+  box-shadow: var(--r11-shadow) !important;
+  color: var(--r11-ink) !important;
+  transform: none !important;
+}
+
+.card:hover,
+.stat-box:hover,
+.list-item:hover,
+.stock-item:hover,
+.notif-item:hover,
+.product-card:hover,
+.quick-action:hover {
+  transform: none !important;
+  box-shadow: var(--r11-shadow-hover) !important;
+  border-color: #dbe0ea !important;
+}
+
+.card-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--r11-line) !important;
+  color: var(--r11-ink) !important;
+}
+.card-head::after,
+.role-title::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ---------- KPI and icon tiles ---------- */
+.stat-box {
+  padding: 16px 18px !important;
+}
+.stat-box:nth-child(3n + 1),
+.stat-box:nth-child(3n + 2),
+.stat-box:nth-child(3n) {
+  background: var(--r11-surface) !important;
+  transform: none !important;
+}
+.stat-box .stat-icon,
+.stat-icon,
+.head-icon,
+.role-icon-lg {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  background: var(--r8-accent-soft) !important;
+  color: var(--r8-accent) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.stat-box .stat-icon i,
+.stat-icon i,
+.head-icon i {
+  font-size: 18px !important;
+}
+.stat-num {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em !important;
+}
+.stat-lbl {
+  font-size: .78rem !important;
+  font-weight: 600 !important;
+  color: var(--r11-muted) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- buttons ---------- */
+.page-wrapper .btn,
+.page-wrapper button.btn {
+  border-radius: var(--r11-radius-sm) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  background-image: none !important;
+}
+.page-wrapper .btn-primary,
+.page-wrapper .btn-accent,
+.page-wrapper .btn-admin,
+.page-wrapper .btn-super,
+.page-wrapper button.btn-primary,
+.page-wrapper button.btn-accent,
+.page-wrapper button.btn-admin,
+.page-wrapper button.btn-super {
+  background: var(--r8-accent) !important;
+  color: #fff !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+.page-wrapper .btn-primary:hover,
+.page-wrapper .btn-admin:hover,
+.page-wrapper .btn-super:hover,
+.page-wrapper .btn-accent:hover {
+  background: var(--r8-accent-strong) !important;
+}
+.page-wrapper .btn-secondary,
+.page-wrapper .btn-ghost,
+.page-wrapper .btn-outline,
+.page-wrapper button.btn-secondary,
+.page-wrapper button.btn-ghost {
+  background: var(--r11-surface) !important;
+  color: var(--r11-ink) !important;
+  border: 1px solid var(--r11-line) !important;
+  border-radius: var(--r11-radius-sm) !important;
+  text-decoration: none !important;
+}
+.page-wrapper .btn-secondary:hover,
+.page-wrapper .btn-ghost:hover {
+  border-color: #cbd5e1 !important;
+  background: var(--r11-inset) !important;
+}
+
+/* ---------- tabs and filters: plain text, one underline ---------- */
+.super-admin-dashboard-tabs,
+[role="tablist"],
+.page-wrapper > div:first-child:has(> .btn-admin),
+.page-wrapper > div:first-child:has(> .btn-super) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.super-admin-dashboard-tabs > .btn,
+[role="tablist"] .btn,
+.page-wrapper .tab,
+.page-wrapper .filter-pill,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]),
+.itsupport-portal .btn.btn-sm.btn-ghost:not([style]) {
+  background: transparent !important;
+  color: var(--r11-muted) !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+.super-admin-dashboard-tabs > .btn:hover,
+[role="tablist"] .btn:hover,
+.page-wrapper .tab:hover,
+.page-wrapper .filter-pill:hover {
+  color: var(--r11-ink) !important;
+}
+.super-admin-dashboard-tabs > .btn-super,
+.super-admin-dashboard-tabs > .btn-admin,
+[role="tablist"] .btn[aria-selected="true"],
+.page-wrapper .tab.active,
+.page-wrapper .filter-pill.active,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]) {
+  color: var(--r11-ink) !important;
+  border-bottom: 2px solid var(--r8-accent) !important;
+  background: transparent !important;
+}
+
+/* ---------- status badges ---------- */
+.status-badge,
+.status-chip,
+.order-status,
+.stock-qty-badge,
+.m-badge,
+.nav-badge,
+.pill,
+.pill-green,
+.pill-blue,
+.pill-amber,
+.pill-red,
+.pill-orange,
+.pill-purple,
+.pill-rose,
+.pill-violet {
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  font-weight: 700 !important;
+  font-size: .7rem !important;
+  letter-spacing: .01em !important;
+  padding: 3px 9px !important;
+}
+.status-badge.status-paid,
+.status-badge.status-completed,
+.stock-qty-badge.in-stock,
+.pill-green { background: var(--r11-ok) !important; }
+.status-badge.status-pending_payment,
+.status-badge.status-shipping,
+.status-badge.status-processing,
+.pill-blue { background: #2563eb !important; }
+.status-badge.status-pending,
+.stock-qty-badge.low-stock,
+.pill-amber,
+.pill-orange { background: var(--r11-warn) !important; }
+.status-badge.status-cancelled,
+.stock-qty-badge.out-of-stock,
+.pill-red { background: var(--r11-danger) !important; }
+.pill-neutral,
+.pill-slate { background: var(--r11-neutral) !important; }
+
+/* ---------- tables ---------- */
+.table-responsive,
+.data-table-container {
+  border-radius: var(--r11-radius) !important;
+}
+.data-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+.data-table th {
+  background: transparent !important;
+  color: var(--r11-muted) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--r11-line) !important;
+  font-size: .7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 10px 12px !important;
+}
+.data-table td {
+  border: 0 !important;
+  border-bottom: 1px solid var(--r11-line) !important;
+  padding: 11px 12px !important;
+  font-size: .82rem !important;
+  color: var(--r11-ink) !important;
+}
+.data-table tbody tr:last-child td { border-bottom: 0 !important; }
+.data-table tbody tr:hover td { background: #f9fafb !important; }
+
+/* ---------- forms ---------- */
+.page-wrapper input,
+.page-wrapper select,
+.page-wrapper textarea,
+input,
+select,
+textarea {
+  background: var(--r11-surface) !important;
+  color: var(--r11-ink) !important;
+  border: 1px solid var(--r11-line) !important;
+  border-radius: var(--r11-radius-sm) !important;
+  box-shadow: none !important;
+  color-scheme: light !important;
+}
+.page-wrapper input:focus,
+.page-wrapper select:focus,
+.page-wrapper textarea:focus {
+  outline: 0 !important;
+  border-color: var(--r8-accent) !important;
+  box-shadow: 0 0 0 3px var(--r8-accent-soft) !important;
+}
+
+/* ---------- keep legacy dark/purple surfaces off ---------- */
+.top-nav,
+.page-wrapper,
+.page-wrapper * {
+  background-image: none !important;
+}
+body.dark-theme,
+html.dark-theme,
+:root.dark-theme body,
+:root.dark-theme #root {
+  background: var(--r11-bg) !important;
+  color: var(--r11-ink) !important;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  .page-wrapper { padding-left: 12px !important; padding-right: 12px !important; }
+  .card,
+  .panel,
+  .stat-box,
+  .data-table-container,
+  .role-header { border-radius: 14px !important; }
+  .stat-box { padding: 14px !important; }
+  .stat-num { font-size: 1.4rem !important; }
+  .page-wrapper .btn,
+  .page-wrapper button { max-width: 100%; }
+}
+
+/* ---------- documents: A4 screen + print ---------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  html,
+  body,
+  #root,
+  .page-wrapper {
+    background: #fff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+  .top-nav,
+  .zoom-ctrl,
+  .no-print,
+  #sigma-demo-banner {
+    display: none !important;
+  }
+  .page-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .card,
+  .panel,
+  .stat-box,
+  .data-table-container,
+  .modal-card,
+  .pos-invoice-card,
+  .marketplace-card,
+  .marketplace-cart-drawer,
+  .marketplace-cart-overlay {
+    background: #fff !important;
+    border: 1px solid #d5dae3 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  .card,
+  .stat-box,
+  .data-table-container,
+  .pos-invoice-card,
+  .marketplace-cart-item-row,
+  .marketplace-cart-invoice,
+  tr,
+  td,
+  th {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .data-table th,
+  .data-table td,
+  td,
+  th {
+    border: 0 !important;
+    border-bottom: 1px solid #d5dae3 !important;
+    font-size: 10.5pt !important;
+    color: #111827 !important;
+  }
+  .data-table th {
+    background: #f3f4f6 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+  .stat-icon,
+  .head-icon,
+  .role-icon-lg,
+  .nav-logo {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #d5dae3 !important;
+    box-shadow: none !important;
+  }
+  .status-badge,
+  .status-chip,
+  .order-status,
+  .stock-qty-badge,
+  .pill,
+  .pill-green,
+  .pill-blue,
+  .pill-amber,
+  .pill-red,
+  .pill-orange {
+    color: #fff !important;
+    border: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .btn,
+  button {
+    display: none !important;
+  }
+  .pos-invoice-card,
+  .marketplace-cart-invoice {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

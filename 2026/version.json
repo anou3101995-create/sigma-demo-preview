@@ -1,15 +1,18 @@
 {
-  "version": "1.0.5",
-  "label": "v1.0.5",
-  "date": "2026-12-10",
+  "version": "1.1.0",
+  "label": "v1.1.0",
+  "date": "2026-12-11",
   "channel": "demo",
   "note": "Sigma Pharma demo preview, latest release",
   "live": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
   "changes": [
-    "dashboard look from the reference: KPI cards with tinted icon tiles, donut/bar/trend charts, clean tables",
-    "filters are plain text tabs with one accent underline, no boxes or chips",
-    "status badges are solid colour with white text, colour by meaning",
-    "no dark panels, no gradients, no purple: colour by module (POS teal, orders blue, stock green, reports amber, IT slate)",
-    "works on phone: 390px stacks the KPI cards and scrolls the tables"
+    "new design direction A (soft tint, clean SaaS) applied to every role screen",
+    "KPI cards: tinted icon tiles per module, large numbers, quiet labels",
+    "one accent colour per module; no gradients, no glow, no dark panels, no sketch borders",
+    "filters stay plain text tabs with a 2px accent underline; one solid primary action per screen",
+    "status badges are solid colour with bold white text, colour by meaning",
+    "tables, forms, buttons and modals share one radius and one hairline",
+    "A4 print: clean white sheet, solid badge colours, no sidebar or buttons on paper",
+    "works on phone: 390px stacks cards and scrolls wide tables"
   ]
 }
