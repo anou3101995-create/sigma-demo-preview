@@ -34,6 +34,8 @@
     ['.order-queue-card, .order-queue-card *', VISUAL],
     ['[role="tablist"], [role="tablist"] button, [role="tablist"] button *', VISUAL],
     ['.sys-status, .sys-status *', VISUAL],
+    ['.pill, .pill *', VISUAL],
+    ['.card, .card *', ['background', 'background-color', 'background-image', 'box-shadow', 'border', 'border-color', 'border-width', 'border-style', 'border-radius', 'min-height']],
     ['.desktop-user-info, .desktop-user-info *', VISUAL],
     ['.marketplace-card, .product-card, .stock-item', VISUAL]
   ];
