@@ -149,3 +149,10 @@
 - Checked at 1219, 900 and 390 (qa-frame): one header row, no overflow, icons only under 1180, brand mark only under 1000. Checked dark on the super-admin dashboard, the account table, the pre-order sheet and the marketplace grid.
 - Follow-up fix: the version bump rewrote index.html in the console code page and the Lao demo-strip labels became question marks; the file is UTF-8 again and only the two version queries change. Versions live: pages r30, ui r16.
 - Hermes could not log this round (spawn UNKNOWN), so the desk line was written by OpenCode.
+
+## 2026-12-11 round 11.4 - correction: the three items live in the drawer (PR #71)
+- Owner correction on 11.3: the three items (account settings user, night, light) belong in the sidebar menu, not beside the logo, and the full page re-colour was not ordered.
+- Reverted the header group and the night skin from #69. The drawer now carries the three rows after the nav items: account settings opens the account sheet, night and light mark the current choice (2px accent marker), no page re-colour.
+- The single theme switch that sat at the bottom of the drawer is hidden, and the header duplicate is hidden too, so the drawer is the only home. Roles without their own settings button hide that row.
+- Checked on the live demo at 1219 and 390 (qa-frame): rows visible without scrolling, account sheet opens, theme choice persists, light mode unchanged. Versions live: pages r31, ui r17.
+- Hermes still down (spawn UNKNOWN), desk line written by OpenCode.
