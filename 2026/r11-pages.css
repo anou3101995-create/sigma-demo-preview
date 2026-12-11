@@ -639,3 +639,15 @@ html body #root .stat-box > div:nth-child(2) {
 
 /* one status chip in the page header is enough */
 html body #root .role-header .pill + .pill { display: none !important; }
+
+/* ============ round 11: order of KPI label/hint + icon ink in chips ============ */
+html body #root .stat-box .stat-lbl { order: 1 !important; }
+html body #root .stat-box > div:nth-child(2) > span:last-child { order: 2 !important; }
+html body #root .pill i,
+html body #root .card-head .pill i,
+html body #root .sys-status i,
+html body #root .role-header .pill i {
+  color: currentColor !important;
+  font-size: 10px !important;
+}
+html body #root .stat-box .stat-num { margin-top: 4px !important; }
