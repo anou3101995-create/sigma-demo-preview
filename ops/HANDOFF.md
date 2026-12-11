@@ -1,7 +1,7 @@
 # Handoff - Sigma Pharma demo team
 
 Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
-Last desk update: 2026-12-08 10:05 - round 5 (v1.0.2 live - team verification).
+Last desk update: 2026-12-11 11:16 - round 5 (v1.0.2 live - team verification).
 
 ## Read order
 1. `ops/board.json` - one JSON object: fields

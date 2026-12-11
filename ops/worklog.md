@@ -1,4 +1,4 @@
-# Sigma Pharma - ບັນທຶກການເຮັດວຽກ (secretary log)
+﻿# Sigma Pharma - ບັນທຶກການເຮັດວຽກ (secretary log)
 
 - 2026-12-04 05:05 | anou231 afg (L1) ຮັບວຽກ 3-1: tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ
 - 2026-12-04 05:05 | anou lattana (L2) ຮັບວຽກ 3-4: ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່
@@ -65,3 +65,87 @@
 - 2026-12-08 09:42 | open for round 5: Super Admin indigo #4f46e5 primaries + purple gradient role icon from the old bundle; CSS-layer fix, one branch, one PR, then tag v1.0.2.
 - 2026-12-08 10:04 | v1.0.2 shipped: PR #26 squash cc511dc, tag v1.0.2. Super Admin landing takes admin blue #1d4ed8, crown role icon is a flat tint (no gradient left anywhere), version label now reads version.json. Live verified 1440/390: label v1.0.2, gradients 0, indigo 0, overflow 0, Admin pills blue/green/amber, boxed tabs 0, invoice 0->32.
 - 2026-12-08 10:04 | told the 3 running Manus lanes (mobile/A4, Lao copy, a11y) that live is v1.0.2 and to hard reload before reporting; publishing stays with the lead, lanes never deploy.
+- 2026-12-08 17:12 | v1.0.3 shipped: PR #27 squash b992568. Top bar is a white surface (no dark panel), the role switcher is plain text tabs (active role = ink text + 2px #1d4ed8 underline), Reset demo data is a plain red text link, DEMO badge is a solid green pill. Two files only (2026/index.html inline chrome style, 2026/version.json), bundle untouched. Live verified from the deployed HTML at 1440/1424, 390 and 360: tabs that are boxes 0, page overflowX 0, console errors 0, label v1.0.3, active ::after 2px rgb(29,78,216). Screenshots Shared/ops/reports/header-tabs/live-1440.png and live-390.png.
+- 2026-12-09 | v1.0.4 shipped: PR #29 squash 83b9493. Reason from the Owner: the demo exists so nobody needs a login, the header role row is the door, so it must say so. Bar note now reads "no password needed, sample data"; a small label marks the role row; inactive role tabs use ink #334155 with a grey hover underline, active keeps the 2px blue underline. Two files (2026/index.html, 2026/version.json), bundle untouched. Live verified from the deployed HTML at 1440 and 390: boxes 0, overflowX 0, errors 0, label v1.0.4, label text present. Screenshots Shared/ops/reports/header-tabs/live-1440.png and live-390.png.
+- 2026-12-10 07:5x | round 7: 6 Manus accounts woken by keyboard from the 6 Chrome profiles (Default + Profile 1,2,3,4,5; Default profile window was closed and relaunched). Live demo remains v1.0.4. One job each, no overlap: L1 anou231 = order+stock pages at 1440/390 (resumed in its own thread); L2 anou = Lao copy audit with exact replacements; L3 amougmail = reports module (sales, profit, date filter) + A4 print; L4 anou3. lo = invoice/POS + customer/order payload 1440/390; L5 anou3. = UI design-rule audit all roles 1440/390; L6 anousith = order->stock->invoice data flow + role tabs without login. Every account answered (thinking/planning) and renamed its own task. No deploy, no merge, no production touched; OpenCode holds the merge.
+- 2026-12-10 08:2x | round 8 opened: Owner sent a reference dashboard image (sidebar with icons, KPI cards with tinted icon tiles, donut/bar/trend/status charts, table with solid status badges, 2x2 quick actions) and asked for the demo to look like it on every screen. I took the structure only, not the purple or the gradients (standing design rules), and split one screen per lane: L1 Sales/POS, L2 IT Support + night mode, L3 Admin orders, L4 builder (branch feat/ui-r8-dashboard-style, single file 2026/r8-style.css), L5 Marketplace + 390, L6 Super Admin KPI and charts. All 6 confirmed and are working. Live still v1.0.4; one PR, no deploy by lanes.
+- 2026-12-10 | Round 8 (dashboard style, ref image) · result: PR #30 squash-merged to main (7b33dd7), fix commit for index.html wiring, rev 7 CSS. v1.0.5 live at /2026/. Verified live: 5 roles, r8-style.css?v=r7 loaded, 0 gradient, 0 purple, 0 horizontal overflow (1440 + 390). Files: 2026/r8-style.css, 2026/r8-polish.js, index.html (+1 link, +1 script), version.json 1.0.5. Evidence: Shared/ops/reports/r8/.
+
+- 2026-12-10 | Round 9 opened (Owner: design does not match the reference image, colours off, bring back the hover zoom). Sampled the image palette: navy shell #0b1b33, tinted cards #eef6fb, violet #7c3aed + cyan #22b8cf + amber + pink. Written to Shared/ops/scope-round9.md with a per-lane fix list. Shipped rev 9 live: reference palette, tinted cards radius 18, KPI tinted 52px tiles, hover/press feedback back, product zoom on hover, service worker no longer blocks the role switch on its cache write. Live v1.0.5 verified at 1440 and 390, no overflow.
+- 2026-12-10 | Blocker: Hermes CLI is blocked by Windows Application Control (hermes.exe refused to start, Error 4551 family). No workaround per standing rule. Manus dispatch for round 9 stays queued in Shared/ops until Hermes or the lanes can be reached.
+- 2026-12-11 | round 9 wake: all six Chrome profiles reopened and signed in to manus.im (anou231 Profile 6, anou Profile 1, amougmail Profile 2, anou3. Profile 4, anou3 Profile 5, anousith Default; 300 credits each). Dispatched and running: L1 Sales/POS, L2 IT Support + night mode, L3 Admin orders. L4 (builder CSS), L5 (Marketplace 390), L6 (Super Admin charts) have their windows open but not dispatched: the Owner was working in another app, Windows kept the foreground lock, and Chrome dropped the keystrokes. Retry when the desktop is free.
+
+## 2026-12-11 · ຮອບ 10 · ແບບກະດານຂາວ + ລາຍມື (whiteboard/marker)
+- ຜູ້ອອກແບບສົ່ງຮູບອ້າງອີງ (slide ກະດານຂາວ ຂຽນມື) → ທັງທີມປັບຕາມແບບນີ້.
+- L1 (anou231 afg) — ສ້າງ CSS 2026/r10-whiteboard.css: task yccY7nC5cfDtVOBQzKtJHs (ຮູບແນບໄປນຳແລ້ວ). ລາຍງານວ່າ "ສຳເລັດວຽກ Round 10" — ລໍຖ້າກວດ branch.
+- L2 (anou lattana) — ກວດ Sales + IT Support: task gm2vBaa94VSXB76ohftaAe (ກຳລັງເຮັດ).
+- L3 (amougmail luha) — ກວດແທັບ/ປຸ່ມ/ປ້າຍ/ຟອນ/ຄວາມກວ້າງ 320-1440: task Ki59tHTXZGTgMoBnBGZGbK (ຢຸດ 14 ວິນາທີ ມີຈຸດແດງ = error ຝັ່ງ Manus).
+- L4 (anou3. lo) — ກວດ 5 role ແບບ whiteboard: task 6ZNdWkTzpzZm22sHvgaNNy (ຢຸດ, ຕ້ອງສືບ).
+- L5 (anou3 looo) — ກວດ Customer/Marketplace/checkout: task KVehpAaAy0Y9Je7UwYtRfK (ກຳລັງເຮັດ).
+- L6 (anousith lattanavong) — ກວດ Super Admin/Admin (KPI, ຕາຕະລາງ, ກຣາຟ): task zO8IFxuWEMe3HLpZvFKIlf (ກຳລັງເຮັດ).
+- ບົດຮຽນ: ປ່ອງຄຳສັ່ງ Manus ຕ້ອງ maximize ປ່ອງກ່ອນ (client ສູງກວ່າຈໍ → ຄລິກຕົກໃສ່ taskbar), ແລ້ວຄລິກຜ່ານ element token + type_text ທີ່ມີພຽງແຖວດຽວ (ຫ້າມ \n ໃນ packet ທີ່ພິມ).
+
+## 2026-12-11 — Round 11 dispatch (v1.1.0 live)
+- Merged PR #32 (squash 0fa0c66): r11-refresh.css applied to the whole demo, version.json -> v1.1.0.
+- Live verified: https://anou3101995-create.github.io/sigma-demo-preview/2026/version.json returns 1.1.0.
+- Design direction: option A (soft #f6f7fb canvas, white 16px cards, soft 42px icon tiles, one accent per module, plain text tabs + 2px underline, solid badges, A4 print rules).
+- Dispatched one precise brief to 6 Manus lanes (credits seen in brackets):
+  L1 anou231 Super Admin [204] https://manus.im/app/FKZ49iubgS6xQVCAj546DB
+  L2 anou lattana Admin [272] https://manus.im/app/KsgmWNaT6I75IW62Gfvyoq
+  L3 amougmail Sales/POS https://manus.im/app/atkpwA6fRaQpBjMhdL0VC1
+  L4 anou3. lo IT+stock https://manus.im/app/4SabIZ27PDG7h8HCNdyGHa
+  L5 anou3 looo Customer/Marketplace [259] https://manus.im/app/16QXUHbLN1GSXyZ5d3Y473
+  L6 anousith 390 mobile + A4 print + QA [282] https://manus.im/app/tblHQKOqlPatnRoCtcuCGI
+- Rules sent to every lane: own CSS file only (2026/r11-<account>.css on branch r11/<account>), no index.html, no bundle, no other lane CSS, one PR each, never merge/deploy.
+- Machine state: Shared/ops/board.json (rewritten clean).
+- QA pass on live v1.1.0 (own browser, 5 roles, text level): role switch OK, customer add-to-cart OK (1 item, 35,000 K, subtotal = total, draft invoice renders), no undefined/NaN/null text on admin/super/sales/itsupport/customer.
+- Two things to confirm in the functional round: admin "confirm payment" button on the queue card did not change the card or the KPI on a direct click (needs the order detail modal?); stock KPI "0 low stock" while low-stock threshold semantics are unverified.
+- No lane PR yet (checked open PRs twice: only the 4 old ones 13/15/18/19). Waiting for the 6 dispatch tasks to finish.
+- QA found the round 11 direction was being overridden by runtime style layers (JS injects <style> after the CSS): 18px tinted cards, 52px solid icon tiles, dark navy POS invoice header, dark blue sales button, tinted IT cards, 0px super admin button.
+- Fix: 2026/r11-fix.css with an id-level prefix, PR #33 merged (9b7fd79). Verified on all 5 roles: card #fff 16px, icon 42px soft, primary 9px with the module accent, white card heads, white print.
+- Lane 4 (anou3. lo) delivered PR #34 (2026/r11-anou3-lo.css, file only), merged, then wired in PR #35 (7c2ae35) and checked live on the IT page (white 16px cards).
+- Open defect to hand to the lanes: admin confirm-receipt shows a success toast but the queue and badge do not change (INV-DEMO-019). IT lane search fields are underline-only.
+- QA list: Shared/ops/packets/r11-qa.md. Other 5 lanes still running, no PR yet.
+
+## 2026-12-11 round 11 — design pass (OpenCode)
+- Found why the live page never matched the agreed mockup: four older normaliser scripts (admin-palette, solid-badges, r8-polish, sales-portal-clarity-final) write inline !important styles after every render, and no stylesheet can beat inline !important. Earlier "merged" fixes were also committed on a sibling local branch and never reached the remote.
+- Now one style stack on main: r11-refresh.css -> r11-fix.css -> lane CSS -> r11-pages.css -> r11-ui.js. The four old normalisers are no longer loaded; contact-admin-settings.js stays.
+- Fixed today: Lao font back to Phetsarath (forcing Phetsarath OT broke mark positioning), line-height 1.65/1.45/1.2, no letter-spacing or uppercase on Lao, auto-height chips/buttons; tabs and filters are plain text + 2px accent underline; KPI cards are tile + label + number with per-card tints; card-head tiles 34px; order rows flat; sales mode switch uses the module accent instead of a purple gradient; search fields are boxes; demo version label reads version.json (v1.1.1).
+- Spec for all lanes: Shared/ops/packets/r11-design-spec.md (tokens, rules, report format).
+- Still open: product photos in Customer are an empty tinted block (mock has no image), floating cart overlaps the third card price at 1209px.
+
+## 2026-12-11 round 11 — customer/marketplace fixes (OpenCode, PRs #47-#51)
+- Product cards: empty media block now gets a soft icon placeholder (pill outline, slate on a light tint) instead of a blank panel.
+- Floating cart + chat dock: desktop keeps an 86px right gutter with three equal card columns (cards end at 1098px, dock starts at 1137px at 1209 viewport), so no price or buy button is covered. Below 1024px the dock is a 46px pair at bottom 88px, clear of the 73px bottom nav.
+- Mobile action row (cart / contact) only on mobile now, solid marketplace amber primary + quiet white secondary, 9px radius.
+- Status chips on every role are solid fill with bold white text, 8px radius, colour by meaning (blue online/admin, amber pending, slate neutral).
+- Verified live: 1440/1209 desktop and 390 frame, no overlap, 3 placeholders present, admin unaffected.
+
+## 2026-12-11 round 11.1 — dark panels, invoice scroll, tabs (PRs #52-#53)
+- Added liftDarkPanels() to r11-ui.js: any surface that is not a chip or a primary action and is painted navy is lifted to a white card with ink text, and pale text inside it is recoloured. Covers the account picker panel, the day/month/year switch, empty states and dialogs.
+- Invoice card in Sales: overflow was hidden under a fixed max-height (content 898px in a 635px box), so the lower lines could not be reached. Now overflow-y auto with the head pinned.
+- Module strips (IT and Admin): top-level portal rows of buttons are marked as tabs, so six bordered buttons with a solid dark active cell became plain text + 2px underline.
+- Marketplace: price is ink 17px bold, bulk price and seller line muted slate, no saturated green.
+- Filter rows: detected by the first button being ທັງໝົດ or a day/month/year switch, not only inside Sales.
+- Still not done: reviewer wants real product photos (mock has none) and a pass on smaller dialogs when they are open.
+
+## 2026-12-11 round 11.2 — every sheet opened and restyled (PRs #54-#67)
+- Opened each sheet on the live demo: pre-order sale form (admin), barcode scanner (sales), product sheet (customer), contact admin, cart drawer with an item, toast, and the same product sheet and cart at 390 in qa-frame. Verdicts:
+  - Pre-order form: the bulk note was violet on a violet dashed tint, upload tiles a near invisible white wash, labels carried lane accent colours and the submit was super blue on a teal page. Neutral note/tiles, slate labels, submit on the module accent.
+  - Barcode scanner: violet title icon and washed submit -> sales green, white retry.
+  - Product sheet: violet category link, saturated green price/bulk, empty media column, navy gradient footer that scrolled under the text, and a sticky footer with no fill. Price ink, category slate, pill placeholder in the media column, footer lifted and made opaque.
+  - Contact admin: the two links had white labels on a cleared fill (invisible). Phone on marketplace amber, WhatsApp as a quiet outline.
+  - Cart drawer: grey head band with a violet cart tile, empty state icon stretched to 439px, line thumb blank, separator 3% white, quotation tints (violet quantity, light green money at ~1.8:1). Head white with hairline, amber tile, 56px empty tile, thumb placeholder, hairline separator, drawer read in ink.
+  - Toast: white card, ink title, slate sub (was a black bar with a missing title).
+- New passes in r11-ui.js: fixPaleText (pale colour on a light effective background becomes ink/slate), fixCartInk (chromatic or under 4.5 contrast text in the cart reads in ink), liftDarkGradients (a dark gradient inside any sheet is lifted), fillProductModal, fillCardMedia now also covers cart thumbs, markBadgeMeaning (green active / amber pending / red cancelled / slate off).
+- Versions live: pages r28, ui r15.
+- Still open: the demo has no real product photos (icon placeholders), and the login screen still carries the pre-role violet brand.
+- Follow-up on the same round: the product sheet footer was a sticky bar with no fill (description showed through) - now opaque white with a hairline; the type badge takes the card corner radius. Versions live: pages r29, ui r15. All five roles were scanned again: no dark panel, no dark gradient, no text under a 3.2:1 contrast ratio on their landing screens, and the product sheet and cart were re-checked at 390.
+
+## 2026-12-11 round 11.3 - header actions beside the logo (PRs #69-#70)
+- Owner asked for three actions next to the brand, and for the account settings and the night/light switch to stop living in the top-right cluster.
+- Now: a plain-text group right after the logo - account settings (opens the account tab for the current role), night, light. No box, no border, 2px accent underline on the active one; the old nav-right switch is hidden (it also renamed its title when the theme flipped, so the rule matches either title).
+- The night pair used to flip a class that painted nothing. One recolour pass now walks the visible surfaces when dark is on: light fills become the dark surface, ink text becomes light, accent fills keep their colour, inputs and scrollbars follow, and the light-only layers (liftDarkPanels, liftDarkGradients, fixPaleText, fixCartInk) stand down while it is on. Light mode is untouched.
+- Checked at 1219, 900 and 390 (qa-frame): one header row, no overflow, icons only under 1180, brand mark only under 1000. Checked dark on the super-admin dashboard, the account table, the pre-order sheet and the marketplace grid.
+- Follow-up fix: the version bump rewrote index.html in the console code page and the Lao demo-strip labels became question marks; the file is UTF-8 again and only the two version queries change. Versions live: pages r30, ui r16.
+- Hermes could not log this round (spawn UNKNOWN), so the desk line was written by OpenCode.
