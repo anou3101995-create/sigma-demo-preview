@@ -1,0 +1,409 @@
+/*
+ * Sigma Pharma — Round 10 Whiteboard / Marker layer
+ * CSS-only visual override. Loaded last; does not change application behaviour.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap');
+
+:root {
+  --wb-paper: #fbf9f4;
+  --wb-paper-soft: #fffdf8;
+  --wb-ink: #111827;
+  --wb-muted: #475569;
+  --wb-blue: #1d4ed8;
+  --wb-red: #dc2626;
+  --wb-green: #15803d;
+  --wb-yellow: #fef3c7;
+  --wb-sky: #dbeafe;
+  --wb-pink: #fce7f3;
+  --wb-line: #cbd5e1;
+  --wb-radius: 16px;
+  --wb-hand: Caveat, 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+}
+
+/* Paper, ink, and a restrained marker vocabulary. */
+html,
+body,
+#root {
+  background: var(--wb-paper) !important;
+  color: var(--wb-ink) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: Phetsarath, 'Noto Sans Lao', system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.role-title h2,
+.card-title,
+.stat-num,
+.nav-title,
+.page-wrapper > header h1,
+.page-wrapper > header h2 {
+  font-family: var(--wb-hand) !important;
+  color: var(--wb-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: .01em;
+}
+
+/* The demo chrome becomes a clean strip of handwritten tabs. */
+#sigma-demo-banner.sigma-demo-bar {
+  background: var(--wb-paper-soft) !important;
+  color: var(--wb-ink) !important;
+  border-bottom: 2px solid var(--wb-ink) !important;
+  box-shadow: none !important;
+}
+#sigma-demo-banner.sigma-demo-bar button[aria-pressed="true"]::after,
+#sigma-demo-banner.sigma-demo-bar button:hover::before {
+  background: var(--wb-blue) !important;
+  height: 2px !important;
+  border-radius: 0 !important;
+}
+#sigma-demo-banner.sigma-demo-bar .sigma-demo-badge {
+  background: var(--wb-green) !important;
+  border-radius: 9px !important;
+}
+
+/* Desktop navigation: paper header, not a dark side panel. */
+.top-nav {
+  background: var(--wb-paper-soft) !important;
+  background-image: none !important;
+  border-color: var(--wb-ink) !important;
+  box-shadow: none !important;
+}
+.nav-logo,
+.role-icon-lg,
+.head-icon,
+.stat-icon {
+  background: var(--wb-blue) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 2px solid var(--wb-ink) !important;
+  box-shadow: 2px 2px 0 var(--wb-ink) !important;
+}
+.nav-logo { border-radius: 12px 10px 13px 9px !important; }
+.nav-tab,
+.nav-tabs .nav-tab,
+.nav-right .btn,
+.zoom-ctrl button {
+  color: var(--wb-ink) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.nav-tab.active-super,
+.nav-tab.active-admin,
+.nav-tab.active-customer,
+.nav-tab.active,
+.nav-tab:hover {
+  color: var(--wb-blue) !important;
+  border-bottom: 2px solid var(--wb-blue) !important;
+}
+
+/* Main content stays inside the viewport and reads like a sheet of paper. */
+.page-wrapper,
+.page-wrapper > * {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.page-wrapper {
+  background: var(--wb-paper) !important;
+  overflow-x: clip !important;
+}
+
+/* Sketch borders: deliberately slightly varied radii and a small offset ink line. */
+.card,
+.panel,
+.stat-box,
+.data-table-container,
+.modal-card,
+.showcase-card,
+.profile-settings-card,
+.inventory-edit-card,
+.inventory-stock-in-card,
+.barcode-scanner-card,
+.payment-slip-upload-card,
+.sales-order-card,
+.pos-invoice-card,
+.marketplace-card,
+.login-card,
+.role-header,
+.super-admin-dashboard-tabs,
+.marketplace-page {
+  background: var(--wb-paper-soft) !important;
+  background-image: none !important;
+  color: var(--wb-ink) !important;
+  border: 2px solid var(--wb-ink) !important;
+  border-radius: 16px 13px 17px 14px !important;
+  box-shadow: 2px 3px 0 rgba(17, 24, 39, .16) !important;
+  overflow: hidden;
+}
+.card:hover,
+.stat-box:hover,
+.list-item:hover,
+.stock-item:hover,
+.notif-item:hover {
+  transform: none !important;
+  box-shadow: 2px 3px 0 rgba(17, 24, 39, .16) !important;
+}
+
+.card-head {
+  background: transparent !important;
+  border-bottom: 2px solid var(--wb-blue) !important;
+  color: var(--wb-ink) !important;
+}
+.card-head::after,
+.role-title::after {
+  content: '';
+  display: block;
+  width: 62px;
+  height: 2px;
+  margin-top: 4px;
+  background: var(--wb-red);
+  transform: rotate(-2deg);
+}
+.card-title,
+.role-title h2,
+.stat-num,
+.stat-lbl,
+.card-head .muted,
+.card-head small,
+.page-wrapper p,
+.page-wrapper label,
+.page-wrapper th,
+.page-wrapper td {
+  color: var(--wb-ink) !important;
+}
+
+/* KPI tiles become soft sticky notes. */
+.stat-box {
+  position: relative;
+  border: 2px solid var(--wb-ink) !important;
+  box-shadow: 3px 4px 0 rgba(17, 24, 39, .15) !important;
+}
+.stat-box:nth-child(3n + 1) { background: var(--wb-yellow) !important; transform: rotate(-.5deg); }
+.stat-box:nth-child(3n + 2) { background: var(--wb-sky) !important; transform: rotate(.4deg); }
+.stat-box:nth-child(3n) { background: var(--wb-pink) !important; transform: rotate(-.25deg); }
+.stat-box .stat-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+.stat-num { font-size: clamp(1.65rem, 3vw, 2.35rem) !important; }
+.stat-lbl { font-family: var(--wb-hand) !important; font-size: 1.15rem !important; font-weight: 600 !important; }
+
+/* Doodle-like icon rings and marker accents. */
+.head-icon,
+.role-icon-lg,
+.stat-icon {
+  outline: 2px solid var(--wb-blue);
+  outline-offset: 2px;
+}
+.page-wrapper .quick-action,
+.page-wrapper .product-card,
+.page-wrapper .list-item,
+.page-wrapper .stock-item,
+.page-wrapper .notif-item,
+.page-wrapper .m-card {
+  border-color: var(--wb-line) !important;
+  background: var(--wb-paper-soft) !important;
+  box-shadow: 1px 2px 0 rgba(17, 24, 39, .1) !important;
+}
+
+/* Primary actions are one solid blue; secondary actions are underlined text. */
+.page-wrapper button.btn-primary,
+.page-wrapper button.btn-accent,
+.page-wrapper button.btn-admin,
+.page-wrapper button.btn-super,
+.page-wrapper .btn-primary,
+.page-wrapper .btn-accent,
+.page-wrapper .btn-admin,
+.page-wrapper .btn-super {
+  background: var(--wb-blue) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 2px solid var(--wb-ink) !important;
+  border-radius: 9px !important;
+  box-shadow: 2px 2px 0 var(--wb-ink) !important;
+}
+.page-wrapper button.btn-primary:hover,
+.page-wrapper button.btn-accent:hover,
+.page-wrapper button.btn-admin:hover,
+.page-wrapper button.btn-super:hover { background: #1e40af !important; }
+.page-wrapper button.btn-secondary,
+.page-wrapper button.btn-ghost,
+.page-wrapper .btn-secondary,
+.page-wrapper .btn-ghost {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--wb-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-decoration: underline;
+  text-decoration-color: var(--wb-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Tabs and filters: text only, with a blue marker underline on the open item. */
+.super-admin-dashboard-tabs,
+[role="tablist"],
+.page-wrapper > div:first-child:has(> .btn-admin),
+.page-wrapper > div:first-child:has(> .btn-super) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.super-admin-dashboard-tabs > .btn,
+[role="tablist"] .btn,
+.page-wrapper .tab,
+.page-wrapper .filter-pill,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]),
+.itsupport-portal .btn.btn-sm.btn-ghost:not([style]) {
+  background: transparent !important;
+  color: var(--wb-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+.super-admin-dashboard-tabs > .btn:hover,
+.super-admin-dashboard-tabs > .btn-super,
+.super-admin-dashboard-tabs > .btn-admin,
+[role="tablist"] .btn[aria-selected="true"],
+.page-wrapper .tab.active,
+.page-wrapper .filter-pill.active,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]) {
+  color: var(--wb-blue) !important;
+  border-bottom: 2px solid var(--wb-blue) !important;
+}
+
+/* Solid semantic badges retain their original meaning. */
+.status-badge,
+.status-chip,
+.order-status,
+.stock-qty-badge,
+.m-badge,
+.nav-badge,
+.pill,
+.pill-green,
+.pill-blue,
+.pill-amber,
+.pill-red,
+.pill-orange,
+.pill-purple,
+.pill-rose,
+.pill-violet {
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+.status-badge.status-paid,
+.status-badge.status-completed,
+.stock-qty-badge.in-stock,
+.pill-green { background: var(--wb-green) !important; }
+.status-badge.status-pending_payment,
+.status-badge.status-shipping,
+.pill-blue { background: var(--wb-blue) !important; }
+.status-badge.status-pending,
+.stock-qty-badge.low-stock,
+.pill-amber,
+.pill-orange { background: #ca8a04 !important; }
+.status-badge.status-cancelled,
+.stock-qty-badge.out-of-stock,
+.pill-red { background: var(--wb-red) !important; }
+
+/* Tables remain readable on narrow screens and never force document overflow. */
+.table-responsive,
+.data-table-container {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+.data-table { min-width: 0 !important; }
+.data-table th {
+  background: var(--wb-sky) !important;
+  color: var(--wb-ink) !important;
+  border-bottom: 2px solid var(--wb-blue) !important;
+}
+.data-table td { border-bottom: 1px dashed var(--wb-line) !important; }
+input,
+select,
+textarea {
+  max-width: 100% !important;
+  background: var(--wb-paper-soft) !important;
+  color: var(--wb-ink) !important;
+  border: 2px solid var(--wb-ink) !important;
+  border-radius: 9px !important;
+}
+
+/* Mobile: no horizontal page scroll; internal tables/role strips may scroll locally. */
+@media (max-width: 760px) {
+  html,
+  body,
+  #root,
+  .page-wrapper {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  .top-nav {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  .page-wrapper { padding-left: 12px !important; padding-right: 12px !important; }
+  .card,
+  .panel,
+  .stat-box,
+  .data-table-container,
+  .role-header { border-radius: 14px 12px 15px 11px !important; }
+  .stat-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4 { grid-template-columns: minmax(0, 1fr) !important; }
+  .stat-box { transform: none !important; }
+  .card-head { flex-wrap: wrap !important; }
+  .page-wrapper .btn,
+  .page-wrapper button { max-width: 100%; }
+  .table-responsive,
+  .data-table-container { overscroll-behavior-x: contain; }
+}
+
+@media (min-width: 761px) {
+  .page-wrapper { overflow-x: clip !important; }
+}
+
+/* Keep the viewport measurement exact; content remains vertically scrollable. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { width: 0; height: 0; }
+
+/* Explicitly neutralise legacy dark surfaces and gradient declarations. */
+.top-nav,
+.page-wrapper,
+.page-wrapper * {
+  background-image: none !important;
+}
+body.dark-theme,
+html.dark-theme,
+:root.dark-theme body,
+:root.dark-theme #root {
+  background: var(--wb-paper) !important;
+  color: var(--wb-ink) !important;
+}
