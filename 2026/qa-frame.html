@@ -1,0 +1,17 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><title>QA frame</title>
+<style>body{margin:0;background:#e5e7eb;display:flex;gap:12px;justify-content:center;font:12px system-ui}
+figure{margin:12px 0;text-align:center}iframe{width:390px;height:860px;border:0;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}figcaption{padding:4px}</style>
+</head><body>
+<figure><figcaption>390 x 860</figcaption><iframe id="f" src="/sigma-demo-preview/2026/?qa=frame"></iframe></figure>
+<script>
+window.__ok = false;
+document.getElementById('f').addEventListener('load', function(){
+  try {
+    var d = this.contentDocument;
+    var w = d.documentElement.scrollWidth, iw = this.contentWindow.innerWidth;
+    document.title = 'QA w=' + w + ' inner=' + iw + ' overflow=' + (w > iw ? 'YES' : 'no');
+    window.__ok = true;
+  } catch(e) { document.title = 'QA err ' + e.message; }
+});
+</script>
+</body></html>
