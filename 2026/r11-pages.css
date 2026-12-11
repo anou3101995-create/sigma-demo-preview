@@ -835,10 +835,17 @@ html body #root [data-r11-float="2"] { bottom: 156px !important; }
 }
 
 /* ============ round 11: mobile marketplace actions ============ */
+@media (max-width: 1023px) {
+  html body #root .marketplace-mobile-actions {
+    display: flex !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
 html body #root .marketplace-mobile-actions {
-  display: flex !important;
-  gap: 10px !important;
-  padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
