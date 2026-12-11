@@ -914,3 +914,32 @@ html body #root .pill:not(.pill-blue):not(.pill-orange):not(.pill-amber):not(.pi
   color: #ffffff !important;
 }
 html body #root .pill * { color: currentColor !important; }
+
+/* ============ round 11: invoice scrolls, prices read as ink ============ */
+html body #root .pos-invoice-card {
+  max-height: calc(100vh - 120px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+html body #root .pos-invoice-card .card-head {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 3 !important;
+  background: #ffffff !important;
+}
+html body #root .m-card-price,
+html body #root .m-card-price * {
+  color: #111827 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+html body #root .m-card-bulk-price,
+html body #root .m-card-bulk-price * {
+  color: #64748b !important;
+  font-weight: 400 !important;
+}
+html body #root .m-card-seller,
+html body #root .m-card-seller * {
+  color: #64748b !important;
+  font-size: 12px !important;
+}

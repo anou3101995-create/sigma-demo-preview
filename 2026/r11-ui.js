@@ -69,22 +69,27 @@
       markIconButtons();
       fillCardMedia();
       stackFloats();
+      liftDarkPanels();
     });
   }
 
 
   /* ---- filter rows: a run of small buttons that starts with "all" is a tab row ---- */
   function markFilterRows() {
-    var buttons = document.querySelectorAll('.sales-portal button, .pos-sell button');
-    for (var i = 0; i < buttons.length; i++) {
-      var b = buttons[i];
-      var txt = (b.innerText || '').trim();
-      if (!/^(ທັງໝົດ|ທັງຫມົດ|All)$/.test(txt.split('\n')[0])) continue;
-      var row = b.parentElement;
-      if (!row || row.dataset.r11Tabs === '1') continue;
-      var small = row.querySelectorAll(':scope > button');
-      if (small.length < 3) continue;
-      row.dataset.r11Tabs = '1';
+    var rows = document.querySelectorAll('div');
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (row.dataset.r11Tabs === '1') continue;
+      var kids = row.querySelectorAll(':scope > button');
+      if (kids.length < 2 || kids.length > 9) continue;
+      var first = (kids[0].innerText || '').trim().split('\n')[0];
+      var isAll = /^(ທັງໝົດ|ທັງຫມົດ|All)$/.test(first);
+      var isRange = false;
+      for (var k = 0; k < kids.length; k++) {
+        var t = (kids[k].innerText || '').trim().split('\n')[0];
+        if (/^(ລາຍວັນ|ລາຍເດືອນ|ລາຍປີ|ວັນນີ້|ເດືອນນີ້|ປີນີ້)$/.test(t)) { isRange = true; break; }
+      }
+      if (isAll || isRange) row.dataset.r11Tabs = '1';
     }
   }
 
@@ -121,6 +126,44 @@
       }
     }
   }
+
+  /* ---- dark panels: the demo still paints navy boxes and pale grey text on them ---- */
+  function lumOf(rgb) {
+    var m = String(rgb).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+    if (!m) return 999;
+    var a = m[4] === undefined ? 1 : parseFloat(m[4]);
+    if (a < 0.6) return 999;
+    return Math.round(+m[1] * 0.299 + +m[2] * 0.587 + +m[3] * 0.114);
+  }
+  var DARK_SKIP = 'button,.btn,.pill,.badge,.chip,.tag,.dot,.nav-logo,.sigma-demo-bar,.sigma-demo-badge,.toast,.m-badge,.stock-qty-badge,.icon-tile,.stat-icon';
+  function liftDarkPanels() {
+    var nodes = document.querySelectorAll('div,section,aside,nav,form,label,ul,li,header,footer,span,p,strong,b,small');
+    for (var i = 0; i < nodes.length; i++) {
+      var e = nodes[i];
+      if (!e.offsetParent) continue;
+      if (e.closest(DARK_SKIP)) continue;
+      var s = getComputedStyle(e);
+      if (lumOf(s.backgroundColor) > 118) continue;
+      var txt = (e.innerText || '').trim();
+      var hasField = e.querySelector('input,select,textarea');
+      if (txt.length < 2 && !hasField) continue;
+      e.style.setProperty('background', '#ffffff', 'important');
+      e.style.setProperty('background-image', 'none', 'important');
+      e.style.setProperty('color', '#111827', 'important');
+      e.style.setProperty('border-color', '#e8eaf0', 'important');
+      e.style.setProperty('box-shadow', 'none', 'important');
+      var kids = e.querySelectorAll('*');
+      for (var k = 0; k < kids.length; k++) {
+        var kd = kids[k];
+        if (kd.closest(DARK_SKIP)) continue;
+        var ks = getComputedStyle(kd);
+        if (lumOf(ks.color) > 185) kd.style.setProperty('color', '#334155', 'important');
+        if (lumOf(ks.backgroundColor) < 118 && !kd.closest('.pill,.badge,.chip,.tag,.btn,.sigma-demo-badge,.m-badge')) {
+          kd.style.setProperty('background', 'transparent', 'important');
+        }
+      }
+    }
+  }
   /* ---- marketplace cards: give an empty media block a real placeholder ---- */
   function fillCardMedia() {
     var spans = document.querySelectorAll('.m-card-image > span');
@@ -140,12 +183,12 @@
 
   function start() {
     clean(document);
-    stackFloats();
     markFilterRows();
     markSwitches();
     markIconButtons();
     fillCardMedia();
     stackFloats();
+    liftDarkPanels();
     schedule();
     // the old layers re-apply on render, on role change and on some timers
     var obs = new MutationObserver(function (records) {
@@ -157,7 +200,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
