@@ -1224,3 +1224,11 @@ html body #root .marketplace-contact-modal-card .btn-ghost {
   border: 1px solid #e8eaf0 !important;
   border-radius: 9px !important;
 }
+
+/* ============ round 11: second contact action is the quiet one ============ */
+html body #root .marketplace-contact-modal-card a.btn[data-sigma-whatsapp-original],
+html body #root .marketplace-contact-modal-card a.btn[href*="wa.me"] {
+  background: #ffffff !important;
+  color: #b45309 !important;
+  border: 1px solid #f0d3ae !important;
+}
