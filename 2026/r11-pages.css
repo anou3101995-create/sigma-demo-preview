@@ -241,3 +241,331 @@ html body #root .top-nav {
   html body #root .stat-box,
   html body #root .data-table-container { border: 1px solid #d1d5db !important; box-shadow: none !important; }
 }
+
+/* ============ round 11: match the agreed design (mockup A) ============ */
+
+/* --- shell: light page, white bars, no boxed control rows --- */
+html body { background: #f6f7fb !important; }
+html body #root .sigma-demo-bar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  box-shadow: none !important;
+  padding: 0 20px !important;
+  min-height: 56px !important;
+  gap: 18px !important;
+}
+html body #root .sigma-demo-roles-label { display: none !important; }
+html body #root .sigma-demo-actions { gap: 0 !important; align-items: center !important; }
+html body #root .sigma-demo-actions button {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  padding: 8px 0 !important;
+  margin: 0 18px 0 0 !important;
+  min-height: 40px !important;
+}
+html body #root .sigma-demo-actions button[aria-pressed="true"] {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  border-bottom-color: var(--r8-accent, #0f766e) !important;
+}
+html body #root .sigma-demo-actions button.reset,
+html body #root .sigma-demo-actions button.sigma-demo-reset {
+  color: #b91c1c !important;
+  border-bottom-color: transparent !important;
+  font-weight: 600 !important;
+  margin-left: 6px !important;
+}
+html body #root .sigma-demo-version,
+html body #root .sigma-demo-note { color: #94a3b8 !important; font-size: 11.5px !important; }
+html body #root .sigma-demo-badge {
+  background: #15803d !important;
+  color: #fff !important;
+  border-radius: 7px !important;
+  font-size: 10px !important;
+  padding: 2px 7px !important;
+}
+
+/* --- top bar: brand, theme, user. No zoom widget, no boxed status row --- */
+html body #root .top-nav {
+  background: #fff !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  box-shadow: none !important;
+  padding: 10px 20px !important;
+  gap: 12px !important;
+}
+html body #root .zoom-ctrl { display: none !important; }
+html body #root .sys-status {
+  background: transparent !important;
+  color: #15803d !important;
+  border: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 0 4px !important;
+}
+html body #root .sys-status i { color: #15803d !important; }
+html body #root .desktop-user-info {
+  background: #fff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+}
+
+/* --- page shell --- */
+html body #root .page-wrapper,
+html body #root .main-content {
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 22px 24px 40px !important;
+}
+html body #root .role-header {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 18px !important;
+  border-radius: 0 !important;
+}
+html body #root .role-header .role-title h2 { font-size: 21px !important; font-weight: 800 !important; color: #111827 !important; }
+html body #root .role-header .role-title p { font-size: 13px !important; color: #64748b !important; }
+html body #root .role-header .role-icon-lg {
+  width: 40px !important; height: 40px !important; min-width: 40px !important;
+  border-radius: 12px !important;
+  background: var(--r8-accent-soft, #e8efff) !important;
+  color: var(--r8-accent, #0f766e) !important;
+  font-size: 17px !important;
+}
+html body #root .role-header .pill {
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  padding: 4px 9px !important;
+}
+
+/* --- tabs: plain text with an underline, never a boxed pair --- */
+html body #root [role="tablist"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e8eaf0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 24px !important;
+  margin-bottom: 18px !important;
+  box-shadow: none !important;
+}
+html body #root [role="tablist"] button {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  padding: 10px 0 !important;
+  margin: 0 !important;
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+html body #root [role="tablist"] button i { color: #94a3b8 !important; font-size: 13px !important; }
+html body #root [role="tablist"] button[aria-selected="true"] {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  border-bottom-color: var(--r8-accent, #0f766e) !important;
+}
+html body #root [role="tablist"] button[aria-selected="true"] i { color: var(--r8-accent, #0f766e) !important; }
+
+/* --- KPI card: soft tile, label, big number, caption (like the mockup) --- */
+html body #root .stat-box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  padding: 18px 20px !important;
+  min-height: 0 !important;
+  background: #fff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 20px rgba(16, 24, 40, .03) !important;
+  text-align: left !important;
+}
+html body #root .stat-box > div:first-child { display: contents !important; }
+html body #root .stat-box .stat-icon {
+  order: 1 !important;
+  width: 40px !important; height: 40px !important; min-width: 40px !important;
+  border-radius: 12px !important;
+  background: #eef2f7 !important;
+  color: #475569 !important;
+  font-size: 17px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #root .stat-box > div:nth-child(2) {
+  order: 2 !important;
+  width: 100% !important;
+  margin-top: 14px !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+}
+html body #root .stat-box .stat-lbl {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+}
+html body #root .stat-box > div:nth-child(2) > span:last-child {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+}
+html body #root .stat-box .stat-num {
+  order: 3 !important;
+  font-size: 30px !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+  margin: 2px 0 0 !important;
+  letter-spacing: -.01em !important;
+}
+/* module tints for the icon tiles, one per card in a row */
+html body #root .stat-box:nth-child(1) .stat-icon { background: #fef3c7 !important; color: #b45309 !important; }
+html body #root .stat-box:nth-child(2) .stat-icon { background: #e0ecff !important; color: #1d4ed8 !important; }
+html body #root .stat-box:nth-child(3) .stat-icon { background: #d9f2ee !important; color: #0f766e !important; }
+html body #root .stat-box:nth-child(4) .stat-icon { background: #fde7ee !important; color: #be123c !important; }
+html body #root .stat-box:nth-child(5) .stat-icon { background: #eceff4 !important; color: #3f4a5a !important; }
+
+/* --- card heads: 34px tile, 15px title, quiet count chip --- */
+html body #root .card-head {
+  background: #fff !important;
+  border-bottom: 1px solid #eef1f6 !important;
+  padding: 14px 18px !important;
+  gap: 10px !important;
+}
+html body #root .card-head .head-icon {
+  width: 34px !important; height: 34px !important; min-width: 34px !important;
+  border-radius: 10px !important;
+  background: var(--r8-accent-soft, #e8efff) !important;
+  color: var(--r8-accent, #0f766e) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+html body #root .card-head .card-title { font-size: 15px !important; font-weight: 700 !important; color: #111827 !important; }
+html body #root .card-head .pill {
+  background: #eef2f7 !important;
+  color: #475569 !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  padding: 4px 9px !important;
+}
+
+/* --- order queue: flat rows, hairline, one solid action --- */
+html body #root .order-queue-card {
+  background: #fff !important;
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+  margin-bottom: 10px !important;
+}
+html body #root .order-queue-card > div { background: transparent !important; }
+html body #root .order-queue-card .btn,
+html body #root .order-queue-card button {
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  font-size: 12.5px !important;
+  padding: 8px 14px !important;
+  min-height: 36px !important;
+}
+html body #root .order-queue-card .btn-ghost,
+html body #root .order-queue-card .btn-outline,
+html body #root .order-queue-card .btn-secondary {
+  background: #fff !important;
+  border: 1px solid #e8eaf0 !important;
+  color: #475569 !important;
+}
+
+/* ============ typography + icon consistency (Lao first) ============ */
+html body,
+html body #root,
+html body button,
+html body input,
+html body select,
+html body textarea,
+html body table,
+html body h1, html body h2, html body h3, html body h4 {
+  font-family: "Phetsarath OT", "Noto Sans Lao", "Noto Sans Lao UI", "Sora", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+html body #root,
+html body #root p,
+html body #root span,
+html body #root div,
+html body #root td,
+html body #root th,
+html body #root label {
+  line-height: 1.65 !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  text-transform: none !important;
+}
+html body #root h1, html body #root h2, html body #root h3 { line-height: 1.45 !important; }
+html body #root .stat-num { line-height: 1.2 !important; }
+html body #root table thead th {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+/* chips and buttons: no clipped Lao marks, no fixed heights */
+html body #root .pill,
+html body #root .sys-status,
+html body #root .sigma-demo-badge,
+html body #root .category-pill,
+html body #root .badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: auto !important;
+  max-height: none !important;
+  line-height: 1.55 !important;
+  padding: 5px 10px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+html body #root button,
+html body #root .btn {
+  height: auto !important;
+  line-height: 1.5 !important;
+  padding: 9px 16px !important;
+  min-height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+/* one icon treatment everywhere: 1em line icons, accent ink, no varied sizes */
+html body #root i[class*="fa-"],
+html body #root .fa-solid,
+html body #root .fa-regular,
+html body #root .fa-brands {
+  font-size: 1em !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+html body #root .stat-icon i,
+html body #root .card-head .head-icon i,
+html body #root .role-icon-lg i {
+  font-size: 16px !important;
+}
+html body #root [role="tablist"] button i { font-size: 14px !important; }
+html body #root .order-queue-card .btn i { font-size: 12px !important; }
