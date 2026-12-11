@@ -495,3 +495,77 @@ html body #root .order-queue-card .btn-secondary {
   border: 1px solid #e8eaf0 !important;
   color: #475569 !important;
 }
+
+/* ============ typography + icon consistency (Lao first) ============ */
+html body,
+html body #root,
+html body button,
+html body input,
+html body select,
+html body textarea,
+html body table,
+html body h1, html body h2, html body h3, html body h4 {
+  font-family: "Phetsarath OT", "Noto Sans Lao", "Noto Sans Lao UI", "Sora", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+html body #root,
+html body #root p,
+html body #root span,
+html body #root div,
+html body #root td,
+html body #root th,
+html body #root label {
+  line-height: 1.65 !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  text-transform: none !important;
+}
+html body #root h1, html body #root h2, html body #root h3 { line-height: 1.45 !important; }
+html body #root .stat-num { line-height: 1.2 !important; }
+html body #root table thead th {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+/* chips and buttons: no clipped Lao marks, no fixed heights */
+html body #root .pill,
+html body #root .sys-status,
+html body #root .sigma-demo-badge,
+html body #root .category-pill,
+html body #root .badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: auto !important;
+  max-height: none !important;
+  line-height: 1.55 !important;
+  padding: 5px 10px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+html body #root button,
+html body #root .btn {
+  height: auto !important;
+  line-height: 1.5 !important;
+  padding: 9px 16px !important;
+  min-height: 38px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+/* one icon treatment everywhere: 1em line icons, accent ink, no varied sizes */
+html body #root i[class*="fa-"],
+html body #root .fa-solid,
+html body #root .fa-regular,
+html body #root .fa-brands {
+  font-size: 1em !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+html body #root .stat-icon i,
+html body #root .card-head .head-icon i,
+html body #root .role-icon-lg i {
+  font-size: 16px !important;
+}
+html body #root [role="tablist"] button i { font-size: 14px !important; }
+html body #root .order-queue-card .btn i { font-size: 12px !important; }
