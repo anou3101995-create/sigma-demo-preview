@@ -909,7 +909,7 @@ html body #root .pill.pill-danger {
   background: #b91c1c !important;
   color: #ffffff !important;
 }
-html body #root .pill:not(.pill-blue):not(.pill-orange):not(.pill-amber):not(.pill-green):not(.pill-success):not(.pill-red):not(.pill-danger):not(.marketplace-product-type-badge) {
+html body #root .pill:not(.pill-blue):not(.pill-orange):not(.pill-amber):not(.pill-green):not(.pill-success):not(.pill-red):not(.pill-danger):not(.marketplace-product-type-badge):not([data-r11-mean]) {
   background: #475569 !important;
   color: #ffffff !important;
 }
@@ -1157,3 +1157,10 @@ html body #root .barcode-scanner-card .barcode-scanner-retry {
   border: 1px solid #e2e6ee !important;
   color: #334155 !important;
 }
+
+/* ============ round 11: badge meaning by state ============ */
+html body #root .pill[data-r11-mean="ok"] { background: #15803d !important; color: #ffffff !important; }
+html body #root .pill[data-r11-mean="wait"] { background: #b45309 !important; color: #ffffff !important; }
+html body #root .pill[data-r11-mean="bad"] { background: #b91c1c !important; color: #ffffff !important; }
+html body #root .pill[data-r11-mean="off"] { background: #475569 !important; color: #ffffff !important; }
+html body #root .pill[data-r11-mean] * { color: currentColor !important; }

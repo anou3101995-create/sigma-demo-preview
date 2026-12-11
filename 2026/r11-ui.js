@@ -73,6 +73,7 @@
       stackFloats();
       liftDarkPanels();
       fillProductModal();
+      markBadgeMeaning();
     });
   }
 
@@ -215,6 +216,23 @@
     if (col.offsetWidth < 80) return;
     col.innerHTML = '<div data-r11-ph="1"><i class="fa-solid fa-pills" aria-hidden="true"></i></div>';
   }
+
+  /* ---- badge meaning: the demo paints an active account red ---- */
+  function markBadgeMeaning() {
+    var els = document.querySelectorAll('.pill, .m-badge');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      var t = (e.innerText || '').trim();
+      if (!t) continue;
+      var mean = '';
+      if (/ໃຊ້ຢູ່|Active|Online|online|ອອນໄລນ໌/.test(t)) mean = 'ok';
+      else if (/ຍົກເລີກ|ລຶບ|cancel|Cancel|ໝົດອາຍຸ|expired/i.test(t)) mean = 'bad';
+      else if (/ລໍຖ້າ|ຍັງບໍ່|ຄ້າງ|pending|Pending/.test(t)) mean = 'wait';
+      else if (/ປິດ|ຢຸດ|inactive|Inactive/.test(t)) mean = 'off';
+      if (mean) e.setAttribute('data-r11-mean', mean);
+      else e.removeAttribute('data-r11-mean');
+    }
+  }
   function start() {
     clean(document);
     markFilterRows();
@@ -225,6 +243,7 @@
     stackFloats();
     liftDarkPanels();
     fillProductModal();
+    markBadgeMeaning();
     schedule();
     // the old layers re-apply on render, on role change and on some timers
     var obs = new MutationObserver(function (records) {
@@ -236,7 +255,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fillProductModal(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fillProductModal(); markBadgeMeaning(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
