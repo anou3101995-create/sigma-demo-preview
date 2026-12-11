@@ -270,6 +270,15 @@
       s.innerHTML = '<i class="fa-solid fa-pills" aria-hidden="true"></i>';
       s.setAttribute('data-r11-placeholder', '1');
     }
+    var thumbs = document.querySelectorAll('.marketplace-cart-item-image, .marketplace-order-item-image');
+    for (var j = 0; j < thumbs.length; j++) {
+      var t = thumbs[j];
+      if ((t.textContent || '').trim()) continue;
+      if (t.querySelector('img, svg, i')) continue;
+      if (t.offsetWidth < 24) continue;
+      t.innerHTML = '<i class="fa-solid fa-pills" aria-hidden="true"></i>';
+      t.setAttribute('data-r11-placeholder', '1');
+    }
   }
   /* ---- floating marketplace buttons: stack them, never on top of each other ---- */
   function stackFloats() {

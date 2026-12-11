@@ -1270,3 +1270,17 @@ html body #root .marketplace-cart-drawer .marketplace-cart-item strong,
 html body #root .marketplace-cart-drawer .marketplace-cart-total strong {
   color: #111827 !important;
 }
+
+/* ============ round 11: cart line items ============ */
+html body #root .marketplace-cart-item-image {
+  background: #f1f4f9 !important;
+  border: 1px solid #e8eaf0 !important;
+  color: #94a3b8 !important;
+  font-size: 20px !important;
+}
+html body #root .marketplace-cart-item-row {
+  border-bottom: 1px solid #eef1f6 !important;
+}
+html body #root .marketplace-cart-drawer .marketplace-cart-item-row div[style*="font-size: 13.5px"] {
+  color: #111827 !important;
+}
