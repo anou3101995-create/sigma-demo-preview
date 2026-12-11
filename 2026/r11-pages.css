@@ -1164,3 +1164,38 @@ html body #root .pill[data-r11-mean="wait"] { background: #b45309 !important; co
 html body #root .pill[data-r11-mean="bad"] { background: #b91c1c !important; color: #ffffff !important; }
 html body #root .pill[data-r11-mean="off"] { background: #475569 !important; color: #ffffff !important; }
 html body #root .pill[data-r11-mean] * { color: currentColor !important; }
+
+/* ============ round 11: modal interior joins the palette ============ */
+html body #root .modal-container [style*="accent-violet"],
+html body #root .modal-container [style*="accent-amber"],
+html body #root .modal-container [style*="accent-green"],
+html body #root .modal-container [style*="accent-blue"] {
+  color: #475569 !important;
+}
+html body #root .modal-container [style*="rgba(124, 58, 237"] {
+  background: #f8fafc !important;
+  border: 1px dashed #e2e6ee !important;
+  border-radius: 10px !important;
+  color: #475569 !important;
+}
+html body #root .modal-container [style*="rgba(124, 58, 237"] *,
+html body #root .modal-container [style*="rgba(124, 58, 237"] label {
+  color: #475569 !important;
+}
+html body #root .modal-container [style*="rgba(255, 255, 255, 0.02)"] {
+  background: #f8fafc !important;
+  border: 1px dashed #e2e6ee !important;
+  border-radius: 10px !important;
+}
+html body #root .modal-container .btn-super,
+html body #root .modal-container .btn-primary,
+html body #root .modal-container .btn-admin,
+html body #root .modal-container .btn-block.btn-super {
+  background: var(--r8-accent, #15803d) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+html body #root .modal-container label { color: #334155 !important; }
