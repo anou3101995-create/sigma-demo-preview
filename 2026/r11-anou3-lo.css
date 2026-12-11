@@ -1,0 +1,196 @@
+/*
+ * Sigma Pharma — R11 layer for anou3. lo
+ * Scope: IT Support + stock labels/forms only. CSS-only; loaded as a separate
+ * layer by the integrator. Keep the shared refresh tokens and markup untouched.
+ */
+
+/* Keep the established slate accent for IT support; stock inventory keeps its
+   own existing teal token from r11-refresh.css. */
+.itsupport-portal {
+  --r8-accent: #3f4a5a;
+  --r8-accent-soft: #eceff4;
+  --r8-accent-strong: #27303d;
+}
+
+/* A clear title area and consistent 42px line-icon tile. */
+.itsupport-portal .portal-header {
+  background: #fff !important;
+  border: 1px solid var(--r11-line, #e8eaf0) !important;
+  border-radius: var(--r11-radius, 16px) !important;
+  box-shadow: var(--r11-shadow, 0 1px 2px rgba(16,24,40,.04), 0 8px 20px rgba(16,24,40,.03)) !important;
+}
+
+.itsupport-portal .portal-header i,
+.itsupport-portal .portal-header .portal-icon,
+.itsupport-portal .portal-header .head-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--r8-accent) !important;
+  background: var(--r8-accent-soft) !important;
+  box-shadow: none !important;
+}
+
+/* IT section navigation reads as text tabs, not a row of boxed chips. */
+.itsupport-portal .portal-header + div,
+.itsupport-portal > .portal-tabs,
+.itsupport-portal .portal-tabs,
+.itsupport-portal [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px !important;
+  align-items: center;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.itsupport-portal .portal-header + div > button,
+.itsupport-portal .portal-tabs > button,
+.itsupport-portal [role="tablist"] > button,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]),
+.itsupport-portal .btn.btn-sm.btn-ghost:not([style]) {
+  min-height: 38px;
+  padding: 8px 2px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--r11-muted, #6b7280) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+.itsupport-portal .portal-header + div > button:hover,
+.itsupport-portal .portal-tabs > button:hover,
+.itsupport-portal [role="tablist"] > button:hover,
+.itsupport-portal .btn.btn-sm.btn-primary:not([style]) {
+  color: var(--r11-ink, #111827) !important;
+  border-bottom-color: var(--r8-accent) !important;
+}
+
+/* Search/filter fields are plain text with the required 2px underline. */
+.itsupport-portal input[placeholder*="products" i],
+.itsupport-portal input[placeholder*="orders" i],
+.itsupport-portal input[placeholder*="customers" i],
+.itsupport-portal input[placeholder*="users" i],
+.itsupport-portal input[placeholder*="tracking" i] {
+  min-height: 42px;
+  padding: 8px 4px !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--r11-line, #e8eaf0) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.itsupport-portal input[placeholder*="products" i]:focus,
+.itsupport-portal input[placeholder*="orders" i]:focus,
+.itsupport-portal input[placeholder*="customers" i]:focus,
+.itsupport-portal input[placeholder*="users" i]:focus,
+.itsupport-portal input[placeholder*="tracking" i]:focus {
+  border-bottom-color: var(--r8-accent) !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Stock states stay legible as solid status labels, not pale chips. */
+.inventory-portal .stock-qty-badge,
+.itsupport-portal .stock-qty-badge,
+.inventory-portal .status-badge,
+.itsupport-portal .status-badge {
+  border: 0 !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.inventory-portal .stock-qty-badge.in-stock,
+.itsupport-portal .stock-qty-badge.in-stock { background: #059669 !important; }
+.inventory-portal .stock-qty-badge.low-stock,
+.itsupport-portal .stock-qty-badge.low-stock { background: #d97706 !important; }
+.inventory-portal .stock-qty-badge.out-of-stock,
+.itsupport-portal .stock-qty-badge.out-of-stock { background: #e11d48 !important; }
+
+/* Inputs and editing controls: calm white surfaces and a visible keyboard focus. */
+.itsupport-portal input:not([placeholder*="products" i]):not([placeholder*="orders" i]):not([placeholder*="customers" i]):not([placeholder*="users" i]):not([placeholder*="tracking" i]),
+.itsupport-portal select,
+.itsupport-portal textarea,
+.inventory-portal input,
+.inventory-portal select,
+.inventory-portal textarea {
+  min-height: 38px;
+  border: 1px solid var(--r11-line, #e8eaf0) !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  color: var(--r11-ink, #111827) !important;
+  box-shadow: none !important;
+}
+
+.itsupport-portal input:focus-visible,
+.itsupport-portal select:focus-visible,
+.itsupport-portal textarea:focus-visible,
+.inventory-portal input:focus-visible,
+.inventory-portal select:focus-visible,
+.inventory-portal textarea:focus-visible {
+  outline: 2px solid var(--r8-accent) !important;
+  outline-offset: 2px;
+}
+
+/* The table keeps its density on desktop and scrolls within its own frame on
+   narrow screens rather than shrinking controls into unreadable columns. */
+.itsupport-portal .inventory-table-card,
+.itsupport-portal .table-responsive,
+.itsupport-portal .data-table-container,
+.inventory-portal .inventory-table-card,
+.inventory-portal .table-responsive,
+.inventory-portal .data-table-container {
+  border: 1px solid var(--r11-line, #e8eaf0) !important;
+  border-radius: var(--r11-radius, 16px) !important;
+  background: #fff !important;
+  box-shadow: var(--r11-shadow, 0 1px 2px rgba(16,24,40,.04), 0 8px 20px rgba(16,24,40,.03)) !important;
+}
+
+@media (max-width: 760px) {
+  .itsupport-portal .portal-header + div,
+  .itsupport-portal .portal-tabs,
+  .itsupport-portal [role="tablist"] {
+    gap: 2px 12px !important;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+  }
+
+  .itsupport-portal .portal-header + div > button,
+  .itsupport-portal .portal-tabs > button,
+  .itsupport-portal [role="tablist"] > button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .itsupport-portal .table-responsive,
+  .itsupport-portal .data-table-container,
+  .inventory-portal .table-responsive,
+  .inventory-portal .data-table-container {
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .itsupport-portal .data-table,
+  .inventory-portal .data-table {
+    min-width: 700px;
+  }
+
+  .itsupport-portal .data-table input,
+  .itsupport-portal .data-table select,
+  .inventory-portal .data-table input,
+  .inventory-portal .data-table select {
+    min-width: 88px;
+  }
+}
