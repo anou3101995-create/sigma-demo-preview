@@ -64,7 +64,11 @@
     requestAnimationFrame(function () {
       queued = false;
       clean(document);
-    markFilterRows();
+      markFilterRows();
+      markSwitches();
+      markIconButtons();
+      fillCardMedia();
+      stackFloats();
     });
   }
 
@@ -117,11 +121,31 @@
       }
     }
   }
+  /* ---- marketplace cards: give an empty media block a real placeholder ---- */
+  function fillCardMedia() {
+    var spans = document.querySelectorAll('.m-card-image > span');
+    for (var i = 0; i < spans.length; i++) {
+      var s = spans[i];
+      if ((s.textContent || '').trim()) continue;
+      if (s.querySelector('img, svg, i')) continue;
+      s.innerHTML = '<i class="fa-solid fa-pills" aria-hidden="true"></i>';
+      s.setAttribute('data-r11-placeholder', '1');
+    }
+  }
+  /* ---- floating marketplace buttons: stack them, never on top of each other ---- */
+  function stackFloats() {
+    var f = document.querySelectorAll('.marketplace-floating-action');
+    for (var i = 0; i < f.length; i++) f[i].setAttribute('data-r11-float', String(i));
+  }
+
   function start() {
     clean(document);
+    stackFloats();
     markFilterRows();
     markSwitches();
     markIconButtons();
+    fillCardMedia();
+    stackFloats();
     schedule();
     // the old layers re-apply on render, on role change and on some timers
     var obs = new MutationObserver(function (records) {
@@ -133,7 +157,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markSwitches(); markIconButtons(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
