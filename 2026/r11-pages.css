@@ -782,3 +782,34 @@ html body #root .m-card-description {
 }
 html body #root .marketplace-page { padding-bottom: 96px !important; }
 html body #root [class*="floating"] { right: 20px !important; bottom: 20px !important; }
+
+/* ============ round 11: card media placeholder + floating actions ============ */
+html body #root .m-card-image > span[data-r11-placeholder="1"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 40px !important;
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+html body #root .m-card-image > span[data-r11-placeholder="1"] i { font-size: 40px !important; color: #94a3b8 !important; }
+
+html body #root [data-r11-float] {
+  position: fixed !important;
+  right: 20px !important;
+  width: 52px !important;
+  height: 52px !important;
+  z-index: 40 !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html body #root [data-r11-float="0"] { bottom: 88px !important; }
+html body #root [data-r11-float="1"] { bottom: 20px !important; }
+html body #root [data-r11-float="2"] { bottom: 156px !important; }
+@media (min-width: 1024px) {
+  html body #root .marketplace-page { padding-bottom: 24px !important; }
+}
