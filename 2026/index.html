@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/sigma-demo-preview/2026/r11-refresh.css?v=r1">
     <link rel="stylesheet" href="/sigma-demo-preview/2026/r11-fix.css?v=r1">
     <link rel="stylesheet" href="/sigma-demo-preview/2026/r11-anou3-lo.css?v=r1">
-    <link rel="stylesheet" href="/sigma-demo-preview/2026/r11-pages.css?v=r3">
+    <link rel="stylesheet" href="/sigma-demo-preview/2026/r11-pages.css?v=r4">
     <script defer src="/sigma-demo-preview/2026/admin-palette.js?v=r18"></script>
     <script defer src="/sigma-demo-preview/2026/solid-badges.js?v=r15"></script>
     <script defer src="/sigma-demo-preview/2026/r8-polish.js?v=r3"></script>
@@ -92,7 +92,7 @@
           try {
             fetch('/sigma-demo-preview/2026/version.json', { cache: 'no-store' })
               .then(function (r) { return r.ok ? r.json() : null; })
-              .then(function (d) { if (d && d.label) version.textContent = d.label; })
+              .then(function (d) { if (d && (d.label || d.version)) version.textContent = d.label || ('v' + d.version); })
               .catch(function () {});
           } catch (e) {}
           left.appendChild(note);
