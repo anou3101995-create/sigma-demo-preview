@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Sigma Pharma — Round 11 design authority (loaded last)
  *
  * The older runtime layers (admin-palette.js, r8-polish.js, solid-badges.js,
@@ -62,11 +62,28 @@
     requestAnimationFrame(function () {
       queued = false;
       clean(document);
+    markFilterRows();
     });
   }
 
+
+  /* ---- filter rows: a run of small buttons that starts with "all" is a tab row ---- */
+  function markFilterRows() {
+    var buttons = document.querySelectorAll('.sales-portal button, .pos-sell button');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var txt = (b.innerText || '').trim();
+      if (!/^(ທັງໝົດ|ທັງຫມົດ|All)$/.test(txt.split('\n')[0])) continue;
+      var row = b.parentElement;
+      if (!row || row.dataset.r11Tabs === '1') continue;
+      var small = row.querySelectorAll(':scope > button');
+      if (small.length < 3) continue;
+      row.dataset.r11Tabs = '1';
+    }
+  }
   function start() {
     clean(document);
+    markFilterRows();
     schedule();
     // the old layers re-apply on render, on role change and on some timers
     var obs = new MutationObserver(function (records) {
@@ -78,7 +95,7 @@
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
