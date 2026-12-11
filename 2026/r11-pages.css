@@ -909,7 +909,7 @@ html body #root .pill.pill-danger {
   background: #b91c1c !important;
   color: #ffffff !important;
 }
-html body #root .pill:not(.pill-blue):not(.pill-orange):not(.pill-amber):not(.pill-green):not(.pill-success):not(.pill-red):not(.pill-danger) {
+html body #root .pill:not(.pill-blue):not(.pill-orange):not(.pill-amber):not(.pill-green):not(.pill-success):not(.pill-red):not(.pill-danger):not(.marketplace-product-type-badge) {
   background: #475569 !important;
   color: #ffffff !important;
 }
@@ -1115,4 +1115,23 @@ html body #root .marketplace-product-modal-body > div:first-child [data-r11-ph] 
   height: 320px !important;
   min-height: 320px !important;
   align-self: flex-start !important;
+}
+
+/* ============ round 11: product sheet media block ============ */
+html body #root .marketplace-product-modal-body > div:first-child {
+  display: flex !important;
+  align-items: flex-start !important;
+}
+html body #root .marketplace-product-modal-body > div:first-child [data-r11-ph] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 320px !important;
+  background: #f1f4f9 !important;
+  border-radius: 12px !important;
+}
+html body #root .marketplace-product-modal-body > div:first-child [data-r11-ph] i {
+  font-size: 46px !important;
+  color: #94a3b8 !important;
 }
