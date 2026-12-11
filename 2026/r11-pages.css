@@ -1284,3 +1284,17 @@ html body #root .marketplace-cart-item-row {
 html body #root .marketplace-cart-drawer .marketplace-cart-item-row div[style*="font-size: 13.5px"] {
   color: #111827 !important;
 }
+
+/* ============ round 11: sticky sheet footer is opaque ============ */
+html body #root .marketplace-product-modal-actions {
+  position: sticky !important;
+  bottom: 0 !important;
+  background: #ffffff !important;
+  border-top: 1px solid #eef1f6 !important;
+  padding: 12px 14px 14px !important;
+  box-shadow: 0 -10px 18px rgba(15, 23, 42, 0.05) !important;
+  z-index: 3 !important;
+}
+html body #root .marketplace-product-seller,
+html body #root .marketplace-product-seller * { color: #64748b !important; }
+html body #root .marketplace-product-description-label { color: #111827 !important; }
