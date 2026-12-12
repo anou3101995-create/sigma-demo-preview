@@ -1,4 +1,4 @@
-﻿# Sigma Pharma - ບັນທຶກການເຮັດວຽກ (secretary log)
+# Sigma Pharma - ບັນທຶກການເຮັດວຽກ (secretary log)
 
 - 2026-12-04 05:05 | anou231 afg (L1) ຮັບວຽກ 3-1: tab ແລະ chip: ເອົາພື້ນສີມ່ວງອອກ, ໃຊ້ຂອບເທົາ + ເສັ້ນລຸ່ມ
 - 2026-12-04 05:05 | anou lattana (L2) ຮັບວຽກ 3-4: ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່
@@ -156,3 +156,26 @@
 - The single theme switch that sat at the bottom of the drawer is hidden, and the header duplicate is hidden too, so the drawer is the only home. Roles without their own settings button hide that row.
 - Checked on the live demo at 1219 and 390 (qa-frame): rows visible without scrolling, account sheet opens, theme choice persists, light mode unchanged. Versions live: pages r31, ui r17.
 - Hermes still down (spawn UNKNOWN), desk line written by OpenCode.
+
+## 2026-12-12 round 11.5 - menu button back in the header (PR #72)
+- Owner: the three-line menu was missing on desktop; asked to compare with the older version that had it.
+- Cause: round 11 r11-pages.css hid .mobile-menu-btn from 768px up, so the drawer with the three rows had no trigger on wide screens.
+- Fix: button visible at every width (40px desktop, 44px mobile, quiet ink, no border), layer r32, release v1.1.2. PR #72 merged to main.
+- Live check at 1440 and 390: button left of the logo, drawer white, three rows visible, no horizontal overflow, no page errors. Shots in Shared/ops/reports/menu-btn/.
+- Hermes still down; desk line written by OpenCode.
+
+## 2026-12-12 round 11.6 - drawer duplicates removed (PR #73)
+- Owner report: the drawer stacked the same account twice and the account settings twice.
+- Cause: the drawer renders a profile card plus a violet preview row with the same identity, the card's own settings and logout icons, then the three settings rows and the footer logout.
+- Fix: hide the violet duplicate row and the two card icons; keep one identity card, the three rows (settings, night, light) and the footer logout. Menu rows use neutral ink with the module accent on the active row instead of violet.
+- Live checked at 390 and 1440 on all 5 roles: one identity block, 3 settings rows, 1 logout, 0 violet, 0 horizontal overflow, 0 page errors. Release v1.1.3, layer r33.
+- Hermes still down; desk line written by OpenCode.
+
+## 2026-12-12 round 12 - night mode rebuilt across every role (PR #74)
+- Owner: night mode looks like a child made it; audit the whole demo, every role, and make night mode professional.
+- Measured first: in night mode body/root stayed rgb(246,247,251), cards white, text contrast 1.03-2.1 on all 5 roles. Cause: r11-pages.css forces html body{background:#f6f7fb!important} and the r8/r10 layers repaint cards with inline !important whites, so dark-theme only flipped text colours.
+- Fix: new layer 2026/r12-dark.css (loaded last, active only under :root.dark-theme) plus r11-ui.js made theme-aware (light painters off in night mode, sweep of legacy inline light paint every 500ms). Bundle untouched.
+- Night palette: bg #0b1220, card #141d2c, raise #1d2a3d, ink #e9eef7, muted #9fb0c6; solid status chips blue/green/amber/red/slate with white bold text; one accent per module; plain text tabs with a 2px accent underline; invoice preview stays a white A4 sheet with ink text (it is a document).
+- Checks: 5 roles x 1440/390 in night mode = 0 light surfaces, 0 text under 4.5 contrast, 0 page errors, 0 horizontal overflow; dark -> light -> dark round trip clean; light mode output unchanged. Live after merge: version 1.1.4, layers dark r34 / ui r18, same 0/0/0/0 at 1440 and 390.
+- Team data: Manus lanes unusable (Windows lock screen blocks typing in all 6 accounts), subagents hit "Free usage limit", Hermes down. Round executed by OpenCode; desk line written by OpenCode.
+- Next-round findings: card-head status pill truncates ("2 ລໍຖ້າສິ...") in both themes; light mode still has low-contrast helper text (.sigma-demo-note 2.6, some amber chips 2.8).
