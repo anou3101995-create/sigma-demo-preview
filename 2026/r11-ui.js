@@ -71,10 +71,8 @@
       markIconButtons();
       fillCardMedia();
       stackFloats();
-      liftDarkPanels();
-      fixPaleText();
-      fixCartInk();
-      liftDarkGradients();
+      if (isDark()) darkSweep();
+      runPainters();
       fillProductModal();
       markBadgeMeaning();
     markDrawerSettings();
@@ -165,6 +163,40 @@
   }
   var DARK_SKIP = 'button,.btn,.pill,.badge,.chip,.tag,.dot,.nav-logo,.sigma-demo-bar,.sigma-demo-badge,.toast,.m-badge,.stock-qty-badge,.icon-tile,.stat-icon';
 
+  /* ---- theme awareness: the light-rescue painters must not run in night mode ---- */
+  function isDark() { return document.documentElement.classList.contains('dark-theme'); }
+  var painted = [];
+  function paint(el, prop, val) {
+    el.style.setProperty(prop, val, 'important');
+    painted.push([el, prop]);
+  }
+  function clearPaint() {
+    for (var i = 0; i < painted.length; i++) {
+      try { painted[i][0].style.removeProperty(painted[i][1]); } catch (e) {}
+    }
+    painted = [];
+  }
+  /* the older layers repaint light surfaces with inline !important; in night mode strip those */
+  function darkSweep() {
+    var nodes;
+    try { nodes = document.querySelectorAll('#root *, #sigma-demo-banner, #sigma-demo-banner *'); } catch (e) { return; }
+    var props = ['background', 'background-color', 'background-image', 'color', 'border', 'border-color', 'box-shadow', 'border-radius'];
+    for (var i = 0; i < nodes.length; i++) {
+      var st = nodes[i].style;
+      if (!st || !st.length) continue;
+      for (var p = 0; p < props.length; p++) {
+        if (st.getPropertyPriority(props[p]) === 'important') st.removeProperty(props[p]);
+      }
+    }
+  }
+  function runPainters() {
+    if (isDark()) return;
+    liftDarkPanels();
+    fixPaleText();
+    fixCartInk();
+    liftDarkGradients();
+  }
+
   /* ---- pale text on a light surface: read it as ink ---- */
   function effBg(e) {
     var n = e;
@@ -192,7 +224,7 @@
       if (lumOf(s.color) <= 198) continue;
       if (effBg(e) < 196) continue;
       var strong = parseInt(s.fontWeight, 10) >= 600 || parseFloat(s.fontSize) >= 16;
-      e.style.setProperty('color', strong ? '#111827' : '#475569', 'important');
+      paint(e, 'color', strong ? '#111827' : '#475569');
     }
   }
 
@@ -231,7 +263,7 @@
       var ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       if (chroma <= 28 && ratio >= 4.5) continue;
       var strong = parseInt(s.fontWeight, 10) >= 600 || parseFloat(s.fontSize) >= 15;
-      e.style.setProperty('color', strong ? '#111827' : '#475569', 'important');
+      paint(e, 'color', strong ? '#111827' : '#475569');
     }
   }
 
@@ -255,15 +287,15 @@
           if (l < darkest) darkest = l;
         }
         if (darkest > 118) continue;
-        e.style.setProperty('background', '#ffffff', 'important');
-        e.style.setProperty('background-image', 'none', 'important');
-        e.style.setProperty('color', '#111827', 'important');
+        paint(e, 'background', '#ffffff');
+        paint(e, 'background-image', 'none');
+        paint(e, 'color', '#111827');
         var kids = e.querySelectorAll('*');
         for (var k = 0; k < kids.length; k++) {
           var kd = kids[k];
           if (kd.closest(DARK_SKIP)) continue;
           var ks = getComputedStyle(kd);
-          if (lumOf(ks.color) > 185 || lumOf(ks.color) < 70) kd.style.setProperty('color', '#334155', 'important');
+          if (lumOf(ks.color) > 185 || lumOf(ks.color) < 70) paint(kd, 'color', '#334155');
         }
       }
     }
@@ -279,19 +311,19 @@
       var txt = (e.innerText || '').trim();
       var hasField = e.querySelector('input,select,textarea');
       if (txt.length < 2 && !hasField) continue;
-      e.style.setProperty('background', '#ffffff', 'important');
-      e.style.setProperty('background-image', 'none', 'important');
-      e.style.setProperty('color', '#111827', 'important');
-      e.style.setProperty('border-color', '#e8eaf0', 'important');
-      e.style.setProperty('box-shadow', 'none', 'important');
+      paint(e, 'background', '#ffffff');
+      paint(e, 'background-image', 'none');
+      paint(e, 'color', '#111827');
+      paint(e, 'border-color', '#e8eaf0');
+      paint(e, 'box-shadow', 'none');
       var kids = e.querySelectorAll('*');
       for (var k = 0; k < kids.length; k++) {
         var kd = kids[k];
         if (kd.closest(DARK_SKIP)) continue;
         var ks = getComputedStyle(kd);
-        if (lumOf(ks.color) > 185) kd.style.setProperty('color', '#334155', 'important');
+        if (lumOf(ks.color) > 185) paint(kd, 'color', '#334155');
         if (lumOf(ks.backgroundColor) < 118 && !kd.closest('.pill,.badge,.chip,.tag,.btn,.sigma-demo-badge,.m-badge')) {
-          kd.style.setProperty('background', 'transparent', 'important');
+          paint(kd, 'background', 'transparent');
         }
       }
     }
@@ -362,8 +394,15 @@
   function setDrawerTheme(dark) {
     document.documentElement.classList.toggle('dark-theme', dark);
     try { localStorage.setItem('sigma-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    clearPaint();
+    if (dark) darkSweep();
     var group = document.querySelector('.r11-drawer-settings');
     if (group) drawerThemeRows(group);
+    schedule();
+    // the older layers repaint on render and on timers; sweep again after they run
+    setTimeout(function () { if (dark) darkSweep(); else runPainters(); }, 120);
+    setTimeout(function () { if (dark) darkSweep(); else runPainters(); }, 700);
+    setTimeout(function () { if (dark) darkSweep(); }, 1600);
   }
 
   function drawerRow(kind, icon, label) {
@@ -432,10 +471,8 @@
     markIconButtons();
     fillCardMedia();
     stackFloats();
-    liftDarkPanels();
-    fixPaleText();
-    fixCartInk();
-    liftDarkGradients();
+    if (isDark()) darkSweep();
+    runPainters();
     fillProductModal();
     markBadgeMeaning();
     markDrawerSettings();
@@ -449,8 +486,10 @@
       }
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    // the older layers repaint on their own timers; in night mode keep the inline light paint off
+    setInterval(function () { if (isDark()) darkSweep(); }, 500);
     // a few passes for late renders
-    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); liftDarkPanels(); fixPaleText(); fixCartInk(); liftDarkGradients(); fillProductModal(); markBadgeMeaning(); markDrawerSettings(); }, ms); });
+    [80, 350, 900, 1800, 3200].forEach(function (ms) { setTimeout(function () { clean(document); markFilterRows(); markTabStrips(); markSwitches(); markIconButtons(); fillCardMedia(); stackFloats(); if (isDark()) darkSweep(); runPainters(); fillProductModal(); markBadgeMeaning(); markDrawerSettings(); }, ms); });
   }
 
   if (document.readyState === 'loading') {
@@ -459,3 +498,4 @@
     start();
   }
 })();
+

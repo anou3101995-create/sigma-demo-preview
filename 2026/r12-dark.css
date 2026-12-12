@@ -1,0 +1,651 @@
+﻿/*
+ * Sigma Pharma - Round 12 dark theme layer (loaded last)
+ * Night mode must look like the same product, not a washed-out copy:
+ *  - real dark canvas, cards with depth, hairline borders
+ *  - ink text on dark surfaces, muted labels still readable (>= 4.5:1)
+ *  - module accents stay (one accent per role), no gradients, no glow
+ *  - solid status chips: blue = info, green = ok, amber = pending,
+ *    red = cancelled/error, slate = neutral
+ * Only active on :root.dark-theme, so light mode is untouched.
+ */
+
+:root.dark-theme {
+  color-scheme: dark;
+  --r12-bg: #0b1220;
+  --r12-bg-2: #0e1726;
+  --r12-card: #141d2c;
+  --r12-card-2: #182334;
+  --r12-raise: #1d2a3d;
+  --r12-line: #ffffff14;
+  --r12-line-soft: #ffffff0a;
+  --r12-ink: #e9eef7;
+  --r12-ink-2: #c8d4e4;
+  --r12-muted: #9fb0c6;
+  --r12-dim: #7f91a8;
+  --r12-accent: #3b82f6;
+  --r12-blue: #2563eb;
+  --r12-green: #047857;
+  --r12-amber: #b45309;
+  --r12-red: #dc2626;
+  --r12-slate: #475569;
+}
+
+/* ---------- canvas ---------- */
+:root:root.dark-theme body { background: var(--r12-bg) !important; color: var(--r12-ink-2) !important; }
+:root:root.dark-theme body #root,
+:root:root.dark-theme body #root .app-root,
+:root:root.dark-theme body #root .page-wrapper,
+:root:root.dark-theme body #root .main-content,
+:root:root.dark-theme body #root .container,
+:root:root.dark-theme body #root .portal-container {
+  background: var(--r12-bg) !important;
+  color: var(--r12-ink-2) !important;
+}
+:root:root.dark-theme body #root h1,
+:root:root.dark-theme body #root h2,
+:root:root.dark-theme body #root h3,
+:root:root.dark-theme body #root h4,
+:root:root.dark-theme body #root h5 { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root p,
+:root:root.dark-theme body #root span,
+:root:root.dark-theme body #root label,
+:root:root.dark-theme body #root li,
+:root:root.dark-theme body #root td { color: inherit; }
+:root.dark-theme ::selection { background: #3b82f64d; color: #fff; }
+
+/* ---------- top bar + preview bar ---------- */
+:root:root.dark-theme body #root .top-nav {
+  background: #101a29 !important;
+  border-bottom: 1px solid var(--r12-line) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+:root:root.dark-theme body #root .sigma-demo-bar {
+  background: #101a29 !important;
+  border-bottom: 1px solid var(--r12-line) !important;
+}
+:root:root.dark-theme body #root .sigma-demo-note { color: var(--r12-muted) !important; }
+:root:root.dark-theme body #root .sigma-demo-badge {
+  background: var(--r12-blue) !important; color: #fff !important;
+  border: 0 !important; border-radius: 8px !important;
+}
+:root:root.dark-theme body #root .nav-title,
+:root:root.dark-theme body #root .nav-title span { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .sys-status {
+  background: transparent !important; border: 0 !important; color: var(--r12-ink-2) !important;
+}
+:root:root.dark-theme body #root .desktop-user-info,
+:root:root.dark-theme body #root .mobile-user-info {
+  background: var(--r12-card-2) !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .desktop-user-info *,
+:root:root.dark-theme body #root .mobile-user-info * { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .mobile-menu-btn {
+  background: var(--r12-card-2) !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .mobile-menu-btn:hover { background: var(--r12-raise) !important; }
+
+/* ---------- surfaces ---------- */
+:root:root.dark-theme body #root .card,
+:root:root.dark-theme body #root .card.super,
+:root:root.dark-theme body #root .card.admin,
+:root:root.dark-theme body #root .card.cust,
+:root:root.dark-theme body #root .panel,
+:root:root.dark-theme body #root .showcase-card,
+:root:root.dark-theme body #root .stat-card,
+:root:root.dark-theme body #root .kpi-card,
+:root:root.dark-theme body #root .sales-order-card,
+:root:root.dark-theme body #root .order-queue-card,
+:root:root.dark-theme body #root .inventory-stock-in-card,
+:root:root.dark-theme body #root .pos-invoice-card,
+:root:root.dark-theme body #root .portal-header,
+:root:root.dark-theme body #root .marketplace-card {
+  background: var(--r12-card) !important;
+  border: 1px solid var(--r12-line) !important;
+  box-shadow: none !important;
+  color: var(--r12-ink-2) !important;
+}
+:root:root.dark-theme body #root .card-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+}
+:root:root.dark-theme body #root .card-head * { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .card-body { background: transparent !important; }
+
+/* KPI tiles: flat tile, 3px module accent on the left, ink number */
+:root:root.dark-theme body #root .stat-box {
+  background: var(--r12-card-2) !important;
+  border: 1px solid var(--r12-line) !important;
+  box-shadow: none !important;
+}
+:root:root.dark-theme body #root .stat-box .stat-lbl,
+:root:root.dark-theme body #root .stat-box .stat-label,
+:root:root.dark-theme body #root .stat-box small { color: var(--r12-muted) !important; }
+:root:root.dark-theme body #root .stat-box .stat-val,
+:root:root.dark-theme body #root .stat-box .stat-value,
+:root:root.dark-theme body #root .stat-box strong,
+:root:root.dark-theme body #root .stat-box b { color: var(--r12-ink) !important; }
+
+/* ---------- form fields ---------- */
+:root:root.dark-theme body #root .input-wrap,
+:root:root.dark-theme body #root .search-pill-wrapper {
+  background: #0f1826 !important;
+  border: 1px solid var(--r12-line) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .input-field,
+:root:root.dark-theme body #root input[type="text"],
+:root:root.dark-theme body #root input[type="search"],
+:root:root.dark-theme body #root input[type="number"],
+:root:root.dark-theme body #root input[type="date"],
+:root:root.dark-theme body #root input[type="email"],
+:root:root.dark-theme body #root input[type="password"],
+:root:root.dark-theme body #root select,
+:root:root.dark-theme body #root textarea {
+  background: #0f1826 !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root input::placeholder,
+:root:root.dark-theme body #root textarea::placeholder { color: var(--r12-dim) !important; }
+:root:root.dark-theme body #root .input-field:focus,
+:root:root.dark-theme body #root input:focus,
+:root:root.dark-theme body #root select:focus,
+:root:root.dark-theme body #root textarea:focus {
+  border-color: #3b82f699 !important;
+  box-shadow: 0 0 0 3px #3b82f62e !important;
+  outline: none !important;
+}
+:root:root.dark-theme body #root select option { background: #0f1826; color: var(--r12-ink); }
+
+/* ---------- tables ---------- */
+:root:root.dark-theme body #root table,
+:root:root.dark-theme body #root .data-table { background: transparent !important; color: var(--r12-ink-2) !important; }
+:root:root.dark-theme body #root thead th {
+  background: var(--r12-bg-2) !important;
+  color: var(--r12-muted) !important;
+  border-bottom: 1px solid var(--r12-line) !important;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+:root:root.dark-theme body #root tbody td {
+  background: transparent !important;
+  color: var(--r12-ink-2) !important;
+  border-bottom: 1px solid var(--r12-line-soft) !important;
+}
+:root:root.dark-theme body #root tbody tr { background: transparent !important; }
+:root:root.dark-theme body #root tbody tr:hover { background: #ffffff08 !important; }
+
+/* ---------- buttons ---------- */
+:root:root.dark-theme body #root .btn {
+  background: var(--r12-card-2) !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+  box-shadow: none !important;
+}
+:root:root.dark-theme body #root .btn:hover { background: var(--r12-raise) !important; }
+:root:root.dark-theme body #root .btn-ghost,
+:root:root.dark-theme body #root .btn-outline,
+:root:root.dark-theme body #root .btn-link {
+  background: transparent !important;
+  border-color: var(--r12-line) !important;
+  color: var(--r12-ink-2) !important;
+}
+:root:root.dark-theme body #root .btn-ghost:hover,
+:root:root.dark-theme body #root .btn-outline:hover { background: #ffffff0f !important; color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .btn-primary,
+:root:root.dark-theme body #root .btn-super,
+:root:root.dark-theme body #root .btn-admin,
+:root:root.dark-theme body #root .btn-sales,
+:root:root.dark-theme body #root .btn-customer,
+:root:root.dark-theme body #root .btn-block.btn-super {
+  background: var(--r12-blue) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .btn-primary:hover,
+:root:root.dark-theme body #root .btn-super:hover,
+:root:root.dark-theme body #root .btn-admin:hover { background: #1d4ed8 !important; }
+:root:root.dark-theme body #root .btn-danger {
+  background: var(--r12-red) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .btn:disabled { opacity: .5 !important; }
+
+/* ---------- status chips: solid fill, white bold text, 8px radius ---------- */
+:root:root.dark-theme body #root .pill,
+:root:root.dark-theme body #root .pil,
+:root:root.dark-theme body #root .badge,
+:root:root.dark-theme body #root .status-pill {
+  background: var(--r12-slate) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+}
+:root:root.dark-theme body #root .pill *,
+:root:root.dark-theme body #root .badge * { color: #fff !important; }
+:root:root.dark-theme body #root .pill-blue,
+:root:root.dark-theme body #root .pill-info,
+:root:root.dark-theme body #root .pill[data-r11-mean="info"] { background: var(--r12-blue) !important; }
+:root:root.dark-theme body #root .pill-green,
+:root:root.dark-theme body #root .pill-success,
+:root:root.dark-theme body #root .pill[data-r11-mean="ok"] { background: var(--r12-green) !important; }
+:root:root.dark-theme body #root .pill-orange,
+:root:root.dark-theme body #root .pill-amber,
+:root:root.dark-theme body #root .pill-warn,
+:root:root.dark-theme body #root .pill[data-r11-mean="wait"] { background: var(--r12-amber) !important; }
+:root:root.dark-theme body #root .pill-red,
+:root:root.dark-theme body #root .pill-danger,
+:root:root.dark-theme body #root .pill[data-r11-mean="bad"] { background: var(--r12-red) !important; }
+:root:root.dark-theme body #root .pill-slate,
+:root:root.dark-theme body #root .pill-ghost,
+:root:root.dark-theme body #root .pill[data-r11-mean="off"] { background: var(--r12-slate) !important; }
+:root:root.dark-theme body #root .pill-violet { background: var(--r12-slate) !important; }
+
+/* ---------- drawer ---------- */
+:root:root.dark-theme body #root .mobile-drawer,
+:root:root.dark-theme body #root .mobile-drawer {
+  background: var(--r12-card) !important;
+  border-right: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink-2) !important;
+}
+:root:root.dark-theme body #root .mobile-drawer *,
+:root:root.dark-theme body #root .mobile-drawer * { color: var(--r12-ink-2); }
+:root:root.dark-theme body #root .mobile-drawer h1,
+:root:root.dark-theme body #root .mobile-drawer h2,
+:root:root.dark-theme body #root .mobile-drawer h3,
+:root:root.dark-theme body #root .mobile-drawer strong { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .drawer-item {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--r12-ink-2) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .drawer-item:hover { background: #ffffff0a !important; }
+:root:root.dark-theme body #root .drawer-item.active {
+  background: var(--r12-card-2) !important;
+  color: var(--r12-ink) !important;
+  box-shadow: inset 2px 0 0 var(--r11-accent, var(--r8-accent, var(--r12-accent))) !important;
+}
+:root:root.dark-theme body #root .drawer-item.active * { color: var(--r12-ink) !important; }
+
+/* ---------- modal + toast ---------- */
+:root:root.dark-theme body #root .modal-overlay,
+:root:root.dark-theme body #root .marketplace-cart-overlay { background: #03070ecc !important; }
+:root:root.dark-theme body #root .modal-container,
+:root:root.dark-theme body #root .modal-card,
+:root:root.dark-theme body #root .marketplace-product-modal-card,
+:root:root.dark-theme body #root .marketplace-cart-drawer,
+:root:root.dark-theme body #root .barcode-scanner-card {
+  background: var(--r12-card) !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink-2) !important;
+  box-shadow: 0 24px 60px #00000066 !important;
+}
+:root:root.dark-theme body #root .modal-header,
+:root:root.dark-theme body #root .modal-footer {
+  background: transparent !important;
+  border-color: var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+}
+:root:root.dark-theme body #root .modal-header * { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .modal-close-btn {
+  background: #ffffff0f !important; color: var(--r12-ink) !important;
+  border: 1px solid var(--r12-line) !important; border-radius: 8px !important;
+}
+:root:root.dark-theme body #root .modal-container input,
+:root:root.dark-theme body #root .modal-container select,
+:root:root.dark-theme body #root .modal-container textarea {
+  background: #0f1826 !important; color: var(--r12-ink) !important;
+  border: 1px solid var(--r12-line) !important;
+}
+:root:root.dark-theme body #root .toast {
+  background: var(--r12-raise) !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+  box-shadow: 0 12px 32px #00000066 !important;
+}
+
+/* ---------- marketplace ---------- */
+:root:root.dark-theme body #root .marketplace-page { background: var(--r12-bg) !important; }
+:root:root.dark-theme body #root .marketplace-search-bar .input-wrap,
+:root:root.dark-theme body #root .search-pill-wrapper { background: #0f1826 !important; }
+:root:root.dark-theme body #root .marketplace-card .m-card-image,
+:root:root.dark-theme body #root .m-card-image { background: #0f1826 !important; border-bottom: 1px solid var(--r12-line) !important; }
+:root:root.dark-theme body #root .m-card-title,
+:root:root.dark-theme body #root .m-card-price,
+:root:root.dark-theme body #root .m-card-body strong { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .m-card-description,
+:root:root.dark-theme body #root .m-card-seller,
+:root:root.dark-theme body #root .m-card-price-label,
+:root:root.dark-theme body #root .m-card-bulk-price { color: var(--r12-muted) !important; }
+:root:root.dark-theme body #root .category-pill {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+  color: var(--r12-muted) !important; box-shadow: none !important;
+}
+:root:root.dark-theme body #root .category-pill.active {
+  color: var(--r12-ink) !important;
+  box-shadow: inset 0 -2px 0 var(--r11-accent, var(--r8-accent, var(--r12-accent))) !important;
+}
+
+/* ---------- charts ---------- */
+:root:root.dark-theme body #root svg text { fill: var(--r12-muted) !important; }
+:root:root.dark-theme body #root svg line,
+:root:root.dark-theme body #root svg path[stroke="#e5e7eb"],
+:root:root.dark-theme body #root svg path[stroke="#e8eaf0"] { stroke: #ffffff14 !important; }
+
+/* ---------- scrollbar + focus ---------- */
+:root:root.dark-theme body ::-webkit-scrollbar { width: 10px; height: 10px; }
+:root:root.dark-theme body ::-webkit-scrollbar-track { background: #0b1220; }
+:root:root.dark-theme body ::-webkit-scrollbar-thumb { background: #2a3a52; border-radius: 8px; }
+:root:root.dark-theme body ::-webkit-scrollbar-thumb:hover { background: #35496a; }
+:root:root.dark-theme body :focus-visible { outline: 2px solid #3b82f6cc; outline-offset: 2px; }
+
+/* ---------- preview banner (it sits outside #root) ---------- */
+:root:root.dark-theme #sigma-demo-banner {
+  background: #101a29 !important;
+  color: var(--r12-ink-2) !important;
+  border-bottom: 1px solid var(--r12-line) !important;
+}
+:root:root.dark-theme #sigma-demo-banner strong { color: #6ee7b7 !important; }
+:root:root.dark-theme #sigma-demo-banner .guide,
+:root:root.dark-theme #sigma-demo-banner .sigma-demo-note { color: var(--r12-muted) !important; }
+:root:root.dark-theme #sigma-demo-banner button {
+  background: transparent !important; border: 1px solid transparent !important;
+  color: var(--r12-muted) !important; border-radius: 8px !important; font-weight: 600 !important;
+}
+:root:root.dark-theme #sigma-demo-banner button:hover { background: #ffffff0f !important; color: var(--r12-ink) !important; }
+:root:root.dark-theme #sigma-demo-banner button[aria-pressed="true"] {
+  background: var(--r12-green) !important; border-color: transparent !important; color: #fff !important;
+}
+:root:root.dark-theme #sigma-demo-banner .reset { background: transparent !important; border-color: transparent !important; color: #fca5a5 !important; }
+:root:root.dark-theme #sigma-demo-banner .reset:hover { background: #dc262626 !important; }
+
+/* ---------- ink that the light layers force to slate ---------- */
+:root:root.dark-theme body #root .card-title,
+:root:root.dark-theme body #root .card-head-left *,
+:root:root.dark-theme body #root .section-label,
+:root:root.dark-theme body #root .role-title h1,
+:root:root.dark-theme body #root .alert-title,
+:root:root.dark-theme body #root .modal-header h3 { color: var(--r12-ink) !important; }
+:root:root.dark-theme body #root .role-title p,
+:root:root.dark-theme body #root .alert-desc,
+:root:root.dark-theme body #root .sigma-demo-note,
+:root:root.dark-theme body #root .m-card-description,
+:root:root.dark-theme body #root .m-card-seller,
+:root:root.dark-theme body #root .m-card-price-label,
+:root:root.dark-theme body #root .m-card-bulk-price { color: var(--r12-muted) !important; }
+:root:root.dark-theme body #root .desktop-user-info button,
+:root:root.dark-theme body #root .desktop-user-info .logout-btn { color: var(--r12-ink-2) !important; background: transparent !important; }
+:root:root.dark-theme body #root .sys-status,
+:root:root.dark-theme body #root .sys-status * { color: var(--r12-ink-2) !important; border-color: var(--r12-line) !important; }
+
+/* ---------- order rows: no grey wash, keep the action readable ---------- */
+:root:root.dark-theme body #root .order-queue-card > div {
+  background: transparent !important;
+  border-color: var(--r12-line-soft) !important;
+}
+:root:root.dark-theme body #root .order-queue-card .btn { color: var(--r12-ink) !important; background: var(--r12-card-2) !important; }
+
+/* ---------- money rows: tint by meaning, not white ---------- */
+:root:root.dark-theme body #root .fin-row {
+  border: 1px solid var(--r12-line) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .fin-row.income { background: #0596691f !important; }
+:root:root.dark-theme body #root .fin-row.expense { background: #dc26261f !important; }
+:root:root.dark-theme body #root .fin-row.profit { background: #2563eb1f !important; }
+
+/* ---------- icon tiles: accent tint, not pastel ---------- */
+:root:root.dark-theme body #root .role-icon-lg,
+:root:root.dark-theme body #root .stat-icon {
+  border: 1px solid var(--r12-line) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .stat-icon { background: #ffffff0f !important; }
+:root:root.dark-theme body #root .stat-box.g .stat-icon { background: #10b98126 !important; color: #34d399 !important; }
+:root:root.dark-theme body #root .stat-box.o .stat-icon { background: #f59e0b26 !important; color: #fbbf24 !important; }
+:root:root.dark-theme body #root .stat-box.b .stat-icon { background: #3b82f626 !important; color: #93c5fd !important; }
+:root:root.dark-theme body #root .stat-box.r .stat-icon { background: #ef444426 !important; color: #fca5a5 !important; }
+:root:root.dark-theme body #root .role-icon-lg { background: #ffffff0f !important; color: var(--r12-ink) !important; }
+
+/* ---------- marketplace: solid badges, no light inline blocks ---------- */
+:root:root.dark-theme body #root .m-card-description { background: transparent !important; }
+:root:root.dark-theme body #root .m-badge,
+:root:root.dark-theme body #root .stock-qty-badge {
+  border: 0 !important; color: #fff !important; border-radius: 8px !important; font-weight: 700 !important;
+  background: var(--r12-slate) !important;
+}
+:root:root.dark-theme body #root .m-badge.type-retail,
+:root:root.dark-theme body #root .stock-qty-badge.in-stock { background: var(--r12-green) !important; }
+:root:root.dark-theme body #root .m-badge.type-wholesale,
+:root:root.dark-theme body #root .stock-qty-badge.low-stock { background: var(--r12-amber) !important; }
+:root:root.dark-theme body #root .stock-qty-badge.out-of-stock { background: var(--r12-red) !important; }
+:root:root.dark-theme body #root .marketplace-floating-action > div[style*="gradient"],
+:root:root.dark-theme body #root .marketplace-floating-action button[style*="gradient"] {
+  background: var(--r12-green) !important; background-image: none !important;
+  color: #fff !important; box-shadow: none !important;
+}
+
+/* ---------- drawer settings rows ---------- */
+:root:root.dark-theme body #root .r11-drawer-settings button {
+  background: transparent !important; border: 0 !important;
+  color: var(--r12-ink-2) !important; border-radius: 8px !important;
+}
+:root:root.dark-theme body #root .r11-drawer-settings button:hover { background: #ffffff0f !important; }
+:root:root.dark-theme body #root .r11-drawer-settings button[aria-pressed="true"] {
+  background: #ffffff0f !important; color: var(--r12-ink) !important;
+}
+:root:root.dark-theme body #root .mobile-drawer > div { background: transparent !important; }
+
+/* ---------- labels and KPI numbers ---------- */
+:root:root.dark-theme body #root label { color: var(--r12-ink-2) !important; }
+:root:root.dark-theme body #root .stat-num,
+:root:root.dark-theme body #root .stat-value,
+:root:root.dark-theme body #root .stat-val { color: var(--r12-ink) !important; }
+
+/* ---------- modal inner blocks that come with an inline light fill ---------- */
+:root:root.dark-theme body #root .modal-container div[style*="248, 250, 252"],
+:root:root.dark-theme body #root .modal-container div[style*="rgba(124, 58, 237, 0.03)"],
+:root:root.dark-theme body #root .marketplace-product-modal-card div[style*="248, 250, 252"] {
+  background: var(--r12-card-2) !important;
+  border-color: var(--r12-line) !important;
+}
+
+/* ---------- modal blocks the light layer forces to #f8fafc ---------- */
+:root:root.dark-theme body #root .modal-container [style*="rgba(255, 255, 255, 0.02)"],
+:root:root.dark-theme body #root .modal-container [style*="rgba(124, 58, 237"],
+:root:root.dark-theme body #root .marketplace-product-bulk-price {
+  background: var(--r12-card-2) !important;
+  border-color: var(--r12-line) !important;
+  color: var(--r12-ink-2) !important;
+}
+
+/* ---------- invoice preview stays a white A4 sheet, with ink text ---------- */
+:root:root.dark-theme body #root .pos-invoice-card {
+  background: #ffffff !important;
+  border: 1px solid #dfe5ee !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px #0b122014 !important;
+}
+:root:root.dark-theme body #root .pos-invoice-card *,
+:root:root.dark-theme body #root .pos-invoice-card .card-title,
+:root:root.dark-theme body #root .pos-invoice-card span,
+:root:root.dark-theme body #root .pos-invoice-card div,
+:root:root.dark-theme body #root .pos-invoice-card td,
+:root:root.dark-theme body #root .pos-invoice-card th,
+:root:root.dark-theme body #root .pos-invoice-card strong,
+:root:root.dark-theme body #root .pos-invoice-card p {
+  color: #0f172a !important;
+  border-color: #e5e9f0 !important;
+}
+:root:root.dark-theme body #root .pos-invoice-card .card-head { background: transparent !important; }
+:root:root.dark-theme body #root .pos-invoice-card .card-title { color: #0f172a !important; }
+:root:root.dark-theme body #root .pos-invoice-card .pill,
+:root:root.dark-theme body #root .pos-invoice-card .pill * { color: #fff !important; }
+
+/* ---------- segmented mode switch: quiet cells, one filled active ---------- */
+:root:root.dark-theme body #root [data-r11-switch="1"] > button.btn {
+  background: transparent !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink-2) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root [data-r11-switch="1"] > button.btn[data-r11-on="1"] {
+  background: var(--r12-card-2) !important;
+  border-color: transparent !important;
+  color: var(--r12-ink) !important;
+}
+
+/* ---------- card head icon tiles: accent tint, accent glyph ---------- */
+:root:root.dark-theme body #root .head-icon {
+  background: #ffffff0f !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink) !important;
+  border-radius: 10px !important;
+}
+:root:root.dark-theme body #root .head-icon i { color: inherit !important; }
+:root:root.dark-theme body #root .head-icon.admin { background: #0284c726 !important; color: #7dd3fc !important; }
+:root:root.dark-theme body #root .head-icon.super { background: #6366f126 !important; color: #a5b4fc !important; }
+:root:root.dark-theme body #root .head-icon.sales { background: #db277726 !important; color: #f9a8d4 !important; }
+:root:root.dark-theme body #root .head-icon.inven { background: #0891b226 !important; color: #67e8f9 !important; }
+:root:root.dark-theme body #root .head-icon.cust { background: #05966926 !important; color: #6ee7b7 !important; }
+
+/* ---------- module tabs: plain text, one accent underline ---------- */
+:root:root.dark-theme body #root .nav-tab,
+:root:root.dark-theme body #root .nav-tabs > button,
+:root:root.dark-theme body #root [data-r11-tabs="1"] > button.btn {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--r12-muted) !important;
+}
+:root:root.dark-theme body #root .nav-tab.active-super,
+:root:root.dark-theme body #root .nav-tab.active-admin,
+:root:root.dark-theme body #root .nav-tab.active-customer,
+:root:root.dark-theme body #root .nav-tab.active,
+:root:root.dark-theme body #root [data-r11-tabs="1"] > button.btn[data-r11-on="1"] {
+  background: transparent !important;
+  color: var(--r12-ink) !important;
+  box-shadow: inset 0 -2px 0 var(--r11-accent, var(--r8-accent, var(--r12-accent))) !important;
+}
+:root:root.dark-theme body #root .filter-pill {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--r12-muted) !important;
+}
+:root:root.dark-theme body #root .filter-pill.active {
+  background: transparent !important;
+  color: var(--r12-ink) !important;
+  box-shadow: inset 0 -2px 0 var(--r11-accent, var(--r8-accent, var(--r12-accent))) !important;
+}
+
+/* ---------- marketplace: one accent, quiet secondary ---------- */
+:root:root.dark-theme body #root .marketplace-page .btn-primary,
+:root:root.dark-theme body #root .marketplace-page .btn-super,
+:root:root.dark-theme body #root .marketplace-page .marketplace-mobile-action.primary {
+  background: var(--r12-green) !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+:root:root.dark-theme body #root .marketplace-page .btn-primary:hover,
+:root:root.dark-theme body #root .marketplace-page .btn-super:hover,
+:root:root.dark-theme body #root .marketplace-page .marketplace-mobile-action.primary:hover { background: #065f46 !important; }
+:root:root.dark-theme body #root .marketplace-mobile-action:not(.primary) {
+  background: transparent !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink-2) !important;
+}
+:root:root.dark-theme body #root .m-card-description {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--r12-muted) !important;
+}
+
+/* ---------- preview banner on a phone: wrap, never clip ---------- */
+@media (max-width: 640px) {
+  :root:root.dark-theme #sigma-demo-banner { max-width: 100% !important; padding: 7px 4px !important; }
+  :root:root.dark-theme #sigma-demo-banner .sigma-demo-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  :root:root.dark-theme #sigma-demo-banner button { font-size: 10px !important; padding: 4px 7px !important; border-radius: 7px !important; }
+}
+
+/* ---------- portal tab strips (plain row above the role header) ---------- */
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm) {
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+  color: var(--r12-ink) !important;
+}
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm):hover {
+  color: #fff !important;
+}
+
+/* ---------- classless text actions (view invoice) ---------- */
+:root:root.dark-theme body #root .order-queue-card button:not([class]):not([style*="background"]) {
+  background: transparent !important;
+  color: #93c5fd !important;
+}
+
+/* ---------- table head row itself, not only its cells ---------- */
+:root:root.dark-theme body #root thead tr,
+:root:root.dark-theme body #root .data-table thead tr {
+  background: var(--r12-card-2) !important;
+}
+
+
+/* ---------- inline accent labels that were tuned for the light canvas ---------- */
+:root:root.dark-theme body #root [style*="accent-violet-text"],
+:root:root.dark-theme body #root [style*="accent-teal-text"],
+:root:root.dark-theme body #root [style*="accent-green-text"] {
+  color: #c4b5fd !important;
+}
+:root:root.dark-theme body #root [style*="accent-teal-text"],
+:root:root.dark-theme body #root [style*="accent-green-text"] { color: #6ee7b7 !important; }
+
+/* ---------- sales: mode cards and the payment switch are painted white by the light layer ---------- */
+:root:root.dark-theme body #root .sales-portal > div:has(> button[style*="linear-gradient"]),
+:root:root.dark-theme body #root .sales-portal > div:has(> button[style*="gradient"]) {
+  background: var(--r12-card) !important;
+  border-color: var(--r12-line) !important;
+}
+:root:root.dark-theme body #root [data-r11-switch="1"] {
+  background: var(--r12-card-2) !important;
+  border-color: var(--r12-line) !important;
+}
+
+/* ---------- stock badges: white ink on the solid fill ---------- */
+:root:root.dark-theme body #root .stock-qty-badge,
+:root:root.dark-theme body #root .stock-qty-badge.in-stock,
+:root:root.dark-theme body #root .stock-qty-badge.low-stock,
+:root:root.dark-theme body #root .stock-qty-badge.out-stock {
+  color: #fff !important;
+  border: 0 !important;
+}
+
+/* the invoice sheet is white paper: its buttons follow the paper, not the night canvas */
+:root:root.dark-theme body #root .pos-invoice-card .btn,
+:root:root.dark-theme body #root .pos-invoice-card button.btn {
+  background: #eef2f7 !important;
+  border: 1px solid #d8dfea !important;
+  color: #0f172a !important;
+}
+:root:root.dark-theme body #root .pos-invoice-card .btn-block { width: 100%; }
