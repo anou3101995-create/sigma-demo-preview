@@ -571,8 +571,32 @@ html body #root [role="tablist"] button i { font-size: 14px !important; }
 html body #root .order-queue-card .btn i { font-size: 12px !important; }
 
 /* ============ round 11: header compaction + tab/KPI corrections ============ */
-@media (min-width: 768px) {
-  html body #root .mobile-menu-btn { display: none !important; }
+/* the drawer trigger stays in the header at every width: it opens the menu with
+   the account settings row and the night/light pair (round 11.5) */
+html body #root .mobile-menu-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+html body #root .mobile-menu-btn:hover { background: #f1f5f9 !important; color: #0f172a !important; }
+html body #root .mobile-menu-btn i { font-size: 17px !important; color: inherit !important; }
+@media (max-width: 760px) {
+  html body #root .mobile-menu-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
 }
 html body #root .nav-right { gap: 10px !important; align-items: center !important; }
 html body #root .nav-right > .btn.hide-mobile {
