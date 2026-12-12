@@ -1382,3 +1382,25 @@ html body #root .r11-drawer-settings > button[aria-pressed="true"]::before {
 }
 /* the header carried the same switch; the drawer is the single home now */
 html body #root .top-nav .nav-right > button[title*="Mode"] { display: none !important; }
+
+/* ============ round 11.6: one identity block, one set of actions ============ */
+/* the violet preview row repeated the profile card; keep the card only */
+html body #root .mobile-drawer > div:has(> i.fa-user-circle) { display: none !important; }
+/* the card's small setting and logout icons repeated the menu row and the footer logout */
+html body #root .mobile-drawer [data-r11-switch="1"] { display: none !important; }
+/* menu rows: neutral ink, module accent on the active one, no violet */
+html body #root .mobile-drawer .drawer-item {
+  border-left: 3px solid transparent !important;
+  border-radius: 8px !important;
+  padding-left: 13px !important;
+  background: transparent !important;
+  color: #475569 !important;
+}
+html body #root .mobile-drawer .drawer-item:hover { background: #f1f5f9 !important; color: #0f172a !important; }
+html body #root .mobile-drawer .drawer-item.active {
+  background: var(--r8-accent-soft) !important;
+  color: var(--r8-accent-strong) !important;
+  border-left-color: var(--r8-accent) !important;
+}
+html body #root .mobile-drawer .drawer-item i { color: inherit !important; }
+html body #root .mobile-drawer .fa-user-circle { color: var(--r8-accent) !important; }
