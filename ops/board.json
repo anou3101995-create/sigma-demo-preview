@@ -1,9 +1,9 @@
 {
   "schema": "sigma-board/1",
-  "updated": "2026-12-12 06:13",
+  "updated": "2026-12-13 09:10",
   "round": {
-    "version": 5,
-    "name": "v1.0.2 live - team verification"
+    "version": 6,
+    "name": "v1.1.5 live - one menu for every role + night-mode gaps closed (round 13)"
   },
   "repo": {
     "name": "anou3101995-create/sigma-demo-preview",
@@ -25,48 +25,54 @@
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
       "credits": 300,
-      "status": "busy",
-      "task": "3-6"
+      "status": "blocked",
+      "task": null,
+      "note": "Windows lock screen (LogonUI) - cannot type or click in the Manus browser"
     },
     {
       "id": "L2",
       "account": "anou lattana",
       "profile": "Work (Profile 1)",
       "credits": 300,
-      "status": "busy",
-      "task": "3-7"
+      "status": "blocked",
+      "task": null,
+      "note": "Windows lock screen (LogonUI) - cannot type or click in the Manus browser"
     },
     {
       "id": "L3",
       "account": "amougmail luha",
       "profile": "Work (Profile 2)",
       "credits": 300,
-      "status": "busy",
-      "task": "3-4"
+      "status": "blocked",
+      "task": null,
+      "note": "Windows lock screen (LogonUI) - cannot type or click in the Manus browser"
     },
     {
       "id": "L4",
       "account": "anou3. lo",
       "profile": "Work (Profile 4)",
       "credits": 300,
-      "status": "busy",
-      "task": "3-2"
+      "status": "blocked",
+      "task": null,
+      "note": "Windows lock screen (LogonUI) - cannot type or click in the Manus browser"
     },
     {
       "id": "L5",
       "account": "anou3 looo",
       "profile": "Work (Profile 5)",
       "credits": 300,
-      "status": "busy",
-      "task": "3-5"
+      "status": "blocked",
+      "task": null,
+      "note": "Windows lock screen (LogonUI) - cannot type or click in the Manus browser"
     },
     {
       "id": "L6",
       "account": "anousith lattanavong",
       "profile": "Default",
       "credits": 300,
-      "status": "busy",
-      "task": "3-9"
+      "status": "blocked",
+      "task": null,
+      "note": "Windows lock screen (LogonUI) - cannot type or click in the Manus browser"
     }
   ],
   "tasks": [
@@ -83,61 +89,61 @@
     {
       "id": "3-2",
       "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "status": "doing",
+      "status": "blocked",
       "lane": "L4",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "round 3 packet never finished; lanes blocked since 2026-12-12",
       "packet": "ops/packets/3-2.md"
     },
     {
       "id": "3-3",
       "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
-      "status": "doing",
+      "status": "blocked",
       "lane": "L2",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "round 3 packet never finished; lanes blocked since 2026-12-12",
       "packet": "ops/packets/3-3.md"
     },
     {
       "id": "3-4",
       "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
-      "status": "doing",
+      "status": "blocked",
       "lane": "L3",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "round 3 packet never finished; lanes blocked since 2026-12-12",
       "packet": "ops/packets/3-4.md"
     },
     {
       "id": "3-5",
       "title": "ກວດ A4 print + contrast",
-      "status": "doing",
+      "status": "blocked",
       "lane": "L5",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "round 3 packet never finished; lanes blocked since 2026-12-12",
       "packet": "ops/packets/3-5.md"
     },
     {
       "id": "3-6",
       "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "status": "doing",
+      "status": "blocked",
       "lane": "L1",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "round 3 packet never finished; lanes blocked since 2026-12-12",
       "packet": "ops/packets/3-6.md"
     },
     {
       "id": "3-7",
       "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
-      "status": "doing",
+      "status": "blocked",
       "lane": "L2",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "round 3 packet never finished; lanes blocked since 2026-12-12",
       "packet": "ops/packets/3-7.md"
     },
     {
@@ -153,11 +159,11 @@
     {
       "id": "3-9",
       "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
-      "status": "doing",
+      "status": "blocked",
       "lane": "L6",
       "branch": null,
       "pr": null,
-      "result": null,
+      "result": "round 3 packet never finished; lanes blocked since 2026-12-12",
       "packet": "ops/packets/3-9.md"
     },
     {
@@ -189,56 +195,42 @@
       "pr": null,
       "result": "PR #26 squash cc511dc, annotated tag v1.0.2, live verified 1440/390: label v1.0.2, gradients 0, indigo 0, overflow 0, invoice 0->32",
       "packet": "ops/packets/5-1.md"
+    },
+    {
+      "id": "13-1",
+      "title": "one menu order + name for every role, last night-mode gaps (queue rows, icons, broken drawer image)",
+      "status": "done",
+      "lane": null,
+      "branch": "r13/menu-dark",
+      "pr": 75,
+      "result": "PR #75 squash ed0d52f, live v1.1.5 checked 5 roles x 1440/390 dark: 0 white surfaces, 0 page errors, drawer image ok; light unchanged. Executed by OpenCode (Hermes down, Manus blocked, subagents at free limit).",
+      "packet": null
     }
   ],
   "next": [
     {
-      "id": "3-2",
-      "title": "ປ້າຍປຸ່ມລາວສັ້ນໆ ສຳລັບ 360px + ຂະໜາດກົດ 44px",
-      "lane": "L4",
-      "packet": "ops/packets/3-2.md"
-    },
-    {
-      "id": "3-3",
-      "title": "ລະບົບກາດ v2: ຫົວກາດ + ຫົວຕາຕະລາງ ເປັນເທົາໝົດ",
-      "lane": "L2",
-      "packet": "ops/packets/3-3.md"
-    },
-    {
-      "id": "3-4",
-      "title": "ກວດ mobile 360/390 ຫາຈຸດເສຍໃໝ່",
-      "lane": "L3",
-      "packet": "ops/packets/3-4.md"
-    },
-    {
-      "id": "3-5",
-      "title": "ກວດ A4 print + contrast",
-      "lane": "L5",
-      "packet": "ops/packets/3-5.md"
-    },
-    {
-      "id": "3-6",
-      "title": "ກວດຂໍ້ຄວາມລາວ (ຄຳປົນ, ຄຳຊ້ຳ, ຄຳຜິດ)",
-      "lane": "L1",
-      "packet": "ops/packets/3-6.md"
-    },
-    {
-      "id": "3-7",
-      "title": "ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons)",
-      "lane": "L2",
-      "packet": "ops/packets/3-7.md"
-    },
-    {
-      "id": "3-9",
-      "title": "ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ)",
-      "lane": "L6",
-      "packet": "ops/packets/3-9.md"
-    },
-    {
-      "id": "3-10",
-      "title": "ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ",
+      "id": "13-2",
+      "title": "card-head status pill truncates in both themes",
       "lane": null,
-      "packet": "ops/packets/3-10.md"
+      "packet": null
+    },
+    {
+      "id": "13-3",
+      "title": "light-mode helper text contrast (.sigma-demo-note 2.6, amber chips 2.8)",
+      "lane": null,
+      "packet": null
+    },
+    {
+      "id": "13-4",
+      "title": "app nav shows two tabs 'Overview Super Admin / Overview Admin' - decide naming",
+      "lane": null,
+      "packet": null
+    },
+    {
+      "id": "13-5",
+      "title": "unblock lanes: get the Windows session unlocked, then re-read credits",
+      "lane": null,
+      "packet": null
     }
   ]
 }

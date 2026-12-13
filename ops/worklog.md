@@ -179,3 +179,12 @@
 - Checks: 5 roles x 1440/390 in night mode = 0 light surfaces, 0 text under 4.5 contrast, 0 page errors, 0 horizontal overflow; dark -> light -> dark round trip clean; light mode output unchanged. Live after merge: version 1.1.4, layers dark r34 / ui r18, same 0/0/0/0 at 1440 and 390.
 - Team data: Manus lanes unusable (Windows lock screen blocks typing in all 6 accounts), subagents hit "Free usage limit", Hermes down. Round executed by OpenCode; desk line written by OpenCode.
 - Next-round findings: card-head status pill truncates ("2 ລໍຖ້າສິ...") in both themes; light mode still has low-contrast helper text (.sigma-demo-note 2.6, some amber chips 2.8).
+
+## 2026-12-13 round 13 - one menu for every role, last night-mode gaps (PR #75)
+- Owner: check that every account can work now, and have the whole team line up / name the menus the same way and fix the dark-mode colours (unreadable text, icons that clash).
+- Menus: the drawer put the marketplace first and wrote the role name inside the home row ("Overview Super Admin"). Now: home row first with the short name (Lao: Overview), marketplace next, then the role's own pages - same order and same label in every role and in both themes. Rows are found by their FontAwesome icon, not by Lao text, so nothing depends on encoding. App nav logo/pill unchanged.
+- Dark gaps: bare .list-item rows (delivery queue in Super Admin + Admin) were still white paper -> card surface + hairline + ink text. Tab strip and drawer icons now inherit the label colour, the open page keeps the single accent; drawer rows read at ink level, settings rows muted; day-palette accent labels get their night values; placeholders one step brighter.
+- Asset: drawer "Sigma Pharma App" card pointed at /icons/... which 404s under the demo path -> broken image; now uses the demo base path.
+- Checks (local then live v1.1.5): 5 roles x 1440/390 in night mode = 0 white surfaces, 0 page errors, drawer image loads, active row is the only accent; light mode unchanged (all new CSS is scoped to :root.dark-theme). Delivery queue re-measured: row rgb(24,35,52), text rgb(200,212,228).
+- Team data: Manus 6 accounts still blocked by the Windows lock screen, subagents at free limit, Hermes down (spawn UNKNOWN). Round executed by OpenCode; desk line written by OpenCode.
+- Still open for next round: card-head status pill truncates in both themes; light-mode helper text (.sigma-demo-note 2.6, some amber chips 2.8); app nav still shows "Overview Super Admin / Overview Admin" as two tabs.
