@@ -1,1 +1,1 @@
-﻿{"version":"1.1.6","built":"2026-12-13","notes":"Overview tab uses the same short name as the menu, status pills never cut their label, violet chips removed."}
+﻿{"version":"1.1.7","built":"2026-12-13","notes":"Page tabs share one size, weight and baseline; the open tab is ink text with a 2px module underline. Night mode captions and small muted text are readable again."}
