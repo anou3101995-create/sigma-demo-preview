@@ -1,0 +1,159 @@
+/* r14: one tab strip that lines up, and captions that stay readable in night
+   mode. Loaded after r13.css; light theme keeps its palette, only the tab
+   label weight/colour and the small muted text are touched. */
+
+:root:root body #root {
+  --r14-ink: #0f172a;
+  --r14-ink-soft: #55637a;
+  --r14-accent-super: #1d4ed8;
+  --r14-accent-admin: #0f766e;
+  --r14-accent-sales: #b45309;
+  --r14-accent-it: #3f4a5a;
+  --r14-accent-shop: #166534;
+}
+:root:root.dark-theme body #root {
+  --r14-ink: #e9eef7;
+  --r14-ink-soft: #a9b7ca;
+  --r14-accent-super: #60a5fa;
+  --r14-accent-admin: #2dd4bf;
+  --r14-accent-sales: #fbbf24;
+  --r14-accent-it: #cbd5e1;
+  --r14-accent-shop: #4ade80;
+}
+
+/* ---- page tabs: same size, same weight, same baseline ---------------------
+   The active tab used to jump from 500 to 700, so the three labels looked
+   like three different fonts. One weight now; the open page is told apart by
+   its ink colour and the 2px accent underline only. */
+html body #root .page-wrapper > div > button.btn,
+html body #root [role="tablist"] > button.btn {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  letter-spacing: 0 !important;
+  font-family: "Phetsarath OT", "Noto Sans Lao", sans-serif !important;
+  padding: 11px 0 12px !important;
+  min-height: 44px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--r14-ink-soft) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  text-transform: none !important;
+}
+html body #root .page-wrapper > div > button.btn i,
+html body #root [role="tablist"] > button.btn i {
+  font-size: 13px !important;
+  width: 15px !important;
+  text-align: center !important;
+}
+html body #root .page-wrapper > div > button.btn:hover,
+html body #root [role="tablist"] > button.btn:hover {
+  color: var(--r14-ink) !important;
+  background: transparent !important;
+}
+html body #root .page-wrapper > div > button.btn[aria-selected="true"],
+html body #root .page-wrapper > div > button.btn.active,
+html body #root [role="tablist"] > button.btn[aria-selected="true"] {
+  color: var(--r14-ink) !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  border-bottom-color: var(--r14-accent-super) !important;
+}
+html body #root .page-wrapper > div > button.btn.btn-admin[aria-selected="true"],
+html body #root .page-wrapper > div > button.btn.btn-sales[aria-selected="true"],
+html body #root .page-wrapper > div > button.btn.btn-shop[aria-selected="true"],
+html body #root .page-wrapper > div > button.btn.btn-it[aria-selected="true"] {
+  border-bottom-color: var(--r14-accent-admin) !important;
+}
+html body #root .page-wrapper > div > button.btn[aria-selected="true"] i,
+html body #root .page-wrapper > div > button.btn.active i {
+  color: currentColor !important;
+}
+
+/* night mode: the r12 layer painted every page tab with the ink colour, so the
+   closed pages looked as loud as the open one. Same specificity, later file. */
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm) {
+  color: var(--r14-ink-soft) !important;
+  border-bottom-color: transparent !important;
+}
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm):hover {
+  color: var(--r14-ink) !important;
+}
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm)[aria-selected="true"],
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm).active,
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm)[data-r11-on="1"] {
+  color: var(--r14-ink) !important;
+  border-bottom-color: var(--r14-accent-super) !important;
+}
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm).btn-admin[aria-selected="true"],
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm).btn-admin.active,
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm).btn-shop[aria-selected="true"],
+:root:root.dark-theme body #root .page-wrapper > div > button.btn:not(.btn-block):not(.btn-sm).btn-it[aria-selected="true"] {
+  border-bottom-color: var(--r14-accent-admin) !important;
+}
+
+/* keep the strip on one line and evenly spaced; it scrolls instead of wrapping
+   into a second row of stray labels on a narrow phone */
+html body #root .page-wrapper > div.super-admin-dashboard-tabs,
+html body #root .page-wrapper > div:has(> button[role="tab"]),
+html body #root .page-wrapper > div:has(> button[aria-selected]) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 22px !important;
+  margin-bottom: 18px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+html body #root .page-wrapper > div:has(> button[role="tab"])::-webkit-scrollbar,
+html body #root .page-wrapper > div:has(> button[aria-selected])::-webkit-scrollbar {
+  height: 0 !important;
+}
+:root:root.dark-theme body #root .page-wrapper > div:has(> button[role="tab"]),
+:root:root.dark-theme body #root .page-wrapper > div:has(> button[aria-selected]) {
+  border-bottom-color: #26324a !important;
+}
+
+/* ---- captions under a page title: readable in both themes ----------------- */
+html body #root .role-header .role-title p,
+html body #root .role-header p {
+  color: var(--r14-ink-soft) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+:root:root.dark-theme body #root .role-header .role-title p,
+:root:root.dark-theme body #root .role-header p {
+  color: var(--r14-ink-soft) !important;
+}
+
+/* ---- small muted text inside cards was slate-on-slate in night mode ------ */
+:root:root.dark-theme body #root .card small,
+:root:root.dark-theme body #root .card .muted,
+:root:root.dark-theme body #root .card .section-label,
+:root:root.dark-theme body #root .stat-box .stat-lbl + span,
+:root:root.dark-theme body #root .stat-box > div > span:not(.stat-num):not(.stat-icon):not(.stat-lbl) {
+  color: #a9b7ca !important;
+}
+
+/* ---- KPI numbers: one size, tabular figures, no stretched tracking -------- */
+html body #root .stat-box .stat-num {
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.15 !important;
+}
+html body #root .stat-box .stat-num span {
+  margin-left: 4px !important;
+  font-size: 0.6em !important;
+  font-weight: 700 !important;
+  vertical-align: 0.15em !important;
+}
