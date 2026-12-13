@@ -5,7 +5,7 @@
    FontAwesome icon, which is ASCII and stable, so no Lao string matching. */
 (function () {
   var BASEPATH = '/sigma-demo-preview/2026';
-  var HOME_LABEL = ' \u0e9e\u0e32\u0e9a\u0e25\u0e27\u0e21'; /* ພາບລວມ */
+  var HOME_LABEL = ' \u0e9e\u0eb2\u0e9a\u0ea5\u0ea7\u0ea1'; /* ພາບລວມ */
   var HOME_ICONS = ['fa-crown', 'fa-gauge-high', 'fa-gauge', 'fa-chart-pie', 'fa-house'];
 
   function fixAssetPaths(root) {
@@ -39,6 +39,40 @@
     el.appendChild(document.createTextNode(HOME_LABEL));
   }
 
+  /* The first page tab of a role is its own overview. It repeated the role name
+     ("Overview Super Admin"); the drawer already calls that page "Overview", so
+     the tab uses the same short name. Other tabs keep their role suffix. */
+  var HOME_CPS = [0x0e9e, 0x0eb2, 0x0e9a, 0x0ea5, 0x0ea7, 0x0ea1];
+
+  function startsWithHome(str) {
+    if (str.length < HOME_CPS.length) return false;
+    for (var i = 0; i < HOME_CPS.length; i++) {
+      if (str.charCodeAt(i) !== HOME_CPS[i]) return false;
+    }
+    return true;
+  }
+
+  function tidyTabs() {
+    var strips = document.querySelectorAll('.page-wrapper > div');
+    for (var s = 0; s < strips.length; s++) {
+      var tabs = strips[s].children;
+      var first = null;
+      for (var t = 0; t < tabs.length; t++) {
+        if (tabs[t].tagName === 'BUTTON' && tabs[t].className.indexOf('btn') >= 0) { first = tabs[t]; break; }
+      }
+      if (!first) continue;
+      var textNode = null;
+      for (var i = 0; i < first.childNodes.length; i++) {
+        var n = first.childNodes[i];
+        if (n.nodeType === 3 && n.nodeValue.trim().length > 3) { textNode = n; break; }
+      }
+      if (!textNode) continue;
+      var label = textNode.nodeValue.trim();
+      if (!startsWithHome(label) || label.length <= HOME_CPS.length) continue;
+      textNode.nodeValue = ' ' + String.fromCharCode.apply(null, HOME_CPS);
+    }
+  }
+
   function tidyDrawer() {
     var drawers = document.querySelectorAll('.mobile-drawer');
     for (var d = 0; d < drawers.length; d++) {
@@ -67,6 +101,7 @@
   function tick() {
     try { fixAssetPaths(); } catch (e) {}
     try { tidyDrawer(); } catch (e) {}
+    try { tidyTabs(); } catch (e) {}
   }
 
   function start() {
