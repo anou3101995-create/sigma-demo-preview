@@ -1,0 +1,67 @@
+/* r13: finishing pass on the menu and on the surfaces the dark layer still
+   missed. Loaded after r12-dark.css; only dark rules here, light is untouched. */
+
+/* ---- delivery queue: the list rows were still painted white ---- */
+:root:root.dark-theme body #root .list-item {
+  background: var(--r12-card-2) !important;
+  border: 1px solid var(--r12-line) !important;
+  color: var(--r12-ink-2) !important;
+  box-shadow: none !important;
+}
+:root:root.dark-theme body #root .list-item > div,
+:root:root.dark-theme body #root .list-item > div > div {
+  border-color: transparent !important;
+}
+:root:root.dark-theme body #root .list-item .list-item-title,
+:root:root.dark-theme body #root .list-item strong {
+  color: var(--r12-ink) !important;
+}
+:root:root.dark-theme body #root .list-item small,
+:root:root.dark-theme body #root .list-item .muted {
+  color: var(--r12-muted) !important;
+}
+
+/* ---- small accent labels written for the day palette ---- */
+:root:root.dark-theme body #root [style*="accent-green-text"] { color: #6ee7b7 !important; }
+:root:root.dark-theme body #root [style*="accent-blue-text"] { color: #93c5fd !important; }
+:root:root.dark-theme body #root [style*="accent-orange-text"] { color: #fcd34d !important; }
+:root:root.dark-theme body #root [style*="accent-pink-text"] { color: #f9a8d4 !important; }
+:root:root.dark-theme body #root [style*="accent-red-text"] { color: #fca5a5 !important; }
+:root:root.dark-theme body #root [style*="accent-violet-text"] { color: #c4b5fd !important; }
+
+/* ---- form hints need one more step of light on a dark field ---- */
+:root:root.dark-theme body #root input::placeholder,
+:root:root.dark-theme body #root textarea::placeholder { color: #8ea1b8 !important; }
+
+/* ---- page tabs and menu rows: icons follow the label, not their own hue ---- */
+:root:root.dark-theme body #root [role="tablist"] button i,
+:root:root.dark-theme body #root .page-wrapper > div > button.btn i,
+:root:root.dark-theme body #root .mobile-drawer .drawer-item i,
+:root:root.dark-theme body #root .mobile-drawer .r11-drawer-settings button i {
+  color: inherit !important;
+}
+
+/* the one open page keeps the accent: icon and label agree */
+:root:root.dark-theme body #root [role="tablist"] button[aria-selected="true"] i,
+:root:root.dark-theme body #root .page-wrapper > div > button.btn[aria-selected="true"] i,
+:root:root.dark-theme body #root .page-wrapper > div > button.btn.active i {
+  color: var(--r12-accent) !important;
+}
+
+/* ---- drawer rows: ink level labels, accent only on the open row ---- */
+:root:root.dark-theme body #root .mobile-drawer .drawer-item {
+  color: var(--r12-ink-2) !important;
+}
+:root:root.dark-theme body #root .mobile-drawer .drawer-item.active {
+  color: var(--r12-accent) !important;
+  background: #ffffff0d !important;
+}
+:root:root.dark-theme body #root .mobile-drawer .r11-drawer-settings button {
+  color: var(--r12-muted) !important;
+}
+
+/* ---- app install card in the drawer ---- */
+:root:root.dark-theme body #root .mobile-drawer img {
+  background: #ffffff10 !important;
+  border-radius: 8px !important;
+}
