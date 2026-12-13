@@ -1,0 +1,333 @@
+/*
+ * Sigma Pharma — Round 11 Customer / Marketplace layer
+ * Owner: anou3 looo
+ * CSS-only contribution. Loaded after r11-refresh.css by the release integrator.
+ * Scope: customer marketplace, product cards, cart and checkout surfaces.
+ */
+
+/* ---------- marketplace shell ---------- */
+.marketplace-page {
+  max-width: 1120px !important;
+  margin: 18px auto 28px !important;
+  padding: 20px 22px 28px !important;
+}
+
+.marketplace-page .role-header {
+  margin-bottom: 18px !important;
+  padding: 14px 16px !important;
+  border-color: var(--r11-line) !important;
+}
+
+.marketplace-page .role-title h2 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem) !important;
+}
+
+.marketplace-page .role-title p {
+  margin-top: 3px !important;
+  font-size: .78rem !important;
+}
+
+/* Search and follow fields remain quiet white controls, not competing cards. */
+.marketplace-page .marketplace-search,
+.marketplace-page .marketplace-follow-search,
+.marketplace-page .search-bar,
+.marketplace-page .marketplace-toolbar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.marketplace-page input {
+  min-height: 42px !important;
+  padding: 9px 12px !important;
+}
+
+/* ---------- plain text filters ---------- */
+.marketplace-page .category-pill,
+.marketplace-page .filter-pill,
+.marketplace-page .marketplace-category-filter,
+.marketplace-page .marketplace-type-filter {
+  background: transparent !important;
+  color: var(--r11-muted) !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 10px !important;
+  font-weight: 600 !important;
+}
+
+.marketplace-page .category-pill:hover,
+.marketplace-page .filter-pill:hover,
+.marketplace-page .marketplace-category-filter:hover,
+.marketplace-page .marketplace-type-filter:hover {
+  color: var(--r11-ink) !important;
+  background: transparent !important;
+  border-bottom-color: #cbd5e1 !important;
+}
+
+.marketplace-page .category-pill.active,
+.marketplace-page .filter-pill.active,
+.marketplace-page .marketplace-category-filter.active,
+.marketplace-page .marketplace-type-filter.active,
+.marketplace-page [aria-selected="true"] {
+  color: var(--r11-ink) !important;
+  background: transparent !important;
+  border-bottom: 2px solid var(--r8-accent) !important;
+}
+
+/* ---------- product grid and cards ---------- */
+.marketplace-page .marketplace-grid,
+.marketplace-page .product-grid,
+.marketplace-page .marketplace-products {
+  gap: 16px !important;
+}
+
+.marketplace-page .marketplace-card,
+.marketplace-page .product-card,
+.marketplace-page .m-card {
+  overflow: hidden !important;
+  border-color: var(--r11-line) !important;
+  border-radius: var(--r11-radius) !important;
+  box-shadow: var(--r11-shadow) !important;
+  transform: none !important;
+  transition: border-color .15s ease, box-shadow .15s ease !important;
+}
+
+.marketplace-page .marketplace-card:hover,
+.marketplace-page .product-card:hover,
+.marketplace-page .m-card:hover {
+  border-color: #d5dbe6 !important;
+  box-shadow: var(--r11-shadow-hover) !important;
+  transform: none !important;
+}
+
+.marketplace-page .marketplace-card .m-card-image,
+.marketplace-page .product-card .product-image,
+.marketplace-page .product-card img,
+.marketplace-page .m-card img {
+  background: var(--r11-inset) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+.marketplace-page .marketplace-card-body,
+.marketplace-page .product-card-body,
+.marketplace-page .m-card-body {
+  padding: 14px !important;
+}
+
+.marketplace-page .marketplace-card h3,
+.marketplace-page .product-card h3,
+.marketplace-page .m-card h3,
+.marketplace-page .marketplace-card .card-title {
+  color: var(--r11-ink) !important;
+  font-size: .96rem !important;
+  line-height: 1.45 !important;
+  font-weight: 700 !important;
+}
+
+.marketplace-page .marketplace-card .seller,
+.marketplace-page .marketplace-card .product-seller,
+.marketplace-page .product-card .seller,
+.marketplace-page .m-card .seller {
+  color: var(--r11-muted) !important;
+  font-size: .75rem !important;
+}
+
+.marketplace-page .stock-qty-badge,
+.marketplace-page .m-badge,
+.marketplace-page .marketplace-product-type-badge {
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.marketplace-page .price,
+.marketplace-page .product-price,
+.marketplace-page .m-card-price {
+  color: var(--r8-accent-strong) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+}
+
+/* Each product keeps a clear purchase action; favorite stays quiet. */
+.marketplace-page .product-card .btn-primary,
+.marketplace-page .product-card .btn-accent,
+.marketplace-page .marketplace-card .btn-primary,
+.marketplace-page .marketplace-card .btn-accent,
+.marketplace-page .m-card .btn-primary,
+.marketplace-page .m-card .btn-accent {
+  background: var(--r8-accent) !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+}
+
+.marketplace-page .product-card .btn-primary:hover,
+.marketplace-page .product-card .btn-accent:hover,
+.marketplace-page .marketplace-card .btn-primary:hover,
+.marketplace-page .marketplace-card .btn-accent:hover,
+.marketplace-page .m-card .btn-primary:hover,
+.marketplace-page .m-card .btn-accent:hover {
+  background: var(--r8-accent-strong) !important;
+}
+
+.marketplace-page .product-card .btn-ghost,
+.marketplace-page .product-card .btn-outline,
+.marketplace-page .marketplace-card .btn-ghost,
+.marketplace-page .marketplace-card .btn-outline,
+.marketplace-page .m-card .btn-ghost,
+.marketplace-page .m-card .btn-outline {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--r11-muted) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- cart and checkout ---------- */
+.marketplace-cart-overlay,
+.online-checkout-overlay {
+  background: rgba(17, 24, 39, .28) !important;
+}
+
+.marketplace-cart-drawer,
+.online-checkout-card,
+.online-checkout-invoice {
+  background: var(--r11-surface) !important;
+  border: 1px solid var(--r11-line) !important;
+  border-radius: var(--r11-radius) !important;
+  box-shadow: var(--r11-shadow-hover) !important;
+  color: var(--r11-ink) !important;
+}
+
+.marketplace-cart-header,
+.online-checkout-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--r11-line) !important;
+  color: var(--r11-ink) !important;
+}
+
+.marketplace-cart-title,
+.online-checkout-title {
+  color: var(--r11-ink) !important;
+  font-weight: 700 !important;
+}
+
+.marketplace-cart-item-row {
+  background: transparent !important;
+  border-bottom: 1px solid var(--r11-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.marketplace-cart-item-row:last-child { border-bottom: 0 !important; }
+
+.marketplace-cart-item-details > div:first-child,
+.marketplace-cart-item-price,
+.marketplace-cart-invoice strong,
+.online-checkout-invoice strong {
+  color: var(--r11-ink) !important;
+  font-weight: 700 !important;
+}
+
+.marketplace-cart-item-meta,
+.marketplace-cart-item-list-price,
+.marketplace-cart-invoice [style*="color"],
+.online-checkout-invoice [style*="color"] {
+  color: var(--r11-muted) !important;
+}
+
+.marketplace-cart-footer,
+.online-checkout-footer {
+  background: var(--r11-inset) !important;
+  border-top: 1px solid var(--r11-line) !important;
+}
+
+.marketplace-cart-footer .btn-super,
+.online-checkout-footer .btn-super,
+.online-checkout-footer .btn-primary {
+  background: var(--r8-accent) !important;
+  color: #fff !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  min-height: 40px !important;
+}
+
+.marketplace-cart-footer .btn-super:hover,
+.online-checkout-footer .btn-super:hover,
+.online-checkout-footer .btn-primary:hover {
+  background: var(--r8-accent-strong) !important;
+}
+
+.marketplace-cart-quantity button,
+.marketplace-cart-item-remove {
+  color: var(--r11-muted) !important;
+  background: transparent !important;
+  border: 1px solid var(--r11-line) !important;
+  box-shadow: none !important;
+}
+
+.marketplace-cart-quantity input {
+  min-height: 32px !important;
+  text-align: center !important;
+}
+
+/* ---------- mobile 390 ---------- */
+@media (max-width: 760px) {
+  .marketplace-page {
+    width: auto !important;
+    margin: 10px 8px 20px !important;
+    padding: 14px 10px 22px !important;
+  }
+
+  .marketplace-page .role-header {
+    padding: 12px !important;
+  }
+
+  .marketplace-page .marketplace-grid,
+  .marketplace-page .product-grid,
+  .marketplace-page .marketplace-products {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .marketplace-page .category-pill,
+  .marketplace-page .filter-pill {
+    flex: 0 0 auto !important;
+    padding: 7px 8px !important;
+    font-size: .76rem !important;
+  }
+
+  .marketplace-page .marketplace-card,
+  .marketplace-page .product-card,
+  .marketplace-page .m-card {
+    width: 100% !important;
+  }
+
+  .marketplace-cart-drawer,
+  .online-checkout-card,
+  .online-checkout-invoice {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    border-radius: 14px !important;
+  }
+
+  .marketplace-cart-item-row {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+}
+
+@media print {
+  .marketplace-page .marketplace-card,
+  .marketplace-page .product-card,
+  .marketplace-page .m-card {
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+}
