@@ -136,13 +136,28 @@ html body #root .role-header p {
   color: var(--r14-ink-soft) !important;
 }
 
-/* ---- small muted text inside cards was slate-on-slate in night mode ------ */
-:root:root.dark-theme body #root .card small,
-:root:root.dark-theme body #root .card .muted,
-:root:root.dark-theme body #root .card .section-label,
+/* ---- small muted text inside cards was slate-on-slate in night mode -------
+   The sales bill (.pos-invoice-card) stays a white A4 sheet in both themes, so
+   it is excluded here and keeps dark ink on paper. */
+:root:root.dark-theme body #root .card:not(.pos-invoice-card) small,
+:root:root.dark-theme body #root .card:not(.pos-invoice-card) .muted,
+:root:root.dark-theme body #root .card:not(.pos-invoice-card) .section-label,
 :root:root.dark-theme body #root .stat-box .stat-lbl + span,
 :root:root.dark-theme body #root .stat-box > div > span:not(.stat-num):not(.stat-icon):not(.stat-lbl) {
   color: #a9b7ca !important;
+}
+:root:root.dark-theme body #root .pos-invoice-card .section-label,
+:root:root.dark-theme body #root .pos-invoice-card small,
+:root:root.dark-theme body #root .pos-invoice-card .muted,
+:root:root.dark-theme body #root .pos-invoice-card label {
+  color: #475569 !important;
+}
+:root:root.dark-theme body #root .pos-invoice-card strong,
+:root:root.dark-theme body #root .pos-invoice-card h1,
+:root:root.dark-theme body #root .pos-invoice-card h2,
+:root:root.dark-theme body #root .pos-invoice-card h3,
+:root:root.dark-theme body #root .pos-invoice-card td {
+  color: #0f172a !important;
 }
 
 /* ---- KPI numbers: one size, tabular figures, no stretched tracking -------- */

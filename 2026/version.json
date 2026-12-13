@@ -1,1 +1,1 @@
-﻿{"version":"1.1.7","built":"2026-12-13","notes":"Page tabs share one size, weight and baseline; the open tab is ink text with a 2px module underline. Night mode captions and small muted text are readable again."}
+﻿{"version":"1.1.8","built":"2026-12-13","notes":"The sales bill stays a white A4 sheet in night mode: its labels and captions keep dark ink instead of the muted night palette."}
