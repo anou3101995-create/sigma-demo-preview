@@ -188,3 +188,11 @@
 - Checks (local then live v1.1.5): 5 roles x 1440/390 in night mode = 0 white surfaces, 0 page errors, drawer image loads, active row is the only accent; light mode unchanged (all new CSS is scoped to :root.dark-theme). Delivery queue re-measured: row rgb(24,35,52), text rgb(200,212,228).
 - Team data: Manus 6 accounts still blocked by the Windows lock screen, subagents at free limit, Hermes down (spawn UNKNOWN). Round executed by OpenCode; desk line written by OpenCode.
 - Still open for next round: card-head status pill truncates in both themes; light-mode helper text (.sigma-demo-note 2.6, some amber chips 2.8); app nav still shows "Overview Super Admin / Overview Admin" as two tabs.
+## 2026-12-13 round 13b - overview tab name + status pills (PR #76)
+- Follow-up on the two items left in round 13.
+- Name: the role's own overview tab repeated the role ("Overview Super Admin"). It now reads just "Overview", the same word the drawer uses; Super Admin keeps the second tab "Overview Admin" so the two overviews stay distinct. Root cause of the earlier silent string misses: the label vowel is Lao U+0EB2 while the check used Thai U+0E32; matching is on real codepoints now.
+- Pills: head pills could shrink, so a longer status was cut ("2 pending-orders style" labels). Pills no longer shrink and never ellipsize, the head row wraps; measured at 360/390/1440 the label width equals the box width.
+- Violet/purple chips replaced with meaning colours (blue = admin/info, white bold text, 9px radius); the Super Admin icon tile takes the module blue in night mode.
+- Live after merge (v1.1.6): Super Admin and Admin, every tab, light + dark, 1440 + 390 = 0 clipped labels, 0 violet, 0 white surfaces in night mode, 0 page errors.
+- Team data: still no lanes (Windows lock screen), Hermes down, subagents at free limit. Round executed by OpenCode; desk line written by OpenCode.
+- Still open: light-mode helper text contrast (.sigma-demo-note 2.6, some amber chips 2.8).
