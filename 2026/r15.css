@@ -1,0 +1,122 @@
+/* r15: touch targets, drawer grouping, KPI unit. Loaded after r14.css.
+   Numbers come from the round 14 audit: controls sat at 36-39px, drawer rows
+   39px, and the drawer ran primary nav into account/app/theme rows. */
+
+/* ---- every control a finger has to hit is at least 40px tall ------------ */
+html body #root input.input-field,
+html body #root textarea.input-field,
+html body #root select,
+html body #root .input-wrap > input,
+html body #root .input-wrap > select {
+  min-height: 42px !important;
+}
+html body #root .btn.btn-sm {
+  min-height: 40px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+html body #root .modal-close-btn,
+html body #root .modal-container .modal-header > button {
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+html body #root .filter-pill {
+  min-height: 40px !important;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+}
+html body #root .pos-cart-qty button,
+html body #root .qty-btn,
+html body #root .stepper button {
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+@media (max-width: 900px) {
+  html body #root .nav-right .btn.btn-ghost,
+  html body #root .nav-right button.btn {
+    min-height: 40px !important;
+  }
+}
+
+/* ---- drawer: the menu, then one separated block for who/theme/app -------- */
+html body #root .mobile-drawer .drawer-item,
+html body #root .mobile-drawer .r11-drawer-settings button,
+html body #root .mobile-drawer button.drawer-item {
+  min-height: 44px !important;
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+}
+html body #root .mobile-drawer .r11-drawer-settings {
+  margin-top: 14px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+html body #root .mobile-drawer .r11-drawer-settings::before {
+  content: "";
+  display: block;
+  height: 0;
+}
+html body #root .mobile-drawer .r11-drawer-install,
+html body #root .mobile-drawer .app-install-card {
+  margin-top: 14px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+:root:root.dark-theme body #root .mobile-drawer .r11-drawer-settings,
+:root:root.dark-theme body #root .mobile-drawer .r11-drawer-install,
+:root:root.dark-theme body #root .mobile-drawer .app-install-card {
+  border-top-color: #26324a !important;
+}
+
+/* ---- modal: fields, close button and the primary action ----------------
+   The sheets in the r11 layer pin their own heights, so the size rules need
+   to sit at least at that depth. */
+html body #root .modal-container .modal-close-btn,
+html body #root .modal-container .modal-header > button {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+html body #root .modal-container .btn,
+html body #root .modal-container .btn.btn-super,
+html body #root .modal-container .btn.btn-admin {
+  min-height: 44px !important;
+}
+html body #root .modal-container input.input-field,
+html body #root .modal-container .input-wrap input,
+html body #root .modal-container .input-wrap > .input-field,
+html body #root .modal-container select,
+html body #root .modal-container textarea {
+  min-height: 44px !important;
+  height: auto !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+html body #root .order-queue-card > div > button,
+html body #root .order-queue-card button.btn {
+  min-height: 40px !important;
+}
+html body #root .pos-invoice-card label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 40px !important;
+}
+html body #root input[type="checkbox"],
+html body #root input[type="radio"] {
+  width: 18px !important;
+  height: 18px !important;
+} 
+
+/* ---- KPI: the unit sits next to its number, not in its own column -------- */
+html body #root .stat-box .stat-num {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 2px !important;
+}
+html body #root .stat-box .stat-num > span {
+  margin-left: 0 !important;
+  font-size: 0.6em !important;
+  font-weight: 700 !important;
+}
