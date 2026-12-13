@@ -65,3 +65,55 @@
   background: #ffffff10 !important;
   border-radius: 8px !important;
 }
+
+/* ---- status pills keep their whole label (both themes) -------------------
+   The head pills sit in a flex row and were allowed to shrink, so a longer
+   status ("2 ລໍຖ້າສິນຄ້າ") was cut to "2 ລໍຖ້າສິ...". Pills never shrink now and
+   the row wraps instead; a pill stays one solid chip, white bold text. */
+body #root .pill,
+body #root .badge,
+body #root .chip,
+body #root .tag,
+body #root .m-badge {
+  max-width: none !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+}
+body #root .card-head,
+body #root .card-header,
+body #root .section-head,
+body #root .list-head {
+  flex-wrap: wrap !important;
+  row-gap: 6px !important;
+}
+
+/* ---- no violet or magenta chips: colour speaks for meaning ---------------
+   admin / info = blue, neutral = slate, success = green, pending = amber. */
+body #root .pill-violet,
+body #root .pill-purple,
+body #root .badge-violet,
+body #root .badge-purple,
+body #root .chip-violet,
+body #root .chip-purple {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  font-weight: 700 !important;
+  border-radius: 9px !important;
+}
+:root:root.dark-theme body #root .pill-violet,
+:root:root.dark-theme body #root .pill-purple,
+:root:root.dark-theme body #root .badge-violet,
+:root:root.dark-theme body #root .badge-purple {
+  background: #1d4ed8 !important;
+}
+
+/* Super Admin tile carries an indigo tint from the day palette; in night mode it
+   reads as violet, so it takes the module blue like every other Super Admin mark. */
+:root:root.dark-theme body #root .head-icon.super {
+  background: rgba(37, 99, 235, 0.18) !important;
+  color: #93c5fd !important;
+}
