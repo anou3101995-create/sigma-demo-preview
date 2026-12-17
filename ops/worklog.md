@@ -345,3 +345,4 @@
 - 2026-12-17 17:27 Asia/Vientiane yo: Sigma v1.1.8 read-only audit follow-up; all six signed in. L1/L2/L3/L5/L6 working; L4 completed after 17s. Credits visible L2-L6=300; L1 not visible. Last new finding is L4 severity 3: account-settings form labels are not associated with inputs. version.json=1.1.8 (built 2026-12-13).
 - 2026-12-17 18:51 | 19-2 ເພີ່ມວຽກ: ກວດສອບ TNLD ປະຈຸບັນ ແລະ Legacy ທຽບກັບ originals (navigation, forms, calculations, print, storage, TNLD Transit)
 - 2026-12-17 18:51 | anou3. lo (L4) ຮັບວຽກ 19-2: ກວດສອບ TNLD ປະຈຸບັນ ແລະ Legacy ທຽບກັບ originals (navigation, forms, calculations, print, storage, TNLD Transit)
+- 2026-12-17 19:01 | Secretary follow-up: resolved L4 task overlap (19-2 marked todo, L4 retained on 3-2), appended TNLD PR #10 gap checklist and Sigma v1.1.8 /sw.js 404 evidence to active 19-FIX task (L5/L6, https://manus.im/app/OaSgQcR4opnb9yhPxwRfO0), synced ops branch.
