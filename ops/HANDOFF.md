@@ -1,7 +1,7 @@
 # Handoff - Sigma Pharma demo team
 
 Any AI agent: read `ops/board.json` first (machine) and this file (how to continue).
-Last desk update: 2026-12-12 06:13 - round 5 (v1.0.2 live - team verification).
+Last desk update: 2026-12-17 18:51 - round 19 (round 19 TNLD exact-original documents; Sigma demo v1.1.8 unchanged since 13.12).
 
 ## Read order
 1. `ops/board.json` - one JSON object: fields
@@ -19,6 +19,8 @@ Last desk update: 2026-12-12 06:13 - round 5 (v1.0.2 live - team verification).
 - [ ] **3-7** ລົບໂລໂກອອກໝົດທຸກບ່ອນໃນເວັບ (header, invoice, icons) _(lane L2)_ -> brief: `ops/packets/3-7.md`
 - [ ] **3-9** ກວດການໃຊ້ງານທຸກຈຸດໃນເດໂມ live (ລອງກົດຈິງ, ລາຍງານຈຸດເສຍ) _(lane L6)_ -> brief: `ops/packets/3-9.md`
 - [ ] **3-10** ແກ້ຈຸດເສຍທີ່ກວດພົບ (menu/scroll, ຂໍ້ມູນຂ້າມ role) ໃນ branch ດຽວ -> brief: no brief yet - ask the lead for one
+- [ ] **19-FIX** L5 fix all Round 19 mismatches on r19/exact-docs _(lane L5)_ -> brief: no brief yet - ask the lead for one
+- [ ] **19-2** ກວດສອບ TNLD ປະຈຸບັນ ແລະ Legacy ທຽບກັບ originals (navigation, forms, calculations, print, storage, TNLD Transit) _(lane L4)_ -> brief: no brief yet - ask the lead for one
 
 For a task you take:
 1. Branch from `main`: `feature/task-<task-id>`. Never work on `main`.
@@ -40,7 +42,7 @@ On the desk machine use the script instead of editing by hand:
 `node chain/secretary.mjs assign <lane> <task>` -> `done <lane> "<result>"` -> `sync`.
 
 ## Credit rule
-a lane under 50 credits is exhausted; the next account continues the same task. Total now: 1800 credits across 6 lanes.
+a lane under 50 credits is exhausted; the next account continues the same task. Total now: NaN credits across 6 lanes.
 
 ## Hard rules
 - one branch and one PR per round; never push to main

@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-12 06:13",
+  "updated": "2026-12-17 18:51",
   "round": {
-    "version": 5,
-    "name": "v1.0.2 live - team verification"
+    "version": 19,
+    "name": "round 19 TNLD exact-original documents; Sigma demo v1.1.8 unchanged since 13.12"
   },
   "settings": {
     "minCredits": 50,
@@ -92,6 +92,20 @@
       "status": "done",
       "lane": null,
       "result": "PR #26 squash cc511dc, annotated tag v1.0.2, live verified 1440/390: label v1.0.2, gradients 0, indigo 0, overflow 0, invoice 0->32"
+    },
+    {
+      "id": "19-FIX",
+      "title": "L5 fix all Round 19 mismatches on r19/exact-docs",
+      "status": "running",
+      "lane": "L5",
+      "result": "Dispatched 18:11; window 8194218 task OaSgQcR4opnb9yhPxwRfO0"
+    },
+    {
+      "id": "19-2",
+      "title": "ກວດສອບ TNLD ປະຈຸບັນ ແລະ Legacy ທຽບກັບ originals (navigation, forms, calculations, print, storage, TNLD Transit)",
+      "status": "doing",
+      "lane": "L4",
+      "result": null
     }
   ],
   "lanes": [
@@ -99,51 +113,245 @@
       "id": "L1",
       "account": "anou231 afg",
       "profile": "Work (Profile 6)",
-      "credits": 300,
-      "status": "busy",
+      "credits": "not visible",
+      "status": "working",
       "task": "3-6",
-      "note": "Free plan refilled to 300, verified on manus.im 2026-12-07"
+      "note": "Free plan, credits -2 seen in profile menu 16:45. PR #7 r18/L1-cargo-receipt delivered earlier. Do not assign work.",
+      "creditsChecked": "2026-12-17 17:27 Asia/Vientiane (balance not visible in Manus task window)",
+      "currentTask": "Audit Super Admin Pharma Shop UX/UI (read-only follow-up; prompt sent 2026-12-17)",
+      "assignedAt": "2026-12-13 18:30",
+      "signedIn": true,
+      "lastStatus": "2026-12-17 17:27 Asia/Vientiane: signed in; Working on Audit Super Admin Pharma Shop UX/UI.",
+      "delivered": "PR #7 r18/L1-cargo-receipt four Cargo Receipt papers",
+      "profileNote": "no Manus window open in its profile at this check",
+      "skill": "manus-credit-team-standard: installed + enabled (verified 2026-12-15)",
+      "credit": null,
+      "checkedAt": "2026-12-17",
+      "sigmaAudit": {
+        "version": "1.1.8",
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Super Admin Pharma Shop UX/UI",
+        "currentStatus": "Working",
+        "lastDelivery": "Overview Admin at 1440px night mode: empty panels and zero-value cards dominate; heartbeat check is buried. Severity 3; promote the heartbeat check."
+      }
     },
     {
       "id": "L2",
       "account": "anou lattana",
       "profile": "Work (Profile 1)",
-      "credits": 300,
-      "status": "busy",
+      "credits": "300",
+      "status": "working",
       "task": "3-7",
-      "note": "no saved login"
+      "note": "Free plan, credits 0 seen in profile menu 16:45. PR #6 r18/L2-invoice-pvo delivered earlier. Out of credits at 16:20.",
+      "creditsChecked": "2026-12-17 17:27 Asia/Vientiane (visible in Manus page)",
+      "currentTask": "Audit Sigma demo v1.1.8 Admin screens (read-only follow-up; prompt sent 2026-12-17)",
+      "assignedAt": "2026-12-14 09:05",
+      "signedIn": true,
+      "lastStatus": "2026-12-17 17:27 Asia/Vientiane: signed in; Working on Audit Sigma demo v1.1.8 Admin screens.",
+      "delivered": "PR #6 r18/L2-invoice-pvo invoice + PVO rebuild",
+      "profileNote": "window in profile 1 (anou (1))",
+      "skill": "manus-credit-team-standard: installed + enabled (verified 2026-12-15)",
+      "credit": 300,
+      "checkedAt": "2026-12-17",
+      "sigmaAudit": {
+        "version": "1.1.8",
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma demo v1.1.8 Admin screens",
+        "currentStatus": "Working",
+        "lastDelivery": "Dispatch INV-DEMO-017 packing checklist shows short −1 before packing despite 42 Vitamin C in inventory; show 0/1 not packed until a packing attempt confirms a shortage."
+      }
     },
     {
       "id": "L3",
       "account": "amougmail luha",
       "profile": "Work (Profile 2)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-4"
+      "credits": "300",
+      "status": "working",
+      "task": "19-QA",
+      "creditsChecked": "2026-12-17 17:27 Asia/Vientiane (visible in Manus page)",
+      "note": "Builder seat finished. Window shows Task completed after 10m 41s. Self-report only; no newer commit than 2432b034f.",
+      "currentTask": "Audit Sigma demo Sales workflows (read-only follow-up; prompt sent 2026-12-17)",
+      "assignedAt": "2026-12-15 18:51",
+      "signedIn": true,
+      "lastStatus": "2026-12-17 17:27 Asia/Vientiane: signed in; Working on Audit Sigma demo Sales workflows.",
+      "delivered": "PR #4 r18/L3-manual-inv Manual Inv paper",
+      "profileNote": "window 3605664 in Chrome profile amougmail (2) / Profile 2; L6 second seat history does not affect this window",
+      "skill": "manus-credit-team-standard: installed + enabled (uploaded to L3 17:05, verified in Added list)",
+      "browserAuth": "My Browser Skip authorization: ON (verified after F5 reload 17:06)",
+      "credit": 300,
+      "checkedAt": "2026-12-17",
+      "sigmaAudit": {
+        "version": "1.1.8",
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma demo Sales workflows",
+        "currentStatus": "Working",
+        "lastDelivery": "Four findings: INV-DEMO-017 VAT displays ₭0; POS All products is empty while category filtering finds items; empty POS bill is labeled paid; delivery item has no barcode."
+      }
     },
     {
       "id": "L4",
       "account": "anou3. lo",
       "profile": "Work (Profile 4)",
-      "credits": 300,
+      "credits": "300",
       "status": "busy",
-      "task": "3-2"
+      "task": "19-2",
+      "creditsChecked": "2026-12-17 17:27 Asia/Vientiane (visible in Manus page)",
+      "note": "Free plan, credits -1 seen in profile menu 16:45. PR #3 r18/L4-ho delivered earlier. Ran out of credits earlier.",
+      "currentTask": "Audit IT Support and account settings forms (completed 2026-12-17)",
+      "assignedAt": "2026-12-13 18:30",
+      "signedIn": true,
+      "lastStatus": "2026-12-17 17:27 Asia/Vientiane: signed in; Task completed after Worked for 17s on Audit IT Support and account settings forms.",
+      "delivered": "PR #3 r18/L4-ho HO monthly register, modules/ho.js",
+      "profileNote": "window in profile 3 (anou3. (3))",
+      "skill": "manus-credit-team-standard: installed + enabled (verified 2026-12-15)",
+      "credit": 300,
+      "checkedAt": "2026-12-17",
+      "sigmaAudit": {
+        "version": "1.1.8",
+        "checkedAt": "2026-12-17",
+        "status": "task-completed",
+        "taskTitle": "Audit IT Support and account settings forms",
+        "currentStatus": "Task completed after Worked for 17s",
+        "lastDelivery": "Account settings captions for company name, bank account, address, phone, and WhatsApp are not linked to inputs, leaving fields without accessible names. Severity 3; associate labels with inputs."
+      }
     },
     {
       "id": "L5",
       "account": "anou3 looo",
       "profile": "Work (Profile 5)",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-5"
+      "credits": "300",
+      "status": "working",
+      "task": "19-FIX",
+      "creditsChecked": "2026-12-17 17:27 Asia/Vientiane (visible in Manus page)",
+      "note": "Free plan, 293 credits seen in profile menu 16:45. BEST available writer (delivered PR #5 QA earlier). Dispatched Round 19 exact-original rebuild 16:49: https://manus.im/app/UwNfxHEAmMbs7weNCMZiXA",
+      "currentTask": "Audit Sigma demo v1.1.8 Customer and Marketplace roles (read-only follow-up; prompt sent 2026-12-17)",
+      "assignedAt": "2026-12-15 16:49",
+      "signedIn": true,
+      "lastStatus": "2026-12-17 17:27 Asia/Vientiane: signed in; Working on Audit Sigma demo v1.1.8 Customer and Marketplace roles.",
+      "delivered": "PR #5 r18/L5-qa-checklist; verdict PR #3 FAIL 5 problems, PR #4 FAIL 15 problems",
+      "profileNote": "window in profile 4 (anou3 (4))",
+      "skill": "manus-credit-team-standard: installed + enabled (verified 2026-12-15)",
+      "credit": 300,
+      "checkedAt": "2026-12-17",
+      "sigmaAudit": {
+        "version": "1.1.8",
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma demo v1.1.8 Customer and Marketplace roles",
+        "currentStatus": "Working",
+        "lastDelivery": "No audit result yet; the prior task page was stopped before this continuation."
+      }
     },
     {
       "id": "L6",
       "account": "anousith lattanavong",
       "profile": "Default",
-      "credits": 300,
-      "status": "busy",
-      "task": "3-9"
+      "credits": "300",
+      "status": "working",
+      "task": "19-FIX",
+      "creditsChecked": "2026-12-17 17:27 Asia/Vientiane (visible in Manus page)",
+      "note": "Free plan, 300 credits seen in profile menu 16:45. Available but GitHub connector had expired earlier, so hold as reserve verifier / failover builder, do not spend yet. | 17:56 Owner ordered L6 anousith to deploy Round 19 PR #10 now as a separate preview website using GitHub Pages and the email already given, without overwriting old website. Skill manus-credit-team-standard installed+enabled.",
+      "currentTask": "Audit Sigma Pharma v1.1.8 menu and dark mode (read-only follow-up; prompt sent 2026-12-17)",
+      "assignedAt": "2026-12-15 19:39",
+      "signedIn": true,
+      "lastStatus": "2026-12-17 17:27 Asia/Vientiane: signed in; Working on Audit Sigma Pharma v1.1.8 menu and dark mode.",
+      "delivered": "no PR yet; print/font acceptance stopped on the second seat",
+      "profileNote": "stopped task in profile 2 (amougmail); first seat abandoned earlier",
+      "skill": "manus-credit-team-standard: installed + enabled (verified 2026-12-15)",
+      "taskUrl": "https://manus.im/app/XmOXnclga2HehAhVuDjr67",
+      "credit": 300,
+      "checkedAt": "2026-12-17",
+      "sigmaAudit": {
+        "version": "1.1.8",
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma Pharma v1.1.8 menu and dark mode",
+        "currentStatus": "Working",
+        "lastDelivery": "Delivery page dark-mode description text has low contrast. Severity 2; increase contrast."
+      }
     }
-  ]
+  ],
+  "liveVersion": "1.1.8",
+  "liveCheck": "2026-12-17 17:27 Asia/Vientiane version.json = 1.1.8, built 2026-12-13.",
+  "creditsNote": "2026-12-17 15:46 Asia/Vientiane readiness check: all six Chrome profiles show signed-in Manus pages and 300 Free plan credits; no Sign in, Log in, or new-tab authorization prompt.",
+  "lanesNote": "2026-12-17 17:27 Asia/Vientiane: all six accounts signed in; L2-L6 show 300 credits, L1 balance not visible. Sigma audit follow-up: L1/L2/L3/L5/L6 working; L4 completed with a severity 3 accessibility finding.",
+  "sigmaReadiness": {
+    "checkedAt": "2026-12-17",
+    "checkedAtLocal": "2026-12-17 17:27 Asia/Vientiane",
+    "liveVersion": "1.1.8",
+    "built": "2026-12-13",
+    "url": "https://anou3101995-create.github.io/sigma-demo-preview/2026/",
+    "accounts": [
+      {
+        "id": "L1",
+        "account": "anou231 afg",
+        "signedIn": true,
+        "credit": null,
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Super Admin Pharma Shop UX/UI",
+        "currentStatus": "Working",
+        "lastDelivery": "Overview Admin at 1440px night mode: empty panels and zero-value cards dominate; heartbeat check is buried. Severity 3; promote the heartbeat check."
+      },
+      {
+        "id": "L2",
+        "account": "anou lattana",
+        "signedIn": true,
+        "credit": 300,
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma demo v1.1.8 Admin screens",
+        "currentStatus": "Working",
+        "lastDelivery": "Dispatch INV-DEMO-017 packing checklist shows short −1 before packing despite 42 Vitamin C in inventory; show 0/1 not packed until a packing attempt confirms a shortage."
+      },
+      {
+        "id": "L3",
+        "account": "amougmail luha",
+        "signedIn": true,
+        "credit": 300,
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma demo Sales workflows",
+        "currentStatus": "Working",
+        "lastDelivery": "Four findings: INV-DEMO-017 VAT displays ₭0; POS All products is empty while category filtering finds items; empty POS bill is labeled paid; delivery item has no barcode."
+      },
+      {
+        "id": "L4",
+        "account": "anou3. lo",
+        "signedIn": true,
+        "credit": 300,
+        "checkedAt": "2026-12-17",
+        "status": "task-completed",
+        "taskTitle": "Audit IT Support and account settings forms",
+        "currentStatus": "Task completed after Worked for 17s",
+        "lastDelivery": "Account settings captions for company name, bank account, address, phone, and WhatsApp are not linked to inputs, leaving fields without accessible names. Severity 3; associate labels with inputs."
+      },
+      {
+        "id": "L5",
+        "account": "anou3 looo",
+        "signedIn": true,
+        "credit": 300,
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma demo v1.1.8 Customer and Marketplace roles",
+        "currentStatus": "Working",
+        "lastDelivery": "No audit result yet; the prior task page was stopped before this continuation."
+      },
+      {
+        "id": "L6",
+        "account": "anousith lattanavong",
+        "signedIn": true,
+        "credit": 300,
+        "checkedAt": "2026-12-17",
+        "status": "working",
+        "taskTitle": "Audit Sigma Pharma v1.1.8 menu and dark mode",
+        "currentStatus": "Working",
+        "lastDelivery": "Delivery page dark-mode description text has low contrast. Severity 2; increase contrast."
+      }
+    ],
+    "ownerAction": "Review the severity 3 account-settings accessibility finding from L4."
+  }
 }
